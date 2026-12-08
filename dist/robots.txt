@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://skjha0590-boop.github.io/madiva-advisors/sitemap.xml
