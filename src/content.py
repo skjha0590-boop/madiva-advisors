@@ -159,8 +159,6 @@ TEAM = [
   bio="Leads the firm's taxation, GST, accounting, audit-support and corporate compliance practice and is the principal point of contact for most engagements. His career spans audit practice, corporate finance and independent advisory work. He is pursuing Chartered Accountancy studies."),
  dict(name='Khushbu Jha', role='Designated Partner', exp='Compliance and documentation support, about six years',
   bio='Oversees the compliance and documentation side of the practice: complete records for every engagement, every obligation tracked, and timely reminders and follow-up for clients.'),
- dict(name='Anand Kumar Jha', role='[Designation to be confirmed]', exp='20 years of experience in taxation, accounts and compliance',
-  bio='Brings two decades of experience in the same field to the firm\'s client work.'),
 ]
 STATS=[('500+','Income tax clients','Individuals, firms, companies, HUFs'),('100','GST registrations','Across eleven states'),('75+','TDS & TCS deductors','Quarterly compliance'),
  ('50+','Companies & LLPs','Corporate law compliance'),('21+','Years combined','Partner experience'),('6','Practice areas','Under one roof')]
@@ -176,4 +174,4 @@ PROMISES=[('Partner-led','Handled and reviewed by a partner'),('Law-accurate','R
 ARTHNITI=('Arthniti is a Sanskrit and Hindi word formed from Artha, meaning wealth, economy and well-being, and Niti, meaning policy, principle and sound judgement. Together, Arthniti signifies the principled and well-planned management of wealth. Advisors describes our role: to guide, explain and support, so that clients can take informed decisions with confidence.')
 TAGLINE='Principled finance. Precise compliance.'
 
-CONFIRM_LIST+=['Anand Kumar Jha: designation (Partner / Associate / Advisor) and the 20-years experience line','Whether Udyam number, trade licence number, PAN and DPINs (printed in the PDF profile) may appear on the website: currently NOT shown','Website statistics are taken from the firm\'s Corporate Profile PDF (round figures)']
+CONFIRM_LIST+=['Whether Udyam number, trade licence number, PAN and DPINs (printed in the PDF profile) may appear on the website: currently NOT shown','Website statistics are taken from the firm\'s Corporate Profile PDF (round figures)']
