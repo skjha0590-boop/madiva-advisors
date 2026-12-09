@@ -230,7 +230,14 @@ class Anchors(HTMLParser):
             self._ctxbuf = ''
 
 
-HTML_KEYS = re.compile(r'notification|circular|advisory|extension|extended|due date|last date|order|public notice|press release|instruction|clarification|newly|released|launch|deadline|webinar|update|rule|amend|form|filing|return|e-?invoice|utility|schema|gstr|itr|tds', re.I)
+HTML_KEYS = re.compile(r'notification|circular|advisory|advisories|extension|extended|due date|last date|public notice|press release|instruction no|clarification|deadline|e-?invoic|gstr-?\d|itr-?\d|form\s?\d|waiver|amnesty|order no|order dated', re.I)
+GENERIC_TITLES = re.compile(r'(applicable to me|know your|how to|click here|learn more|view all|read more|sitemap|contact us|faq|help)', re.I)
+
+
+def html_title_ok(t):
+    return bool(HTML_KEYS.search(t)) and not GENERIC_TITLES.search(t) and len(t) >= 28
+
+
 NAV_NOISE = re.compile(r'^(home|about|contact|login|register|sitemap|faq|help|skip|search|menu|read more|view all|more|click here|download app|privacy|disclaimer|accessibility|hyperlink|terms|feedback|careers|rti)\b', re.I)
 
 
@@ -243,7 +250,7 @@ def fetch_html(src):
     p.feed(txt)
     seen, out = set(), []
     for t, href, ctx in p.items:
-        if len(t) < 28 or len(t) > 260 or NAV_NOISE.match(t) or not HTML_KEYS.search(t):
+        if len(t) > 260 or NAV_NOISE.match(t) or not html_title_ok(t):
             continue
         if not href or href.startswith(('#', 'javascript:', 'mailto:', 'tel:')):
             continue
@@ -295,7 +302,7 @@ def make_item(src, raw):
     app, imp, act = GUIDE.get(cat, GUIDE['Other regulatory'])
     if not official:
         act = 'Do not act on this report alone. Confirm on the official website first. ' + act
-    iid = hashlib.sha1(re.sub(r'\W+', '', (urllib.parse.urlsplit(raw['link'])._replace(query='', fragment='').geturl() if official else title).lower()).encode()).hexdigest()[:16]
+    iid = hashlib.sha1(re.sub(r'\W+', '', ((src['id'] + title) if src['kind'] == 'html' else (urllib.parse.urlsplit(raw['link'])._replace(query='', fragment='').geturl() if official else title)).lower()).encode()).hexdigest()[:16]
     return {
         'id': iid, 'headline': title, 'summary': summary,
         'published': ist_str(d) if d else None, 'date_known': bool(d),
@@ -351,6 +358,20 @@ def main():
     cfg = load_json(SOURCES, {}).get('sources', [])
     db = load_json(DB, [])
     status = load_json(STATUS, {})
+    html_ids = {x['id'] for x in cfg if x['kind'] == 'html'}
+    before = len(db)
+    seen_pair = set()
+    keep = []
+    for it in db:
+        if it.get('source_id') in html_ids:
+            key = (it['source_id'], it['headline'])
+            if not html_title_ok(it['headline']) or key in seen_pair:
+                continue
+            seen_pair.add(key)
+        keep.append(it)
+    db = keep
+    if before != len(db):
+        log('Purged %d low-quality or duplicate scraped entries' % (before - len(db)))
     existing = {it['id'] for it in db}
     started = now_utc()
     per, new_items, ok_count = {}, [], 0
@@ -362,7 +383,16 @@ def main():
             if a.offline_test:
                 raws = parse_feed(open(a.offline_test, encoding='utf-8').read())
             elif src['kind'] == 'rss':
-                raws = parse_feed(http_get(src['url']))
+                last_ex = None
+                for u in [src['url']] + src.get('alt_urls', []):
+                    try:
+                        raws = parse_feed(http_get(u, tries=2))
+                        last_ex = None
+                        break
+                    except Exception as ex2:
+                        last_ex = ex2
+                if last_ex:
+                    raise last_ex
             else:
                 raws = fetch_html(src)
             if src.get('filter'):
