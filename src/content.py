@@ -160,7 +160,7 @@ TEAM = [
  dict(name='Khushbu Jha', role='Designated Partner', exp='Compliance and documentation support, about six years',
   bio='Oversees the compliance and documentation side of the practice: complete records for every engagement, every obligation tracked, and timely reminders and follow-up for clients.'),
 ]
-STATS=[('500+','Income tax clients','Individuals, firms, companies, HUFs'),('100','GST registrations','Across eleven states'),('75+','TDS & TCS deductors','Quarterly compliance'),
+STATS=[('1000+','Income tax clients','Individuals, firms, companies, HUFs'),('150','GST registrations','Across eleven states'),('100+','TDS & TCS deductors','Quarterly compliance'),
  ('50+','Companies & LLPs','Corporate law compliance'),('21+','Years combined','Partner experience'),('6','Practice areas','Under one roof')]
 VALUES=[('Integrity','Honest advice, even when it is not what a client wants to hear.'),('Confidentiality','Client information is used only for the client\'s work and never shared without consent.'),
  ('Accuracy','Every figure traced to reconciled records; every working documented.'),('Timeliness','Obligations tracked in advance; clients reminded early; work finished on time.'),
