@@ -127,7 +127,8 @@ write('index.html',head('index.html',t,d)+header('index.html')+body+footer())
 
 # ---------------- ABOUT ----------------
 def hcards(items): return ''.join('<div class="hcard"><h3>%s</h3><p>%s</p></div>'%v for v in items)
-team=''.join('<div class="person"><div class="av">%s</div><h3>%s</h3>%s<p class="exp">%s</p><p>%s</p></div>'%(''.join(w[0] for w in p['name'].split()[:2]),p['name'],('<p class="role">%s</p>'%p['role'] if p['role'] and not p['role'].startswith('[') else ''),p['exp'],p['bio']) for p in TEAM)
+PHOTOS={'Sumit Kumar Jha':'assets/sumit-kumar-jha.jpg'}
+team=''.join('<div class="person">%s<h3>%s</h3>%s<p class="exp">%s</p><p>%s</p></div>'%(('<img class="av-img" src="%s" alt="%s" width="96" height="96" loading="lazy">'%(PHOTOS[p['name']],p['name']) if p['name'] in PHOTOS else '<div class="av">%s</div>'%''.join(w[0] for w in p['name'].split()[:2])),p['name'],('<p class="role">%s</p>'%p['role'] if p['role'] and not p['role'].startswith('[') else ''),p['exp'],p['bio']) for p in TEAM)
 prom=''.join('<div class="pr"><b>%02d</b><h4>%s</h4><p>%s</p></div>'%(n+1,a,t) for n,(a,t) in enumerate(PROMISES))
 ul=lambda items:''.join('<span>%s</span>'%x for x in items)
 body=hero('About Us','One firm. Every compliance. Partner-led.','About Us','about')+('<main id="main"><section class="sec" id="who"><div class="wrap two"><div><h2>Who we are</h2>'
