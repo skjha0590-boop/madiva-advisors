@@ -96,3 +96,4 @@ details{border:1px solid var(--line);border-radius:10px;margin:10px 0;background
 @media(max-width:980px){.qa-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.qa-grid{grid-template-columns:1fr}.qa-contact .btn{width:100%;justify-content:center}}
 .hcard ul.ticks{margin:.4rem 0 0}
 .layout h2{margin-top:1.6rem}
+@media(min-width:901px){.mp.two{grid-template-columns:repeat(3,1fr)!important;gap:2px 22px}.mp.two a small{display:none}.mp.two a{padding:7px 0}.mega-in{padding:18px 0 20px}}
