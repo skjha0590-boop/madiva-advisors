@@ -28,8 +28,11 @@ def canon(fn): return '<link rel="canonical" href="%s/%s">'%(SITE_URL,fn if fn!=
 def head(fn,title,desc,extra='',ogimg='assets/og-image.jpg'):
     title=title.replace('MADIVA ARTHNITI ADVISORS LLP','MADIVA ARTHNITI ADVISORS™') if fn not in('contact.html','profile.html') else title
     og='<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:type" content="website"><meta property="og:image" content="%s/%s"><meta name="twitter:card" content="summary_large_image">'%(e(title),e(desc),SITE_URL,ogimg) if SITE_URL else ''
-    ld=json.dumps({"@context":"https://schema.org","@type":"ProfessionalService","description":TAGLINE,"logo":SITE_URL+"/assets/logo.png","name":C['name'],"telephone":'+91'+C['phone'],"email":C['email'],
+    ld=json.dumps({"@context":"https://schema.org","@type":"ProfessionalService","description":TAGLINE,"logo":SITE_URL+"/assets/logo.png","name":"MADIVA ARTHNITI ADVISORS","alternateName":[C['name'],"MADIVA ARTHNITI","MADIVA"],"legalName":C['name'],"url":SITE_URL+"/","image":SITE_URL+"/assets/og-image.jpg","telephone":'+91'+C['phone'],"email":C['email'],
       "address":{"@type":"PostalAddress","streetAddress":C['addr1'],"addressLocality":C['city'],"postalCode":C['pin'],"addressRegion":C['state'],"addressCountry":"IN"},"areaServed":"Kolkata, West Bengal, India"}) if fn=='index.html' else ''
+    ws='<script type="application/ld+json">%s</script>'%json.dumps({"@context":"https://schema.org","@type":"WebSite","name":"MADIVA ARTHNITI ADVISORS","alternateName":["MADIVA ARTHNITI ADVISORS LLP","MADIVA ARTHNITI"],"url":SITE_URL+"/"}) if fn=='index.html' and SITE_URL else ''
+    og+='<meta property="og:site_name" content="MADIVA ARTHNITI ADVISORS">' if SITE_URL else ''
+    extra=ws+extra
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="description" content="%s">%s%s<meta name="theme-color" content="#0E1F3D">'
      '<link rel="icon" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="preconnect" href="https://images.unsplash.com" crossorigin><link rel="stylesheet" href="assets/style.css">%s%s</head><body>')%(e(title),e(desc),canon(fn),og,'<script type="application/ld+json">%s</script>'%ld if ld else '',extra)
 def links(items,cls=''): return ''.join('<a href="%s">%s</a>'%(a,b) for a,b in items)
