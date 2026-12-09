@@ -94,3 +94,5 @@ details{border:1px solid var(--line);border-radius:10px;margin:10px 0;background
 .qa-go{margin-top:auto;font-weight:600;font-size:.88rem;color:var(--goldt,#8A6A26)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .qa-note{margin-top:22px;font-size:.84rem;color:var(--mut);max-width:90ch}
 @media(max-width:980px){.qa-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.qa-grid{grid-template-columns:1fr}.qa-contact .btn{width:100%;justify-content:center}}
+.hcard ul.ticks{margin:.4rem 0 0}
+.layout h2{margin-top:1.6rem}
