@@ -71,22 +71,29 @@ def header(cur):
      '<header class="hd"><div class="wrap hd-in"><a class="brand" href="index.html" aria-label="MADIVA ARTHNITI ADVISORS LLP - Home"><img src="assets/logo.png" alt="MADIVA ARTHNITI ADVISORS LLP logo" width="54" height="54"><span><b>MADIVA ARTHNITI</b><small>ADVISORS&trade;</small></span></a>'
      '<button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button><nav id="nav" aria-label="Main"><ul>%s</ul><a class="btn gold sm" href="contact.html#enquiry">Enquire now</a></nav></div></header>')%(C['phone'],raw(PHI,14),C['phone_disp'],WA,raw(WAI,14),C['email'],raw(MLI,14),items)
 def footer():
-    sv=''.join('<li><a href="%s">%s</a></li>'%(f,l) for f,l,k,s in SERVICE_LIST[:8])
+    EX='<svg class="ex" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'
+    lis=lambda xs:''.join('<li>%s</li>'%x for x in xs)
+    A=lambda h,l:'<a href="%s">%s</a>'%(h,l)
+    X=lambda h,l:'<a href="%s" target="_blank" rel="noopener noreferrer">%s %s</a>'%(h,l,EX)
+    sv=lis([A(f,l) for f,l,k,s in SERVICE_LIST[:8]]+[A('services.html','All services')])
+    hp=lis([A('contact.html','Contact Us'),A('contact.html#enquiry','Send an enquiry'),A('services.html#compliance-centre','Compliance Calendar'),A('services.html#cc-updates','Daily Compliance Updates'),A('news.html','News and Regulatory Updates'),A('insights.html','Insights'),A('state-tax-guide.html','State-wise Tax Guide'),A('tools.html','Tools and Quick Guides')])
+    rs=lis([X('https://www.gst.gov.in/','GST Portal'),X('https://www.incometax.gov.in/','Income Tax e-Filing'),X('https://www.mca.gov.in/','Ministry of Corporate Affairs'),X('https://www.tdscpc.gov.in/','TRACES (TDS)'),X('https://udyamregistration.gov.in/','Udyam Registration'),X('https://www.nsws.gov.in/','National Single Window System'),X('https://www.dgft.gov.in/','DGFT'),X('https://www.icegate.gov.in/','ICEGATE'),A('resources.html#portals','All government portals')])
+    ab=lis([A('about.html','About Us'),A('profile.html','Company Profile'),A('industries.html','Industries'),A('resources.html','Resources and Portals'),A('legal.html','Legal and Disclaimer'),A('legal.html#privacy','Privacy'),A('legal.html#accessibility','Accessibility'),A('legal.html#brand','Brand and Trade Mark'),A('credits.html','Photo credits')])
     ic=lambda href,lab,svg,ext='': '<a class="ft-ic" href="%s" aria-label="%s"%s>%s</a>'%(href,lab,' target="_blank" rel="noopener"' if ext else '',raw(svg,20))
-    return ('<footer class="ft2"><div class="wrap"><img class="ft2-logo" src="assets/logo.png" alt="MADIVA ARTHNITI ADVISORS&trade; logo" width="72" height="72">'
-     '<div class="ft2-cols"><div><h4>Contact</h4><ul><li><a href="contact.html">Contact Us</a></li><li><a href="contact.html#enquiry">Send an enquiry</a></li><li><a href="tel:+91%s">%s</a></li><li><a href="mailto:%s">%s</a></li><li><a href="profile.html">Company Profile</a></li></ul></div>'
-     '<div><h4>Services</h4><ul>%s<li><a href="services.html">All services</a></li></ul></div>'
-     '<div><h4>Knowledge</h4><ul><li><a href="services.html#compliance-centre">Compliance Calendar</a></li><li><a href="services.html#cc-updates">Daily Compliance Updates</a></li><li><a href="news.html">News and Regulatory Updates</a></li><li><a href="insights.html">Insights</a></li><li><a href="resources.html">Resources and Portals</a></li><li><a href="state-tax-guide.html">State-wise Tax Guide</a></li><li><a href="tools.html">Tools and Quick Guides</a></li></ul></div>'
-     '<div><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="industries.html">Industries</a></li><li><a href="qr.html">Profile QR Code</a></li><li><a href="credits.html">Photo credits</a></li></ul></div></div>'
-     '<div class="ft2-soc">%s%s%s%s</div>'
-     '<nav class="ft2-leg" aria-label="Legal"><a href="legal.html">Legal and Disclaimer</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#accessibility">Accessibility</a><a href="legal.html#brand">Brand and Trade Mark</a><a href="contact.html">Help</a></nav>'
+    ct=('<li><a href="tel:+91%s">%s</a></li><li><a href="mailto:%s">%s</a></li><li class="ft2-addr">%s</li>'%(C['phone'],C['phone_disp'],C['email'],C['email'],e(C['addr'])))
+    return ('<footer class="ft2"><div class="wrap"><img class="ft2-logo" src="assets/logo.png" alt="MADIVA ARTHNITI ADVISORS&trade; logo" width="56" height="56">'
+     '<div class="ft2-cols"><div><h4>Our Services</h4><ul>'+sv+'</ul></div>'
+     '<div><h4>Help and Resources</h4><ul>'+hp+'</ul></div>'
+     '<div><h4>Related Government Sites</h4><ul>'+rs+'</ul></div>'
+     '<div><h4>About and Policies</h4><ul>'+ab+'</ul></div>'
+     '<div><h4>Contact Us</h4><ul>'+ct+'</ul><div class="ft2-soc">%s%s%s%s</div></div></div>'
      '<div class="ft2-txt"><p>&copy; <span id="yr">2026</span> %s. All rights reserved.</p>'
      '<p>Legal entity: %s (formerly known as %s), a Limited Liability Partnership. LLPIN: %s. GSTIN: %s (West Bengal). Registered office: %s.</p>'
      '<p>%s</p>'
-     '<p>MADIVA ARTHNITI ADVISORS&trade; is the brand name of the firm. The &trade; symbol shows that the firm claims the mark; it does not mean the mark is registered. This website is not an official government website and is not endorsed by any government authority.</p></div></div></footer>'
+     '<p>MADIVA ARTHNITI ADVISORS&trade; is the brand name of the firm. The &trade; symbol shows that the firm claims the mark; it does not mean the mark is registered. This website is not an official government website and is not endorsed by any government authority. Related government sites open in a new tab and are owned by the respective authorities.</p></div></div></footer>'
      '<a class="wa-float" href="%s" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">%s</a>'
      '<div class="dock"><a href="tel:+91%s">%s<span>Call</span></a><a href="%s" target="_blank" rel="noopener">%s<span>WhatsApp</span></a><a href="mailto:%s">%s<span>Email</span></a></div>'
-     '<script src="assets/config.js"></script><script src="assets/site.js"></script></body></html>')%(C['phone'],C['phone_disp'],C['email'],C['email'],sv,ic(WA,'WhatsApp',WAI,1),ic('tel:+91'+C['phone'],'Call',PHI),ic('mailto:'+C['email'],'Email',MLI),ic(MAP,'Map',PIN,1),C['name'],C['name'],C['former'],C['llpin'],C['gstin'],e(C['addr']),e(DISCLAIMER),WA,raw(WAI,28),C['phone'],raw(PHI),WA,raw(WAI),C['email'],raw(MLI))
+     '<script src="assets/config.js"></script><script src="assets/site.js"></script></body></html>')%(ic(WA,'WhatsApp',WAI,1),ic('tel:+91'+C['phone'],'Call',PHI),ic('mailto:'+C['email'],'Email',MLI),ic(MAP,'Map',PIN,1),C['name'],C['name'],C['former'],C['llpin'],C['gstin'],e(C['addr']),e(DISCLAIMER),WA,raw(WAI,28),C['phone'],raw(PHI),WA,raw(WAI),C['email'],raw(MLI))
 def hero(h1,intro,crumb=None,key='about'):
     return ('<section class="phero" style="--bg:url(%s)"><div class="wrap">%s<h1>%s</h1><p class="lead">%s</p></div></section>')%(bgurl(key),'<p class="crumb"><a href="index.html">Home</a> / %s</p>'%crumb if crumb else '',h1,intro)
 def cta(title='Talk to us about your requirement',txt='Share your question on WhatsApp or call us. We reply during office hours.'):
