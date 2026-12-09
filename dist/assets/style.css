@@ -97,3 +97,6 @@ details{border:1px solid var(--line);border-radius:10px;margin:10px 0;background
 .hcard ul.ticks{margin:.4rem 0 0}
 .layout h2{margin-top:1.6rem}
 @media(min-width:901px){.mp.two{grid-template-columns:repeat(3,1fr)!important;gap:2px 22px}.mp.two a small{display:none}.mp.two a{padding:7px 0}.mega-in{padding:18px 0 20px}}
+.hero{padding:clamp(34px,5vw,64px) 0}.hero h1{font-size:clamp(1.8rem,3.8vw,2.7rem)}.hero p{font-size:1rem}
+#portals .hgrid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;align-items:stretch}
+#portals .hcard{padding:14px 16px;display:flex;flex-direction:column;gap:4px}#portals .hcard h3{font-size:1rem;margin:0}#portals .hcard p{font-size:.88rem}
