@@ -4,6 +4,8 @@ import os, html, json
 HERE=os.path.dirname(os.path.abspath(__file__))
 exec(open(os.path.join(HERE,'content.py'),encoding='utf-8').read())
 exec(open(os.path.join(HERE,'content2.py'),encoding='utf-8').read())
+exec(open(os.path.join(HERE,'content4.py'),encoding='utf-8').read())
+SERVICE_LIST=list(SERVICE_LIST)+list(REG_LIST)
 OUT=os.path.join(HERE,'..','dist')
 SITE_URL=os.environ.get('SITE_URL','').rstrip('/')
 e=html.escape
@@ -172,8 +174,30 @@ for _f,_d in (('news-db.json','news-data.json'),('news-status.json','news-status
 
 # ---------------- SERVICE PAGES ----------------
 SVC_IMG={f:k for f,l,k,s in SERVICE_LIST}; SVC_IMG['llp-company-incorporation.html']='inc'
-ALLSVC=dict(PAGES); ALLSVC.update(NEWPAGES)
+ALLSVC=dict(PAGES); ALLSVC.update(NEWPAGES); ALLSVC.update(REGPAGES)
+def reg_body(fn,p,side):
+    L=lambda xs:''.join('<li>%s</li>'%x for x in xs)
+    ex=''.join('<h2>%s</h2><p>%s</p>'%(h,t) for h,t in p.get('extra',[]))
+    kd=''.join('<div class="hcard"><h3>%s</h3><ul class="ticks">%s</ul></div>'%(a,L(b)) for a,b in p['kind'])
+    srcs=''.join('<li><a href="%s" target="_blank" rel="noopener noreferrer">%s</a></li>'%(u,l) for l,u in p['srcs'])
+    fq=''.join('<details><summary>%s</summary><p>%s</p></details>'%(q,a) for q,a in p['faq'])
+    return hero(p['h1'],p['intro'],'<a href="services.html">Services</a> / '+p['nav'],SVC_IMG.get(fn,'services'))+('<main id="main"><section class="sec"><div class="wrap layout"><div>'
+      '<h2>What it is</h2>%s<h2>Who is eligible</h2><ul class="ticks">%s</ul><h2>Benefits</h2><ul class="ticks">%s</ul>%s'
+      '<h2>Registration, consultancy and ongoing compliance</h2><div class="hgrid">%s</div>'
+      '<h2>Documents usually needed</h2><ul class="ticks">%s</ul><h2>Step-by-step procedure</h2><ol class="steps">%s</ol>'
+      '<h2>Fees</h2><div class="hgrid"><div class="hcard"><h3>Government fee</h3><p>%s</p></div><div class="hcard"><h3>Our professional fee</h3><p>%s</p></div></div>'
+      '<h2>Laws and rules</h2><ul class="ticks">%s</ul><h2>Official sources</h2><ul class="ticks">%s</ul>'
+      '<p class="muted">%s %s</p><h2>Common questions</h2>%s</div>'
+      '<aside><div class="side"><h4>Our services</h4><ul>%s</ul></div><div class="side gold-b"><h4>Need help?</h4><p>Message us your question.</p><a class="btn gold sm" href="%s" target="_blank" rel="noopener">WhatsApp</a> <a class="btn ghost-d sm" href="tel:+91%s">Call</a> <a class="btn navy sm" href="contact.html#enquiry">Enquiry form</a></div></aside></div></section>%s</main>')%(
+      ''.join('<p>%s</p>'%x for x in p['defn']),L(p['elig']),L(p['benefits']),ex,kd,L(p['docs']),''.join('<li>%s</li>'%x for x in p['steps']),p['govfee'],PROF_FEE,L(p['laws']),srcs,ASOF,COMMON_NOTE,fq,side,WA,C['phone'],cta())
 for fn,p in ALLSVC.items():
+    if 'handles' not in p:
+        side=''.join('<li><a href="%s"%s>%s</a></li>'%(f,' class="on"' if f==fn else '',l) for f,l,k,s in SERVICE_LIST)
+        faqld=json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in p['faq']]})
+        svcld=json.dumps({"@context":"https://schema.org","@type":"Service","name":p['h1'],"description":p['desc'],"serviceType":p['nav'],"provider":{"@type":"ProfessionalService","name":"MADIVA ARTHNITI ADVISORS","url":SITE_URL+"/"},"areaServed":"India"})
+        kwm='<meta name="keywords" content="%s">'%e(p['kw'])
+        write(fn,head(fn,p['title'],p['desc'],kwm+'<script type="application/ld+json">%s</script><script type="application/ld+json">%s</script>'%(svcld,faqld))+header(fn)+reg_body(fn,p,side)+footer())
+        continue
     hs=hcards(p['handles']); ds=''.join('<li>%s</li>'%x for x in p['docs'])
     fq=''.join('<details><summary>%s</summary><p>%s</p></details>'%(q,a) for q,a in p['faq'])
     side=''.join('<li><a href="%s"%s>%s</a></li>'%(f,' class="on"' if f==fn else '',l) for f,l,k,s in SERVICE_LIST)

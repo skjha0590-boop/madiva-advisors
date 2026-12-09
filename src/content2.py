@@ -23,7 +23,7 @@ SERVICE_LIST=[ # (file, menu label, image key, short text)
  ('gst-consultancy.html','GST Advisory and Compliance','gst','Registration, returns, reconciliations, notices and annual return support.'),
  ('income-tax.html','Income Tax Advisory and Return Filing','tax','Return filing, computation, advance tax planning and notice support.'),
  ('tds.html','TDS and TCS Compliance','tds','Quarterly statements, challan matching, certificates and correction support.'),
- ('accounting-bookkeeping.html','Accounting and Bookkeeping','acc','Day-to-day books, reconciliations and month-end discipline in TallyPrime.'),
+ ('accounting-bookkeeping.html','Accounting and Bookkeeping','acc','Day-to-day books in TallyPrime, reconciliations, accounts reports and organised records.'),
  ('audit-financial-reporting.html','Financial Statements and Reporting','fs','Financial statements, notes and schedules prepared for review and filing.'),
  ('audit-support.html','Audit Support and Assurance Coordination','aud','Working papers, queries and coordination with your independent auditors.'),
  ('company-incorporation.html','Company Incorporation','inc','Planning and documentation for a new private limited company.'),
