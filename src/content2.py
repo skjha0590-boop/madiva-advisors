@@ -144,7 +144,7 @@ FAQS=[('Who can use your services?','Individuals, owner-managed businesses, firm
 ('Who signs audit reports and certificates?','Work reserved for practising Chartered Accountants or Company Secretaries is carried out by independent practising professionals.'),
 ('How do I send documents?','Please do not email PAN, Aadhaar, passwords or bank credentials casually. Contact us first and we will tell you how to share what is needed.'),
 ('How are fees decided?','Fees depend on the scope, volume and deadlines. We agree them in writing before starting.'),
-('How can I contact you?','Call or WhatsApp 8961381535, email info@madiva.in, or use the enquiry form on the Contact page.')]
+('How can I contact you?','Call or WhatsApp 9051234504, email info@madiva.in, or use the enquiry form on the Contact page.')]
 
 # ---- State-wise tax guide (GST code is the Census-based code on the GST portal; PT status from secondary sources, verify) ----
 _L='Levied'; _N='Not levied per secondary sources - verify'; _V='Verify with state notification'

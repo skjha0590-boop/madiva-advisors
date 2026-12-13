@@ -73,8 +73,25 @@ def header(cur):
      '<button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button><nav id="nav" aria-label="Main"><ul>%s</ul><a class="btn gold sm" href="contact.html#enquiry">Enquire now</a></nav></div></header>')%('9051234504',raw(PHI,14),'+91 90512 34504',WA,raw(WAI,14),C['email'],raw(MLI,14),items)
 # Official social profiles. Leave a value empty until the real URL is confirmed by the firm; empty ones are not shown.
 SOCIAL=[('Facebook',''),('Instagram',''),('LinkedIn',''),('YouTube',''),('X',''),('Google Business','')]
+_F='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="currentColor"><path d="%s"/></svg>'
+_S='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">%s</svg>'
+ICON={
+'Facebook':_F%'M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z',
+'Instagram':_S%'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>',
+'LinkedIn':_F%'M6.9 8.9H3.7V20h3.2V8.9zM5.3 4a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.3 13.5c0-3-1.6-4.8-4.2-4.8-1.3 0-2.3.7-2.7 1.4V8.9h-3.1V20h3.2v-5.9c0-1.6.8-2.6 2-2.6s1.8.9 1.8 2.6V20h3.2z',
+'YouTube':_F%'M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.200 0-7.800.4A2.500 2.500 0 0 0 2.400 7.200C2 8.800 2 12 2 12s0 3.200.4 4.800a2.500 2.500 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800C22 15.200 22 12 22 12s0-3.200-.4-4.800zM10 15V9l5.200 3z',
+'X':_F%'M17.800 3h3.100l-6.800 7.700L22 21h-6.200l-4.900-6.300L5.300 21H2.200l7.300-8.300L2 3h6.400l4.400 5.800zm-1.100 16.200h1.700L7.400 4.700H5.600z',
+'Google Business':_F%'M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.500a2.500 2.500 0 1 1 0-5 2.500 2.500 0 0 1 0 5z',
+'WhatsApp':_F%'M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm5.200 14.100c-.2.600-1.200 1.200-1.700 1.200-.4.100-1 .1-1.600-.1-2.700-.9-4.500-3.600-4.600-3.800-.1-.2-1.100-1.500-1.100-2.800s.7-2 .9-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 1.900c.1.200.1.300 0 .5l-.4.600c-.1.100-.3.300-.1.600.7 1.100 1.500 1.800 2.600 2.300.3.100.4.100.6-.1l.7-.9c.2-.2.300-.2.500-.1l1.800.9c.2.100.4.200.4.300.1.100.1.600-.1 1.100z',
+'Email':_S%'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+}
+def _ic(n,u,ext=True):
+    return '<a class="ft-ic" href="%s" aria-label="%s"%s>%s</a>'%(u,n,' target="_blank" rel="noopener noreferrer"' if ext else '',ICON[n])
 def soc():
-    return ''.join('<a class="ft-pill" href="%s" target="_blank" rel="noopener noreferrer">%s</a>'%(u,n) for n,u in SOCIAL if u.startswith('https://'))
+    # Contact icons use the firm's own published number/email; social icons appear only when a real https URL is set above.
+    out=_ic('WhatsApp',WA)+_ic('Email','mailto:info@madiva.in',False)
+    out+=''.join(_ic(n,u) for n,u in SOCIAL if u.startswith('https://'))
+    return '<span class="ft-icons">'+out+'</span>'
 def footer():
     EX='<svg class="ex" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'
     lis=lambda xs:''.join('<li>%s</li>'%x for x in xs)
