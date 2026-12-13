@@ -114,10 +114,9 @@ ICON={
 def _ic(n,u,ext=True):
     return '<a class="ft-ic" href="%s" aria-label="%s"%s>%s</a>'%(u,n,' target="_blank" rel="noopener noreferrer"' if ext else '',ICON[n])
 def soc():
-    # Contact icons use the firm's own published number/email; social icons appear only when a real https URL is set above.
-    out=_ic('WhatsApp',WA)+_ic('Email','mailto:info@madiva.in',False)
-    out+=''.join(_ic(n,u) for n,u in SOCIAL if u.startswith('https://'))
-    return '<span class="ft-icons">'+out+'</span>'
+    # The footer already has WhatsApp/Call/Email/Map icons; this row shows ONLY social profiles that have a real https URL set above.
+    out=''.join(_ic(n,u) for n,u in SOCIAL if u.startswith('https://'))
+    return '<span class="ft-icons">'+out+'</span>' if out else ''
 def footer():
     EX='<svg class="ex" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'
     lis=lambda xs:''.join('<li>%s</li>'%x for x in xs)
