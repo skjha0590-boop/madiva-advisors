@@ -1,0 +1,27 @@
+{
+ "note": "Official source registry. Every category is monitored on every run. The monitor only detects and reports; it never edits a published due date.",
+ "sources": [
+  {"id":"gst-portal","cat":"GST","name":"GST Portal","url":"https://www.gst.gov.in/"},
+  {"id":"gst-news","cat":"GST","name":"GST Portal news and updates","url":"https://www.gst.gov.in/newsandupdates"},
+  {"id":"cbic-gst","cat":"GST","name":"CBIC GST","url":"https://cbic-gst.gov.in/"},
+  {"id":"it-portal","cat":"IT","name":"Income Tax e-Filing portal","url":"https://www.incometax.gov.in/"},
+  {"id":"it-dept","cat":"IT","name":"Income Tax Department","url":"https://www.incometaxindia.gov.in/"},
+  {"id":"tds-protean","cat":"TDS","name":"Protean TIN (TDS/TCS)","url":"https://tinpan.proteantech.in/"},
+  {"id":"tds-traces","cat":"TDS","name":"TDS-CPC TRACES","url":"https://www.tdscpc.gov.in/"},
+  {"id":"mca","cat":"MCA","name":"Ministry of Corporate Affairs","url":"https://www.mca.gov.in/"},
+  {"id":"llp-mca","cat":"LLP","name":"MCA (LLP forms and filings)","url":"https://www.mca.gov.in/"},
+  {"id":"epfo","cat":"EPF","name":"EPFO","url":"https://www.epfindia.gov.in/"},
+  {"id":"esic","cat":"EPF","name":"ESIC","url":"https://www.esic.gov.in/"},
+  {"id":"pt-wb","cat":"PT","name":"West Bengal Professional Tax (state portal, to be confirmed)","url":"https://wbprofessionaltax.gov.in/"},
+  {"id":"pt-assam","cat":"PT","name":"Assam Professional Tax (state portal, to be confirmed)","url":"https://tax.assam.gov.in/"},
+  {"id":"udyam","cat":"OTH","name":"Udyam Registration","url":"https://udyamregistration.gov.in/"},
+  {"id":"startup","cat":"OTH","name":"Startup India","url":"https://www.startupindia.gov.in/"},
+  {"id":"dgft","cat":"OTH","name":"DGFT","url":"https://www.dgft.gov.in/"},
+  {"id":"icegate","cat":"OTH","name":"ICEGATE","url":"https://www.icegate.gov.in/"},
+  {"id":"fssai","cat":"OTH","name":"FSSAI","url":"https://www.fssai.gov.in/"},
+  {"id":"ip-india","cat":"OTH","name":"IP India (trade marks)","url":"https://ipindia.gov.in/"},
+  {"id":"nsws","cat":"OTH","name":"National Single Window System","url":"https://www.nsws.gov.in/"},
+  {"id":"gem","cat":"OTH","name":"GeM","url":"https://gem.gov.in/"},
+  {"id":"labour","cat":"OTH","name":"Ministry of Labour and Employment","url":"https://labour.gov.in/"}
+ ]
+}
