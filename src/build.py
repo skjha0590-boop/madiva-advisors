@@ -151,7 +151,7 @@ page=lambda fn,t,d,cur,body,extra='': write(fn,head(fn,t,d,extra)+header(cur)+bo
 
 # ---------------- HOME ----------------
 t='MADIVA ARTHNITI ADVISORS LLP | Tax, GST and Compliance Advisory, Kolkata'
-d='Premium tax, GST, TDS, accounting, audit support and ROC/MCA compliance advisory from Kolkata. MADIVA ARTHNITI ADVISORS LLP (LLPIN ACE-8422).'
+d='Tax, GST, TDS, accounting, audit support and ROC/MCA compliance advisory from Kolkata. MADIVA ARTHNITI ADVISORS LLP (LLPIN ACE-8422).'
 svc_cards=''.join(pcard(f,k,l,s) for f,l,k,s in SERVICE_LIST[:8])
 ind_cards=''.join('<a class="ic-card" href="industries.html#%s" style="--bg:url(%s)"><span>%s</span></a>'%(s,U%(PH[k],520),n) for s,n,k in INDUSTRY_LIST)
 ins_cards=''.join('<a class="pc" href="insight-%s.html"><div class="pc-i">%s</div><div class="pc-b"><span class="tagc">%s</span><h3>%s</h3><p>%s</p><span class="more">Read more %s</span></div></a>'%(a[0],img(a[3],640,420,a[2]),a[1],a[2],a[5],raw(ARR,16)) for a in ARTICLES[:3])
