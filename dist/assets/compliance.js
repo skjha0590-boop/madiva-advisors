@@ -62,7 +62,7 @@ function evItem(r){var box=el('div','cc-it');var b=el('button','cc-row');b.type=
 var VIEWS=[['all','All'],['0','Today'],['1','Tomorrow'],['7','Next 7 days'],['15','Next 15 days'],['30','Next 30 days'],['over','Overdue'],['ext','Extended dates'],['cal','Monthly calendar'],['fy','Financial year'],['ev','Event-based']];
 function range(a,b){return fil().filter(function(o){var dl=Math.round((o.t-T)/DAY);return dl>=a&&dl<=b;});}
 function build(){root.innerHTML='';
- var top=el('div','cc-top','<div class="cc-asof">Today (IST): <b>'+fmt(T)+'</b> &middot; Data last reviewed: <b>'+fmt(iso(D.last))+'</b></div>');root.appendChild(top);
+ var top=el('div','cc-top','<div class="cc-asof">Today (IST): <b>'+fmt(T)+'</b> &middot; Data last reviewed: <b>'+fmt(iso(D.last))+'</b> &middot; Data source: <b>'+SRC.label+'</b></div>');root.appendChild(top);
  var cnt={t:range(0,0).length,tm:range(1,1).length,w:range(0,7).length,f:range(0,15).length,m:range(0,30).length,o:fil().filter(function(o){return o.st.key==='over'}).length};
  var stats=el('div','cc-stats');[['0','Due today',cnt.t],['1','Due tomorrow',cnt.tm],['7','Next 7 days',cnt.w],['15','Next 15 days',cnt.f],['30','Next 30 days',cnt.m],['over','Date passed, filing status unknown',cnt.o]].forEach(function(x){var b=el('button','cc-st'+(x[0]==='over'?' red':'')+(state.view===x[0]?' on':''),'<b>'+x[2]+'</b><span>'+x[1]+'</span>');b.type='button';b.onclick=function(){state.view=x[0];build();};stats.appendChild(b);});
  var cm=parts(T),nm=cm.m===12?{y:cm.y+1,m:1}:{y:cm.y,m:cm.m+1};
@@ -115,7 +115,21 @@ function fyView(){var bar=el('div','cc-f');bar.style.gridTemplateColumns='1fr';v
  root.appendChild(el('p','cc-note','Due dates falling between 1 April '+state.fy+' and 31 March '+(state.fy+1)+', grouped by month. Data is built for a window of about 14 months from today, so dates beyond it are not listed.'));
  var list=el('div','cc-list'),last='';if(!arr.length)list.appendChild(el('div','cc-empty','No due dates in the data window for this financial year and filter.'));
  arr.forEach(function(o){var p=parts(o.t),k=MONL[p.m-1]+' '+p.y;if(k!==last){list.appendChild(el('h4',null,k));last=k;}list.appendChild(item(o));});root.appendChild(list);}
-build();
+var SRC={label:'Built-in data (static)',mode:'static'};
+var DBC={url:'https://mysdjdkgpwudrrrwdgag.supabase.co',key:'sb_publishable_gYMrkolgWK1ArIL9cNyNFA_w3Nsrao5'};
+/* Optional live data from the database (read-only, public key). Any failure keeps the built-in data above. */
+function dbSync(){if(!window.fetch||!DBC.url)return;var ctl=window.AbortController?new AbortController():null;var to=setTimeout(function(){if(ctl)ctl.abort();},6000);
+ var H={apikey:DBC.key};function g(p){return fetch(DBC.url+'/rest/v1/'+p,{headers:H,signal:ctl?ctl.signal:undefined}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();});}
+ Promise.all([g('reg_rule?select=*&active=eq.true&limit=1000'),g('reg_occurrence?select=rule_id,due_date,period_label,original_label,is_extended,is_reported,notice_key&order=due_date&limit=5000')]).then(function(x){clearTimeout(to);
+  var rules=x[0],occ=x[1];if(!Array.isArray(rules)||!Array.isArray(occ)||rules.length<50||occ.length<100)throw new Error('incomplete');
+  var map={};rules.forEach(function(q){map[q.id]={id:q.id,n:q.name,f:q.form||'',act:q.act||'',ap:q.applies||'',tg:q.tg||[],c:q.category,v:q.tier,nx:q.notice_key||'',pn:q.portal_name||'',pu:q.portal_url||'',note:q.note||'',s:q.sched};});
+  var all=[],last=0;occ.forEach(function(o){var r=map[o.rule_id];if(!r)return;var t=iso(o.due_date);if(t>last)last=t;all.push({t:t,per:o.period_label,orig:o.original_label||undefined,ext:!!o.is_extended,rep:!!o.is_reported,nx:o.notice_key||'',r:r});});
+  if(all.length<occ.length*0.99||last<T+60)throw new Error('stale or inconsistent');
+  all.sort(function(a,b){return a.t-b.t||a.r.n.localeCompare(b.r.n);});all.forEach(function(o){o.st=status(o);});
+  ALL.length=0;all.forEach(function(o){ALL.push(o);});EVENTS.length=0;rules.forEach(function(q){if(q.sched&&q.sched.t==='E')EVENTS.push(map[q.id]);});
+  window.MC_ALL=ALL;SRC.label='Live database';SRC.mode='db';build();
+ }).catch(function(e){clearTimeout(to);SRC.mode='static';try{console.info('MADIVA calendar: using built-in data ('+e.message+')');}catch(z){}});}
+build();dbSync();
 // updates feed
 var ub=document.getElementById('cc-updates');if(ub){var uk='all',uc='all';var ctr=el('div','cc-f');ctr.style.gridTemplateColumns='1fr 1fr';
  var a=el('select');a.setAttribute('aria-label','Type of update');a.innerHTML='<option value="all">All updates</option><option value="ext">Extended due dates</option><option value="change">Statutory and system changes</option><option value="notif">Recently issued notices and advisories</option>';
