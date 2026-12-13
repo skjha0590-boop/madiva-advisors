@@ -36,7 +36,7 @@ if(P==='dash'){var TOK=null,ME=null,CID=null,CUR='overview',ACC=null;
  var NAV=[['overview','Overview'],['profile','My profile'],['regs','Registrations'],['services','Service requests'],['cal','Compliance calendar'],['docs','Documents'],['support','Support tickets'],['notes','Notifications'],['privacy','Privacy and data requests']];
  var out=$('dout'),nav=$('dnav');
  function menu(){nav.innerHTML=NAV.map(function(n){return '<button type="button" data-k="'+n[0]+'" class="'+(n[0]===CUR?'on':'')+'">'+n[1]+'</button>';}).join('');}
- nav.addEventListener('click',function(ev){var k=ev.target.getAttribute&&ev.target.getAttribute('data-k');if(k){CUR=k;menu();show();}});
+ nav.addEventListener('click',function(ev){var k=ev.target.getAttribute&&ev.target.getAttribute('data-k');if(k){CUR=k;menu();show();A.log('module_view',k,TOK);}});
  function R(path){return A.rest(path,TOK).then(function(r){return r.ok&&Array.isArray(r.body)?r.body:[];});}
  function show(){out.innerHTML='<p class="muted">Loading...</p>';({overview:vOverview,profile:vProfile,regs:vRegs,services:vServices,cal:vCal,docs:vDocs,support:vSupport,notes:vNotes,privacy:vPrivacy})[CUR]();}
  function vOverview(){Promise.all([R('client_profile_request?select=kind,status,review_note,created_at&order=created_at.desc&limit=1'),R('service_request?select=id,status'),R('notifications?select=id,read&read=eq.false')]).then(function(a){var pr=a[0][0];
