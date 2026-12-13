@@ -20,6 +20,7 @@ _NEW={
 _by={x[0]:x for x in SERVICE_LIST}
 _lead=[(f,_NEW[f][0],_by[f][2],_NEW[f][1]) for f in _NEW if f in _by]
 SERVICE_LIST=_lead+[x for x in SERVICE_LIST if x[0] not in _NEW]
+SERVICE_AZ=sorted(SERVICE_LIST,key=lambda x:x[1].lower())
 OUT=os.path.join(HERE,'..','dist')
 SITE_URL=os.environ.get('SITE_URL','').rstrip('/')
 if 'github.io' in SITE_URL: SITE_URL='https://madiva.in'  # official domain is canonical
@@ -250,7 +251,7 @@ cc=('<section class="sec cc" id="compliance-centre"><div class="wrap"><div class
  '<div class="cc-sec"><h3>Applicability guide</h3><p class="cc-note">Choose a taxpayer type to filter the calendar. Applicability depends on your facts, so treat this as a starting point.</p><div id="cc-guide"></div></div>'
  '<div class="cc-sec"><h3>How this page is updated</h3><div class="cc-box"><p>This site is static, so it does not check government portals by itself. The compliance database is reviewed by a person and published with the date of review shown above. A scheduled automatic check reports broken official links and changes to a short list of public pages, but never changes the published data. Any new notification is entered only after it is read on the official source.</p><ul>%s</ul></div></div>'
  '<p class="cc-disc">%s</p></div></section>')%(_pend,_hist,e(CCDISC))
-body=hero('Our Services','Tax, accounting and compliance services, plus a daily statutory compliance centre.','Services','services')+'<main id="main">'+cc+'<section class="sec" id="our-services"><div class="wrap"><div class="sh"><div><p class="eyebrow dk">What we do</p><h2>Our services</h2></div></div><div class="pgrid">%s</div></div></section>%s</main>'%(''.join(pcard(f,k,l,s) for f,l,k,s in SERVICE_LIST),cta())
+body=hero('Our Services','Tax, accounting and compliance services, plus a daily statutory compliance centre.','Services','services')+'<main id="main">'+cc+'<section class="sec" id="our-services"><div class="wrap"><div class="sh"><div><p class="eyebrow dk">What we do</p><h2>Our services</h2></div></div><div class="pgrid">%s</div></div></section>%s</main>'%(''.join(pcard(f,k,l,s) for f,l,k,s in SERVICE_AZ),cta())
 body+='<script src="assets/compliance-data.js"></script><script src="assets/compliance.js"></script>'
 page('services.html','Services and Compliance Calendar | MADIVA ARTHNITI ADVISORS LLP, Kolkata','Statutory compliance calendar and due dates for GST, income tax, TDS, MCA, LLP, EPF and ESIC and professional tax, with daily updates and tax, accounting and compliance services in Kolkata.','services.html',body,'<link rel="stylesheet" href="assets/compliance.css">')
 
@@ -285,7 +286,7 @@ def reg_body(fn,p,side):
       ''.join('<p>%s</p>'%x for x in p['defn']),L(p['elig']),L(p['benefits']),ex,kd,L(p['docs']),''.join('<li>%s</li>'%x for x in p['steps']),p['govfee'],PROF_FEE,L(p['laws']),srcs,ASOF,COMMON_NOTE,fq,side,WA,C['phone'],cta())
 for fn,p in ALLSVC.items():
     if 'handles' not in p:
-        side=''.join('<li><a href="%s"%s>%s</a></li>'%(f,' class="on"' if f==fn else '',l) for f,l,k,s in SERVICE_LIST)
+        side=''.join('<li><a href="%s"%s>%s</a></li>'%(f,' class="on"' if f==fn else '',l) for f,l,k,s in SERVICE_AZ)
         faqld=json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in p['faq']]})
         svcld=json.dumps({"@context":"https://schema.org","@type":"Service","name":p['h1'],"description":p['desc'],"serviceType":p['nav'],"provider":{"@type":"ProfessionalService","name":"MADIVA ARTHNITI ADVISORS","url":SITE_URL+"/"},"areaServed":"India"})
         kwm='<meta name="keywords" content="%s">'%e(p['kw'])
@@ -293,7 +294,7 @@ for fn,p in ALLSVC.items():
         continue
     hs=hcards(p['handles']); ds=''.join('<li>%s</li>'%x for x in p['docs'])
     fq=''.join('<details><summary>%s</summary><p>%s</p></details>'%(q,a) for q,a in p['faq'])
-    side=''.join('<li><a href="%s"%s>%s</a></li>'%(f,' class="on"' if f==fn else '',l) for f,l,k,s in SERVICE_LIST)
+    side=''.join('<li><a href="%s"%s>%s</a></li>'%(f,' class="on"' if f==fn else '',l) for f,l,k,s in SERVICE_AZ)
     faqld=json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in p['faq']]})
     k=SVC_IMG.get(fn,'services')
     chall=[('Deadlines that do not move','Statutory dates are fixed, while client records often arrive late.'),('Mismatched records','Books, returns and portal data rarely agree without reconciliation.'),('Changing rules','Forms, thresholds and procedures change often.')]
