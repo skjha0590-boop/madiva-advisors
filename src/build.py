@@ -46,6 +46,9 @@ PU_TOOLS=''.join(_pc(*x) for x in [
  ('Google Docs','Collaborative online documents','https://docs.google.com/','Dc'),
  ('Google Sheets','Online spreadsheets and data','https://sheets.google.com/','Sh'),
  ('Google Forms','Online forms and surveys','https://forms.google.com/','Fm')])
+QA_CARDS+=''.join(_pc(*x) for x in [
+ ('Groww','Investing and trading platform','https://groww.in/','Gr'),
+ ('Motilal Oswal','Broking and investment services','https://www.motilaloswal.com/','MO')])
 PU_GOV=''.join(_pc(*x) for x in [
  ('Income Tax','Returns, e-proceedings and statements','https://www.incometax.gov.in/','IT'),
  ('GST Portal','Registration, returns, payments and notices','https://www.gst.gov.in/','GS'),
