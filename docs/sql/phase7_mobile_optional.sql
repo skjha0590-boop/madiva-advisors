@@ -19,3 +19,7 @@ begin
 end $$;
 revoke all on function public.ca_register_profile(text,text,boolean) from public, anon;
 grant execute on function public.ca_register_profile(text,text,boolean) to authenticated;
+
+-- phase7b: unverified email returns {ok:false,pending:'email_verification'} instead of raising; consent_at recorded explicitly;
+-- input errors carry SQLSTATE 22023, no session 28000. Owner postgres, SECURITY DEFINER, search_path=public, EXECUTE: authenticated only.
+-- (Final function body is the one applied as migration phase7b_register_profile_unverified_soft.)
