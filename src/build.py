@@ -7,6 +7,19 @@ exec(open(os.path.join(HERE,'content.py'),encoding='utf-8').read())
 exec(open(os.path.join(HERE,'content2.py'),encoding='utf-8').read())
 exec(open(os.path.join(HERE,'content4.py'),encoding='utf-8').read())
 SERVICE_LIST=list(SERVICE_LIST)+list(REG_LIST)
+# Positioning update: the eight professional service areas lead the list (same page files, new headings and descriptions).
+_NEW={
+'gst-consultancy.html':('GST and Indirect Tax Advisory','Registration strategy, input tax credit governance, return and reconciliation oversight, and representation in notices and assessments.'),
+'income-tax.html':('Direct Taxation and Tax Planning','Regime evaluation, tax computation, advance tax planning and structured planning for individuals, firms, LLPs and companies.'),
+'tds.html':('TDS and TCS Compliance','Withholding determination, return preparation, reconciliation with Form 26AS and AIS, and resolution of defaults.'),
+'accounting-bookkeeping.html':('Accounting, Financial Reporting and MIS','Books of account, financial statements under applicable frameworks, and management information built for decisions.'),
+'management-reporting.html':('Financial Management and Business Analytics','Cash-flow monitoring, ratio and variance analysis, budgeting support and performance reporting.'),
+'roc-mca-compliance.html':('Corporate Law, ROC and MCA Compliance','Annual and event-based filings, statutory records and board resolutions under the Companies Act, 2013.'),
+'llp-incorporation.html':('LLP Formation and Regulatory Advisory','LLP incorporation, agreement structuring, annual filings, and changes in partners or designated partners.'),
+'business-advisory.html':('Business Structuring, MSME and Startup Advisory','Entity selection, Udyam and Startup India registrations, and compliance roadmaps for growing enterprises.')}
+_by={x[0]:x for x in SERVICE_LIST}
+_lead=[(f,_NEW[f][0],_by[f][2],_NEW[f][1]) for f in _NEW if f in _by]
+SERVICE_LIST=_lead+[x for x in SERVICE_LIST if x[0] not in _NEW]
 OUT=os.path.join(HERE,'..','dist')
 SITE_URL=os.environ.get('SITE_URL','').rstrip('/')
 if 'github.io' in SITE_URL: SITE_URL='https://madiva.in'  # official domain is canonical
@@ -159,12 +172,12 @@ def footer():
      '<div><h4>About and Policies</h4><ul>'+ab+'</ul></div>'
      '<div><h4>Contact Us</h4><ul>'+ct+'</ul><div class="ft2-soc">%s%s%s%s%s</div></div></div>'
      '<div class="ft2-txt"><p>&copy; <span id="yr">2026</span> %s. All rights reserved.</p>'
-     '<p>Legal entity: %s (formerly known as %s), a Limited Liability Partnership. LLPIN: %s. GSTIN: %s (West Bengal). Registered office: %s.</p>'
+     '<p>Legal entity: %s, a Limited Liability Partnership. LLPIN: %s. GSTIN: %s (West Bengal). Registered office: %s.</p>'
      '<p>%s</p>'
      '<p>MADIVA ARTHNITI ADVISORS&trade; is the brand name of the firm. The &trade; symbol shows that the firm claims the mark; it does not mean the mark is registered. This website is not an official government website and is not endorsed by any government authority. Related government sites open in a new tab and are owned by the respective authorities.</p></div></div></footer>'
      '<a class="wa-float" href="%s" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">%s</a>'
      '<div class="dock"><a href="tel:+91%s">%s<span>Call</span></a><a href="%s" target="_blank" rel="noopener">%s<span>WhatsApp</span></a><a href="mailto:%s">%s<span>Email</span></a></div>'
-     '<script src="assets/config.js"></script><script src="assets/site.js"></script><script src="assets/protect.js" defer></script></body></html>')%(ic(WA,'WhatsApp',WAI,1),ic('tel:+91'+C['phone'],'Call',PHI),ic('mailto:'+C['email'],'Email',MLI),ic(MAP,'Map',PIN,1),soc(),C['name'],C['name'],C['former'],C['llpin'],C['gstin'],e(C['addr']),e(DISCLAIMER),WA,raw(WAI,28),C['phone'],raw(PHI),WA,raw(WAI),C['email'],raw(MLI))
+     '<script src="assets/config.js"></script><script src="assets/site.js"></script><script src="assets/protect.js" defer></script></body></html>')%(ic(WA,'WhatsApp',WAI,1),ic('tel:+91'+C['phone'],'Call',PHI),ic('mailto:'+C['email'],'Email',MLI),ic(MAP,'Map',PIN,1),soc(),C['name'],C['name'],C['llpin'],C['gstin'],e(C['addr']),e(DISCLAIMER),WA,raw(WAI,28),C['phone'],raw(PHI),WA,raw(WAI),C['email'],raw(MLI))
 def hero(h1,intro,crumb=None,key='about'):
     return ('<section class="phero" style="--bg:url(%s)"><div class="wrap">%s<h1>%s</h1><p class="lead">%s</p></div></section>')%(bgurl(key),'<p class="crumb"><a href="index.html">Home</a> / %s</p>'%crumb if crumb else '',h1,intro)
 def cta(title='Talk to us about your requirement',txt='Share your question on WhatsApp or call us. We reply during office hours.'):
@@ -175,17 +188,17 @@ page=lambda fn,t,d,cur,body,extra='': write(fn,head(fn,t,d,extra)+header(cur)+bo
 
 # ---------------- HOME ----------------
 t='MADIVA ARTHNITI ADVISORS LLP | Tax, GST and Compliance Advisory, Kolkata'
-d='Tax, GST, TDS, accounting, audit support and ROC/MCA compliance advisory from Kolkata. MADIVA ARTHNITI ADVISORS LLP (LLPIN ACE-8422).'
+d='Tax, GST, TDS, accounting, audit support and ROC/MCA compliance advisory from Kolkata. MADIVA ARTHNITI ADVISORS LLP.'
 svc_cards=''.join(pcard(f,k,l,s) for f,l,k,s in SERVICE_LIST[:8])
 ind_cards=''.join('<a class="ic-card" href="industries.html#%s" style="--bg:url(%s)"><span>%s</span></a>'%(s,U%(PH[k],520),n) for s,n,k in INDUSTRY_LIST)
 ins_cards=''.join('<a class="pc" href="insight-%s.html"><div class="pc-i">%s</div><div class="pc-b"><span class="tagc">%s</span><h3>%s</h3><p>%s</p><span class="more">Read more %s</span></div></a>'%(a[0],img(a[3],640,420,a[2]),a[1],a[2],a[5],raw(ARR,16)) for a in ARTICLES[:3])
 stats=''.join('<div><b>%s</b><span>%s</span><small>%s</small></div>'%s for s in STATS)
 why=''.join('<li>%s</li>'%x for x in APART)
 steps=''.join('<div class="stp"><b>%02d</b><h4>%s</h4><p>%s</p></div>'%(i+1,a,b) for i,(a,b) in enumerate([('Understand','We listen to your business, your records and your deadlines.'),('Validate','We reconcile and resolve mismatches before anything is filed.'),('Prepare','Working papers and drafts with control checks.'),('Review','Partner review before it reaches you or the authorities.'),('File and track','Filing with proof, and a calendar for what comes next.')]))
-body=('<main id="main"><section class="hero" style="--bg:url(%s)"><div class="wrap hero-in"><div class="hero-t"><p class="eyebrow">Kolkata &middot; Tax, Compliance and Advisory</p><h1>Principled finance.<br><em>Precise compliance.</em></h1>'
- '<p class="lead">MADIVA ARTHNITI ADVISORS LLP helps owner-managed businesses, companies and individuals stay accurate, compliant and confident, with partner-led delivery and 21+ years of combined partner experience.</p>'
- '<div class="hero-b"><a class="btn gold" href="%s" target="_blank" rel="noopener">%s WhatsApp Enquiry</a><a class="btn ghost" href="services.html">Explore services</a></div></div>'
- '<div class="hero-card"><img src="assets/logo.png" alt="MADIVA ARTHNITI ADVISORS LLP" width="120" height="120"><p class="hc-n">%s</p></div></div></section>'
+body=('<main id="main"><section class="hero" style="--bg:url(%s)"><div class="wrap hero-in"><div class="hero-t"><p class="eyebrow">Kolkata &middot; Tax, Finance and Corporate Advisory</p><h1>Strategic Financial Advisory.<br><em>Regulatory Excellence. Business Growth.</em></h1>'
+ '<p class="lead">MADIVA ARTHNITI ADVISORS&trade; LLP advises enterprises, companies and individuals on taxation, financial reporting and corporate regulation, with partner-led delivery and 21+ years of combined partner experience.</p>'
+ '<div class="hero-b"><a class="btn gold" href="%s" target="_blank" rel="noopener">%s WhatsApp Enquiry</a><a class="btn ghost" href="services.html">Explore our expertise</a></div></div>'
+ '<div class="hero-card"><img src="assets/logo.png" alt="MADIVA ARTHNITI ADVISORS LLP" width="120" height="120"><p class="hc-n">%s</p><ul><li>Tax and Regulatory Advisory</li><li>Financial Reporting and Analytics</li><li>Corporate Law and Governance</li><li>Business Structuring and Growth</li></ul></div></div></section>'
  '<section class="sec"><div class="wrap"><div class="sh"><div><p class="eyebrow dk">What we do</p><h2>Services built around your compliance calendar</h2></div><a class="btn navy sm" href="services.html">All services</a></div><div class="pgrid">%s</div></div></section>'
  '<section class="stats"><div class="wrap"><div class="sg">%s</div><p class="note">Figures are approximate and taken from the firm\'s own records. No client is named, to protect confidentiality.</p></div></section>'
  '<section class="sec alt"><div class="wrap"><div class="sh"><div><p class="eyebrow dk">Industry expertise</p><h2>Knowledge of how different businesses run</h2></div><a class="btn navy sm" href="industries.html">All industries</a></div><div class="igrid">%s</div></div></section>'
@@ -204,15 +217,15 @@ prom=''.join('<div class="pr"><b>%02d</b><h4>%s</h4><p>%s</p></div>'%(n+1,a,t) f
 ul=lambda items:''.join('<span>%s</span>'%x for x in items)
 body=hero('About Us','One firm. Every compliance. Partner-led.','About Us','about')+('<main id="main"><section class="sec" id="who"><div class="wrap two"><div><h2>Who we are</h2>'
  '<p>%s is a Kolkata-based professional consultancy offering integrated services in direct and indirect taxation, accounting and financial reporting, audit support, and corporate and LLP compliance. We act as a single point of responsibility for our clients\' recurring statutory obligations, and for the moments that matter: new registrations, departmental notices, changes in constitution and bank finance.</p>'
- '<p>The firm began as %s. As the practice grew in scope, the partners adopted a name that better reflects its purpose; the firm is now %s, with its LLP identity, GST registration, partners and commitments to clients unchanged.</p><p>%s</p></div>'
- '<div>%s<div class="facts"><h3>Firm details</h3><dl><dt>Name</dt><dd>%s</dd><dt>Formerly</dt><dd>%s</dd><dt>Constitution</dt><dd>Limited Liability Partnership</dd><dt>LLPIN</dt><dd>%s</dd><dt>GSTIN</dt><dd>%s (West Bengal)</dd><dt>Registered office</dt><dd>%s</dd></dl></div></div></div></section>'
+ '<p>%s is a partner-led practice. Its LLP identity, GST registration and partners are set out in the firm details alongside.</p><p>%s</p></div>'
+ '<div>%s<div class="facts"><h3>Firm details</h3><dl><dt>Name</dt><dd>%s</dd><dt>Constitution</dt><dd>Limited Liability Partnership</dd><dt>LLPIN</dt><dd>%s</dd><dt>GSTIN</dt><dd>%s (West Bengal)</dd><dt>Registered office</dt><dd>%s</dd></dl></div></div></div></section>'
  '<section class="sec alt"><div class="wrap two vm"><div class="vmc"><p class="eyebrow dk">Our vision</p><p>To be recognised as one of the most trusted tax, finance and compliance consultancies for growing businesses in eastern India.</p></div><div class="vmc"><p class="eyebrow dk">Our mission</p><p>To simplify taxation, accounting and regulatory compliance through sound judgement, systematic processes and dependable, personal support.</p></div></div></section>'
  '<section class="sec" id="approach"><div class="wrap"><h2>Our approach</h2><div class="hgrid">%s</div><div class="flow">Understand &rarr; Scope &rarr; Onboard &rarr; Validate &rarr; Review &rarr; File &rarr; Track</div>'
  '<p class="muted">Quality and confidentiality: law checked for the period; reconciled before filing; partner maker-checker review; every working documented; data used only for your work; nothing shared without consent. Technology: TallyPrime, Excel with control checks, government portals and digital signatures.</p></div></section>'
  '<section class="sec alt" id="values"><div class="wrap"><h2>Our values</h2><div class="hgrid">%s</div></div></section>'
  '<section class="sec" id="team"><div class="wrap"><h2>Leadership and team</h2><div class="team">%s</div></div></section>'
  '<section class="sec alt" id="why"><div class="wrap"><h2>Why choose MADIVA</h2><div class="prg">%s</div><h3 class="mt">Whom we serve</h3><div class="chips l">%s</div><h3 class="mt">Industries we know</h3><div class="chips l">%s</div><h3 class="mt">GST footprint: eleven states</h3><div class="chips l">%s</div><p class="muted">Figures are approximate. In keeping with our duty of confidentiality, no client is named.</p></div></section>%s</main>')%(
- C['name'],C['former'],C['name'],ARTHNITI,img('story',720,520,'Office'),C['name'],C['former'],C['llpin'],C['gstin'],e(C['addr']),hcards(MODELS),hcards(VALUES),team,prom,ul(SERVE),ul(INDUSTRIES),ul(STATES),cta())
+ C['name'],C['name'],ARTHNITI,img('story',720,520,'Office'),C['name'],C['llpin'],C['gstin'],e(C['addr']),hcards(MODELS),hcards(VALUES),team,prom,ul(SERVE),ul(INDUSTRIES),ul(STATES),cta())
 page('about.html','About Us | MADIVA ARTHNITI ADVISORS LLP, Kolkata','About MADIVA ARTHNITI ADVISORS LLP: who we are, our approach, values, leadership and why clients choose us. Partner-led tax, GST, accounts and compliance in Kolkata.','about.html',body)
 
 # ---------------- SERVICES INDEX ----------------
@@ -349,7 +362,7 @@ body+='<script>(function(){var $=function(i){return document.getElementById(i)},
 page('tools.html','Tools and Quick Guides | MADIVA ARTHNITI ADVISORS LLP','Free GST calculator and quick guides to the GST, income tax, TRACES and MCA portals.','tools.html',body.replace('%%','%'))
 
 # ---------------- LEGAL ----------------
-body=hero('Legal and Disclaimer','Disclaimer, privacy, accessibility and brand notices','Legal','about')+('<main id="main"><section class="sec"><div class="wrap narrow legal"><h2 id="disclaimer">Disclaimer</h2><p>%s</p><p>%s</p><h2 id="privacy">Privacy</h2><p>Details you send through the enquiry form, WhatsApp, email or phone are used to respond to your enquiry and to provide the service you ask for. Please do not send passwords, one-time codes, card or bank account numbers through this website or WhatsApp. Share identity or tax documents only after engagement and through the channel we confirm with you.</p><h2 id="accessibility">Accessibility</h2><p>We aim to keep this website readable on phones, tablets and computers, usable with a keyboard and clear in colour contrast. If you face difficulty using any page, write to <a href="mailto:%s">%s</a> or call %s and we will help.</p><h2 id="brand">Brand and Trade Mark</h2><p>MADIVA ARTHNITI ADVISORS&trade; is the brand name used by the firm. The legal entity is %s (formerly known as %s). The &trade; symbol shows that the firm claims trade mark rights in the brand. It does not state that the mark is registered. The logo and brand name may not be copied, altered or used without written permission of the firm.</p><p>This website is not an official government website. References to government portals, notifications and forms are for information, with links to the official sources.</p></div></section></main>')%(e(DISCLAIMER),e(CCDISC),C['email'],C['email'],C['phone_disp'],C['name'],C['former'])
+body=hero('Legal and Disclaimer','Disclaimer, privacy, accessibility and brand notices','Legal','about')+('<main id="main"><section class="sec"><div class="wrap narrow legal"><h2 id="disclaimer">Disclaimer</h2><p>%s</p><p>%s</p><h2 id="privacy">Privacy</h2><p>Details you send through the enquiry form, WhatsApp, email or phone are used to respond to your enquiry and to provide the service you ask for. Please do not send passwords, one-time codes, card or bank account numbers through this website or WhatsApp. Share identity or tax documents only after engagement and through the channel we confirm with you.</p><h2 id="accessibility">Accessibility</h2><p>We aim to keep this website readable on phones, tablets and computers, usable with a keyboard and clear in colour contrast. If you face difficulty using any page, write to <a href="mailto:%s">%s</a> or call %s and we will help.</p><h2 id="brand">Brand and Trade Mark</h2><p>MADIVA ARTHNITI ADVISORS&trade; is the brand name used by the firm. The legal entity is %s. The &trade; symbol shows that the firm claims trade mark rights in the brand. It does not state that the mark is registered. The logo and brand name may not be copied, altered or used without written permission of the firm.</p><p>This website is not an official government website. References to government portals, notifications and forms are for information, with links to the official sources.</p></div></section></main>')%(e(DISCLAIMER),e(CCDISC),C['email'],C['email'],C['phone_disp'],C['name'])
 page('legal.html','Legal and Disclaimer | MADIVA ARTHNITI ADVISORS LLP','Disclaimer, privacy, accessibility and brand and trade mark notice of MADIVA ARTHNITI ADVISORS™.','legal.html',body)
 
 # ---------------- PHASE A: STATUTORY PAYMENTS, TERMS, SECURITY, PRIVACY, DISCLAIMER, LEGAL LIBRARY, CERTIFICATIONS ----------------
@@ -357,7 +370,7 @@ def _ext(u,l): return '<a href="%s" target="_blank" rel="noopener noreferrer">%s
 def _lpage(fn,title,intro,crumb,inner,desc):
     b=hero(title,intro,crumb,'about')+'<main id="main"><section class="sec"><div class="wrap narrow legal">'+inner+'</div></section>'+cta()+'</main>'
     page(fn,title+' | MADIVA ARTHNITI ADVISORS LLP',desc,fn,b)
-_who='%s (formerly known as %s)'%(C['name'],C['former'])
+_who='%s'%C['name']
 SP=[('GST','GST Portal: Payment of tax (challan, PMT-06)','https://www.gst.gov.in/','Generate the challan from the Services menu, then pay through net banking, card, UPI or over the counter at an authorised bank. Match the payment to the correct head (IGST, CGST, SGST/UTGST, cess) and tax, interest, penalty or fee.'),
 ('Income tax','Income Tax e-Pay Tax','https://www.incometax.gov.in/','Pay advance tax, self-assessment tax, regular assessment tax and other dues using the e-Pay Tax service. Check the assessment year, the major and minor head and the type of payment before you submit.'),
 ('TDS and TCS','TRACES and e-Pay Tax','https://www.tdscpc.gov.in/','Deduction and collection of tax at source is deposited through a challan with the correct TAN, section and assessment year. Statements, correction statements and certificates are handled on TRACES.'),
@@ -451,10 +464,10 @@ body=body.replace('</main>',qa()+'</main>',1)+QA_JS
 page('contact.html','Contact Us | MADIVA ARTHNITI ADVISORS LLP, Kolkata','Contact MADIVA ARTHNITI ADVISORS LLP, Boral, Kolkata. Call, WhatsApp, email or send an enquiry.','contact.html',body)
 
 # ---------------- PROFILE / QR / CREDITS / 404 ----------------
-body=hero('Company Profile','Digital business card','Company Profile','about')+('<main id="main"><section class="sec"><div class="wrap"><div class="card-p"><img src="assets/logo.png" alt="" width="120" height="120"><h2>%s</h2><p class="muted">(Formerly known as %s)</p>'
+body=hero('Company Profile','Digital business card','Company Profile','about')+('<main id="main"><section class="sec"><div class="wrap"><div class="card-p"><img src="assets/logo.png" alt="" width="120" height="120"><h2>%s</h2>'
  '<dl><dt>LLPIN</dt><dd>%s</dd><dt>GSTIN</dt><dd>%s</dd><dt>Address</dt><dd>%s</dd><dt>Phone / WhatsApp</dt><dd>%s</dd><dt>Email</dt><dd>%s</dd></dl>'
  '<div class="cta-b"><a class="btn gold" href="tel:+91%s">Call</a><a class="btn gold" href="%s" target="_blank" rel="noopener">WhatsApp</a><a class="btn navy" href="%s" target="_blank" rel="noopener">Directions</a><a class="btn navy" href="madiva-contact.vcf" download>Save Contact</a><a class="btn ghost-d" href="company-profile.pdf" download>Download Profile (PDF)</a></div>'
- '<h3>Services</h3><div class="chips">%s</div></div></div></section></main>')%(C['name'],C['former'],C['llpin'],C['gstin'],e(C['addr']),C['phone_disp'],C['email'],C['phone'],WA,MAP,''.join('<span>%s</span>'%l for f,l,k,s in SERVICE_LIST))
+ '<h3>Services</h3><div class="chips">%s</div></div></div></section></main>')%(C['name'],C['llpin'],C['gstin'],e(C['addr']),C['phone_disp'],C['email'],C['phone'],WA,MAP,''.join('<span>%s</span>'%l for f,l,k,s in SERVICE_LIST))
 page('profile.html','Company Profile | MADIVA ARTHNITI ADVISORS LLP','Company profile and digital business card of MADIVA ARTHNITI ADVISORS LLP: contact, address, LLPIN, GSTIN and services.','profile.html',body)
 body=hero('Company Profile QR Code','Scan to open our company profile and save our contact.','QR Code','about')+('<main id="main"><section class="sec"><div class="wrap" style="text-align:center"><canvas id="qrc" width="480" height="480" style="max-width:100%;border:1px solid #ddd;border-radius:12px"></canvas><p class="muted" id="qrurl"></p><p><a class="btn gold" id="dl" href="qr.html" download="MADIVA_Profile_QR.png">Download QR (PNG)</a> <a class="btn navy" href="profile.html">Open profile page</a></p></div></section></main><script src="assets/qrcode.js"></script><script src="assets/qr-page.js"></script>')
 page('qr.html','Company Profile QR Code | MADIVA ARTHNITI ADVISORS LLP','Scan to open the company profile of MADIVA ARTHNITI ADVISORS LLP.','qr.html',body)

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # All public copy. Anything marked [CONFIRM] in CONFIRM_LIST must be approved by the firm before going live.
 CFG = dict(
-    name='MADIVA ARTHNITI ADVISORS LLP', short='MADIVA', former='JHA TAX CONSULTANT LLP',
+    name='MADIVA ARTHNITI ADVISORS LLP', short='MADIVA', former='',
     tag='Tax, compliance and accounting advisors, Kolkata',
     llpin='ACE-8422', gstin='19AAUFJ0829Q1ZE',
     phone='9051234504', phone_disp='+91 90512 34504', wa='919051234504',
@@ -173,6 +173,6 @@ STATES=['West Bengal','Jharkhand','Assam','Karnataka','Maharashtra','Bihar','Meg
 MODELS=[('Annual retainer','All recurring compliance for the year: accounts, GST, TDS, income tax and corporate filings, with periodic reviews.'),('Assignment','A defined deliverable: a registration, an annual filing, a set of accounts or a notice reply.'),('Event support','Incorporation, name change, partner or director changes, office shift, bank finance.'),('Periodic review','Review of books, GST credit, TDS and records, with a written list of corrections.')]
 PROMISES=[('Partner-led','Handled and reviewed by a partner'),('Law-accurate','Right law, right period'),('Validation first','Errors resolved before filing'),('Confidential','Your data stays yours'),('On time','Tracked early, finished early'),('One team','Tax, GST, accounts, corporate law')]
 ARTHNITI=('Arthniti is a Sanskrit and Hindi word formed from Artha, meaning wealth, economy and well-being, and Niti, meaning policy, principle and sound judgement. Together, Arthniti signifies the principled and well-planned management of wealth. Advisors describes our role: to guide, explain and support, so that clients can take informed decisions with confidence.')
-TAGLINE='Principled finance. Precise compliance.'
+TAGLINE='Strategic Financial Advisory. Regulatory Excellence. Business Growth.'
 
 CONFIRM_LIST+=['Whether Udyam number, trade licence number, PAN and DPINs (printed in the PDF profile) may appear on the website: currently NOT shown','Website statistics are taken from the firm\'s Corporate Profile PDF (round figures)']
