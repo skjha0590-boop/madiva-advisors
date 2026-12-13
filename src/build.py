@@ -40,23 +40,24 @@ LI_CARD='''<a class="qa-card" href="https://www.linkedin.com/company/145581775/"
 def _pc(name,sub,url,ab):
     return ('<a class="qa-card" href="%s" target="_blank" rel="noopener noreferrer"><span class="qa-ic"><span class="qa-ab" aria-hidden="true">%s</span></span><span class="qa-t"><b>%s</b><small>%s</small></span><span class="qa-go" aria-hidden="true">Open &#8599;</span><span class="sr">%s (opens the official website in a new tab)</span></a>')%(url,ab,name,sub,name)
 PU_TOOLS=''.join(_pc(*x) for x in [
- ('Google Maps','Locations and directions','https://maps.google.com/','Mp'),
- ('YouTube','Videos and tutorials','https://www.youtube.com/','YT'),
- ('Google Docs','Documents online','https://docs.google.com/','Dc'),
- ('Google Sheets','Spreadsheets online','https://sheets.google.com/','Sh'),
- ('Google Forms','Forms and surveys','https://forms.google.com/','Fm'),
- ('Zoom','Video meetings','https://zoom.us/','Zm'),
- ('Microsoft Teams','Chat and meetings','https://www.microsoft.com/microsoft-teams/group-chat-software','Tm'),
- ('Telegram','Messaging','https://telegram.org/','Tg')])
+ ('Google Maps','Maps, locations and directions','https://maps.google.com/','Mp'),
+ ('YouTube','Video learning and tutorials','https://www.youtube.com/','YT'),
+ ('Google Docs','Collaborative online documents','https://docs.google.com/','Dc'),
+ ('Google Sheets','Online spreadsheets and data','https://sheets.google.com/','Sh'),
+ ('Google Forms','Online forms and surveys','https://forms.google.com/','Fm'),
+ ('Zoom','Video meetings and webinars','https://zoom.us/','Zm'),
+ ('Microsoft Teams','Team chat and meetings','https://www.microsoft.com/microsoft-teams/group-chat-software','Tm'),
+ ('Telegram','Secure messaging','https://telegram.org/','Tg')])
 PU_GOV=''.join(_pc(*x) for x in [
- ('Income Tax','e-Filing portal','https://www.incometax.gov.in/','IT'),
- ('GST Portal','Returns and registration','https://www.gst.gov.in/','GS'),
- ('MCA','Company and LLP filings','https://www.mca.gov.in/','MC'),
- ('TRACES','TDS and TCS','https://www.tdscpc.gov.in/','TR'),
- ('EPFO','Provident fund','https://www.epfindia.gov.in/','PF'),
- ('UIDAI','Aadhaar services','https://uidai.gov.in/','UI'),
- ('DigiLocker','Digital documents','https://www.digilocker.gov.in/','DL'),
- ('Udyam','MSME registration','https://udyamregistration.gov.in/','UD')])
+ ('Income Tax','Returns, e-proceedings and statements','https://www.incometax.gov.in/','IT'),
+ ('GST Portal','Registration, returns, payments and notices','https://www.gst.gov.in/','GS'),
+ ('MCA','Company and LLP filings and records','https://www.mca.gov.in/','MC'),
+ ('TRACES','TDS and TCS statements, certificates and defaults','https://www.tdscpc.gov.in/','TR'),
+ ('EPFO','Provident fund member and employer services','https://www.epfindia.gov.in/','PF'),
+ ('UIDAI','Aadhaar services and updates','https://uidai.gov.in/','UI'),
+ ('DigiLocker','Authentic digital documents and certificates','https://www.digilocker.gov.in/','DL'),
+ ('Udyam','MSME registration and certificate','https://udyamregistration.gov.in/','UD'),
+ ('GeM','Government e-Marketplace for public procurement','https://gem.gov.in/','GM')])
 def qa(h='qa'):
     return ('<section class="sec qa" id="quick-access" aria-labelledby="qa-h"><div class="wrap"><div class="sh"><div><p class="eyebrow dk">Digital communication</p><h2 id="qa-h">Quick Access</h2></div></div>'
      '<p class="qa-lead">Reach MADIVA directly, or open your own email, calendar and meeting tools in one click.</p>'
@@ -161,7 +162,7 @@ def footer():
     X=lambda h,l:'<a href="%s" target="_blank" rel="noopener noreferrer">%s %s</a>'%(h,l,EX)
     sv=lis([A(f,l) for f,l,k,s in SERVICE_LIST[:8]]+[A('services.html','All services')])
     hp=lis([A('contact.html','Client Engagement'),A('contact.html#enquiry','Professional Enquiries'),A('services.html#compliance-centre','Statutory Compliance Calendar'),A('services.html#cc-updates','Daily Compliance Intelligence'),A('news.html','Regulatory Intelligence &amp; Updates'),A('insights.html','Taxation and Corporate Law Insights'),A('state-tax-guide.html','State-wise Taxation Reference'),A('tools.html','Professional Tools &amp; Technical Resources')])
-    rs=lis([X('https://www.gst.gov.in/','GST Portal'),X('https://www.incometax.gov.in/','Income Tax e-Filing'),X('https://www.mca.gov.in/','Ministry of Corporate Affairs'),X('https://www.tdscpc.gov.in/','TRACES (TDS)'),X('https://udyamregistration.gov.in/','Udyam Registration'),X('https://www.nsws.gov.in/','National Single Window System'),X('https://www.dgft.gov.in/','DGFT'),X('https://www.icegate.gov.in/','ICEGATE'),A('resources.html#portals','All Government Portals')])
+    rs=lis([X('https://www.gst.gov.in/','GST Portal'),X('https://www.incometax.gov.in/','Income Tax e-Filing'),X('https://www.mca.gov.in/','Ministry of Corporate Affairs'),X('https://www.tdscpc.gov.in/','TRACES (TDS)'),X('https://udyamregistration.gov.in/','Udyam Registration'),X('https://www.nsws.gov.in/','National Single Window System'),X('https://www.dgft.gov.in/','DGFT'),X('https://www.icegate.gov.in/','ICEGATE'),X('https://gem.gov.in/','Government e-Marketplace (GeM)'),A('resources.html#portals','All Government Portals')])
     ab=lis([A('about.html','Corporate Overview'),A('profile.html','Firm Profile'),A('industries.html','Industry Expertise'),A('resources.html','Knowledge Resources'),A('legal.html','Legal &amp; Regulatory Disclosures'),A('terms.html','Terms of Use'),A('privacy.html','Privacy &amp; Data Protection'),A('disclaimer.html','Disclaimer'),A('information-security.html','Information Security'),A('legal-library.html','Legal Library'),A('statutory-payments.html','Statutory Payments'),A('legal.html#accessibility','Accessibility Statement'),A('legal.html#brand','Brand &amp; Intellectual Property'),A('credits.html','Image and Content Credits')])
     ic=lambda href,lab,svg,ext='': '<a class="ft-ic" href="%s" aria-label="%s"%s>%s</a>'%(href,lab,' target="_blank" rel="noopener"' if ext else '',raw(svg,20))
     ct=('<li><a href="tel:+91%s">Customer care: %s</a></li><li><a href="mailto:%s">%s</a></li><li class="ft2-addr">%s</li>'%(C['phone'],C['phone_disp'],C['email'],C['email'],e(C['addr'])))
