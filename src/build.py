@@ -112,7 +112,7 @@ def head(fn,title,desc,extra='',ogimg='assets/og-image.jpg'):
         extra+='<script type="application/ld+json">%s</script>'%json.dumps(_ld)
     extra=ws+extra
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="description" content="%s">%s%s<meta name="theme-color" content="#0E1F3D">'
-     '<link rel="icon" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="preconnect" href="https://images.unsplash.com" crossorigin><link rel="stylesheet" href="assets/style.css">%s%s</head><body>')%(e(title),e(desc),canon(fn),og,'<script type="application/ld+json">%s</script>'%ld if ld else '',extra)
+     '<script src="assets/maintenance.js"></script><link rel="icon" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="preconnect" href="https://images.unsplash.com" crossorigin><link rel="stylesheet" href="assets/style.css">%s%s</head><body>')%(e(title),e(desc),canon(fn),og,'<script type="application/ld+json">%s</script>'%ld if ld else '',extra)
 def links(items,cls=''): return ''.join('<a href="%s">%s</a>'%(a,b) for a,b in items)
 def mega():
     svc=''.join('<a href="%s"><b>%s</b><small>%s</small></a>'%(f,l,s) for f,l,k,s in SERVICE_AZ)
