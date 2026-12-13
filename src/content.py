@@ -5,7 +5,7 @@ CFG = dict(
     tag='Tax, compliance and accounting advisors, Kolkata',
     llpin='ACE-8422', gstin='19AAUFJ0829Q1ZE',
     phone='8961381535', phone_disp='+91 89613 81535', wa='918961381535',
-    email='skjha0590@gmail.com',           # replace with the official domain email when created
+    email='info@madiva.in',
     addr1='3rd Floor, Flat No. 3D, Block 1, BSA Nagar Housing Complex Phase 1, Holding No. 366, Malipara, Santanu Bastralay, Boral',
     city='Kolkata', pin='700154', state='West Bengal',
     hours='[Office hours - to be confirmed]',
@@ -147,7 +147,6 @@ PAGES = {
 DISCLAIMER = ('For general information only; not professional advice. Work reserved for practising Chartered Accountants or Company Secretaries is carried out by independent practising professionals. Portfolio figures are approximate.')
 CONFIRM_LIST = [
  'Domain name (madiva.in provisional) and whether it is available and bought',
- 'Official email on the domain (currently skjha0590@gmail.com is used)',
  'Office hours (placeholder shown)',
  
  
