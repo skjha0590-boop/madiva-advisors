@@ -4,7 +4,7 @@ CFG = dict(
     name='MADIVA ARTHNITI ADVISORS LLP', short='MADIVA', former='',
     tag='Tax, compliance and accounting advisors, Kolkata',
     llpin='ACE-8422', gstin='',
-    phone='9051234504', phone_disp='+91 90512 34504', wa='919051234504',
+    phone='9051234504', phone_disp='+91 90512 34504', wa='918961381535',
     email='info@madiva.in',
     addr1='3rd Floor, Flat No. 3D, Block 1, BSA Nagar Housing Complex Phase 1, Holding No. 366, Malipara, Santanu Bastralay, Boral',
     city='Kolkata', pin='700154', state='West Bengal',
