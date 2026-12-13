@@ -275,8 +275,16 @@ def classify(title, summary, default):
     return default or 'Other regulatory'
 
 
+PRIVATE_RE = re.compile(r'recovery certificate|notice of demand|\[defaulter\]|\bdefaulter\b|\b[A-Z]{5}[0-9]{4}[A-Z]\b|attachment of bank account|notice of attachment', re.I)
+def is_private_notice(*parts):
+    """Notices that name private persons or carry PAN are never published on the public site."""
+    t = ' '.join(p or '' for p in parts)
+    return bool(re.search(r'\b[A-Z]{5}[0-9]{4}[A-Z]\b', t)) or bool(re.search(r'recovery certificate|notice of demand|defaulter|attachment of (?:bank|demat)|notice of attachment', t, re.I))
+
 def make_item(src, raw):
     title, summary = raw['title'], raw['summary']
+    if is_private_notice(title, summary):
+        return None
     if not title or not raw['link'] or not raw['link'].lower().startswith(('http://', 'https://')):
         return None
     blob = title + ' ' + summary
@@ -363,6 +371,8 @@ def main():
     seen_pair = set()
     keep = []
     for it in db:
+        if is_private_notice(it.get('headline'), it.get('summary'), it.get('detail')):
+            continue
         if it.get('source_id') in html_ids:
             key = (it['source_id'], it['headline'])
             if not html_title_ok(it['headline']) or key in seen_pair:
