@@ -70,7 +70,11 @@ def header(cur):
         items+='<li class="has-mega"><a href="%s"%s>%s</a><button class="tg" aria-label="Open %s menu" aria-expanded="false">%s</button><div class="mega"><div class="wrap mega-in">%s</div></div></li>'%(href,' aria-current="page"' if on else '',label,label,raw(ARR,14),panel)
     return ('<a class="skip" href="#main">Skip to content</a><div class="topbar"><div class="wrap tb-in"><span>Kolkata &middot; Tax, Compliance and Accounting</span><span class="tb-r"><a href="tel:+91%s">%s %s</a><a href="%s" target="_blank" rel="noopener">%s WhatsApp</a><a href="mailto:%s">%s Email</a></span></div></div>'
      '<header class="hd"><div class="wrap hd-in"><a class="brand" href="index.html" aria-label="MADIVA ARTHNITI ADVISORS LLP - Home"><img src="assets/logo.png" alt="MADIVA ARTHNITI ADVISORS LLP logo" width="54" height="54"><span><b>MADIVA ARTHNITI</b><small>ADVISORS&trade;</small></span></a>'
-     '<button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button><nav id="nav" aria-label="Main"><ul>%s</ul><a class="btn gold sm" href="contact.html#enquiry">Enquire now</a></nav></div></header>')%(C['phone'],raw(PHI,14),C['phone_disp'],WA,raw(WAI,14),C['email'],raw(MLI,14),items)
+     '<button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button><nav id="nav" aria-label="Main"><ul>%s</ul><a class="btn gold sm" href="contact.html#enquiry">Enquire now</a></nav></div></header>')%('9051234504',raw(PHI,14),'+91 90512 34504',WA,raw(WAI,14),C['email'],raw(MLI,14),items)
+# Official social profiles. Leave a value empty until the real URL is confirmed by the firm; empty ones are not shown.
+SOCIAL=[('Facebook',''),('Instagram',''),('LinkedIn',''),('YouTube',''),('X',''),('Google Business','')]
+def soc():
+    return ''.join('<a class="ft-pill" href="%s" target="_blank" rel="noopener noreferrer">%s</a>'%(u,n) for n,u in SOCIAL if u.startswith('https://'))
 def footer():
     EX='<svg class="ex" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'
     lis=lambda xs:''.join('<li>%s</li>'%x for x in xs)
@@ -87,14 +91,14 @@ def footer():
      '<div><h4>Help and Resources</h4><ul>'+hp+'</ul></div>'
      '<div><h4>Related Government Sites</h4><ul>'+rs+'</ul></div>'
      '<div><h4>About and Policies</h4><ul>'+ab+'</ul></div>'
-     '<div><h4>Contact Us</h4><ul>'+ct+'</ul><div class="ft2-soc">%s%s%s%s</div></div></div>'
+     '<div><h4>Contact Us</h4><ul>'+ct+'</ul><div class="ft2-soc">%s%s%s%s%s</div></div></div>'
      '<div class="ft2-txt"><p>&copy; <span id="yr">2026</span> %s. All rights reserved.</p>'
      '<p>Legal entity: %s (formerly known as %s), a Limited Liability Partnership. LLPIN: %s. GSTIN: %s (West Bengal). Registered office: %s.</p>'
      '<p>%s</p>'
      '<p>MADIVA ARTHNITI ADVISORS&trade; is the brand name of the firm. The &trade; symbol shows that the firm claims the mark; it does not mean the mark is registered. This website is not an official government website and is not endorsed by any government authority. Related government sites open in a new tab and are owned by the respective authorities.</p></div></div></footer>'
      '<a class="wa-float" href="%s" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">%s</a>'
      '<div class="dock"><a href="tel:+91%s">%s<span>Call</span></a><a href="%s" target="_blank" rel="noopener">%s<span>WhatsApp</span></a><a href="mailto:%s">%s<span>Email</span></a></div>'
-     '<script src="assets/config.js"></script><script src="assets/site.js"></script></body></html>')%(ic(WA,'WhatsApp',WAI,1),ic('tel:+91'+C['phone'],'Call',PHI),ic('mailto:'+C['email'],'Email',MLI),ic(MAP,'Map',PIN,1),C['name'],C['name'],C['former'],C['llpin'],C['gstin'],e(C['addr']),e(DISCLAIMER),WA,raw(WAI,28),C['phone'],raw(PHI),WA,raw(WAI),C['email'],raw(MLI))
+     '<script src="assets/config.js"></script><script src="assets/site.js"></script></body></html>')%(ic(WA,'WhatsApp',WAI,1),ic('tel:+91'+C['phone'],'Call',PHI),ic('mailto:'+C['email'],'Email',MLI),ic(MAP,'Map',PIN,1),soc(),C['name'],C['name'],C['former'],C['llpin'],C['gstin'],e(C['addr']),e(DISCLAIMER),WA,raw(WAI,28),C['phone'],raw(PHI),WA,raw(WAI),C['email'],raw(MLI))
 def hero(h1,intro,crumb=None,key='about'):
     return ('<section class="phero" style="--bg:url(%s)"><div class="wrap">%s<h1>%s</h1><p class="lead">%s</p></div></section>')%(bgurl(key),'<p class="crumb"><a href="index.html">Home</a> / %s</p>'%crumb if crumb else '',h1,intro)
 def cta(title='Talk to us about your requirement',txt='Share your question on WhatsApp or call us. We reply during office hours.'):
