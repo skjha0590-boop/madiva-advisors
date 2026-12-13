@@ -45,7 +45,10 @@ PU_TOOLS=''.join(_pc(*x) for x in [
  ('YouTube','Video learning and tutorials','https://www.youtube.com/','YT'),
  ('Google Docs','Collaborative online documents','https://docs.google.com/','Dc'),
  ('Google Sheets','Online spreadsheets and data','https://sheets.google.com/','Sh'),
- ('Google Forms','Online forms and surveys','https://forms.google.com/','Fm')])
+ ('Google Forms','Online forms and surveys','https://forms.google.com/','Fm'),
+ ('ChatGPT','AI assistant (OpenAI)','https://chatgpt.com/','GP'),
+ ('Claude','AI assistant (Anthropic), sign in','https://claude.ai/login','Cl'),
+ ('ICAI UDIN Search','Search the ICAI website for UDIN information','https://search.icai.org/search?querystring=udin','IC')])
 QA_CARDS+=''.join(_pc(*x) for x in [
  ('Groww','Investing and trading platform','https://groww.in/','Gr'),
  ('Motilal Oswal','Broking and investment services','https://www.motilaloswal.com/','MO')])
