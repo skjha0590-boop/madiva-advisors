@@ -10,8 +10,8 @@ SERVICE_LIST=list(SERVICE_LIST)+list(REG_LIST)
 # Positioning update: the eight professional service areas lead the list (same page files, new headings and descriptions).
 _NEW={
 'gst-consultancy.html':('GST and Indirect Tax Advisory','Registration strategy, input tax credit governance, return and reconciliation oversight, and representation in notices and assessments.'),
-'income-tax.html':('Direct Taxation and Tax Planning','Regime evaluation, tax computation, advance tax planning and structured planning for individuals, firms, LLPs and companies.'),
-'tds.html':('TDS and TCS Compliance','Withholding determination, return preparation, reconciliation with Form 26AS and AIS, and resolution of defaults.'),
+'income-tax.html':('Direct Taxation and Strategic Tax Planning','Regime evaluation, tax computation, advance tax planning and structured planning for individuals, firms, LLPs and companies.'),
+'tds.html':('TDS and TCS Compliance Management','Withholding determination, return preparation, reconciliation with Form 26AS and AIS, and resolution of defaults.'),
 'accounting-bookkeeping.html':('Accounting, Financial Reporting and MIS','Books of account, financial statements under applicable frameworks, and management information built for decisions.'),
 'management-reporting.html':('Financial Management and Business Analytics','Cash-flow monitoring, ratio and variance analysis, budgeting support and performance reporting.'),
 'roc-mca-compliance.html':('Corporate Law, ROC and MCA Compliance','Annual and event-based filings, statutory records and board resolutions under the Companies Act, 2013.'),
@@ -160,17 +160,17 @@ def footer():
     A=lambda h,l:'<a href="%s">%s</a>'%(h,l)
     X=lambda h,l:'<a href="%s" target="_blank" rel="noopener noreferrer">%s %s</a>'%(h,l,EX)
     sv=lis([A(f,l) for f,l,k,s in SERVICE_LIST[:8]]+[A('services.html','All services')])
-    hp=lis([A('contact.html','Contact Us'),A('contact.html#enquiry','Send an enquiry'),A('services.html#compliance-centre','Compliance Calendar'),A('services.html#cc-updates','Daily Compliance Updates'),A('news.html','News and Regulatory Updates'),A('insights.html','Insights'),A('state-tax-guide.html','State-wise Tax Guide'),A('tools.html','Tools and Quick Guides')])
-    rs=lis([X('https://www.gst.gov.in/','GST Portal'),X('https://www.incometax.gov.in/','Income Tax e-Filing'),X('https://www.mca.gov.in/','Ministry of Corporate Affairs'),X('https://www.tdscpc.gov.in/','TRACES (TDS)'),X('https://udyamregistration.gov.in/','Udyam Registration'),X('https://www.nsws.gov.in/','National Single Window System'),X('https://www.dgft.gov.in/','DGFT'),X('https://www.icegate.gov.in/','ICEGATE'),A('resources.html#portals','All government portals')])
-    ab=lis([A('about.html','About Us'),A('profile.html','Company Profile'),A('industries.html','Industries'),A('resources.html','Resources and Portals'),A('legal.html','Legal and Disclaimer'),A('terms.html','Terms of Use'),A('privacy.html','Privacy Policy'),A('disclaimer.html','Disclaimer'),A('information-security.html','Information Security'),A('legal-library.html','Legal Library'),A('statutory-payments.html','Statutory Payments'),A('certifications.html','Certifications'),A('legal.html#accessibility','Accessibility'),A('legal.html#brand','Brand and Trade Mark'),A('credits.html','Photo credits')])
+    hp=lis([A('contact.html','Client Engagement'),A('contact.html#enquiry','Professional Enquiries'),A('services.html#compliance-centre','Statutory Compliance Calendar'),A('services.html#cc-updates','Daily Compliance Intelligence'),A('news.html','Regulatory Intelligence &amp; Updates'),A('insights.html','Taxation and Corporate Law Insights'),A('state-tax-guide.html','State-wise Taxation Reference'),A('tools.html','Professional Tools &amp; Technical Resources')])
+    rs=lis([X('https://www.gst.gov.in/','GST Portal'),X('https://www.incometax.gov.in/','Income Tax e-Filing'),X('https://www.mca.gov.in/','Ministry of Corporate Affairs'),X('https://www.tdscpc.gov.in/','TRACES (TDS)'),X('https://udyamregistration.gov.in/','Udyam Registration'),X('https://www.nsws.gov.in/','National Single Window System'),X('https://www.dgft.gov.in/','DGFT'),X('https://www.icegate.gov.in/','ICEGATE'),A('resources.html#portals','All Government Portals')])
+    ab=lis([A('about.html','Corporate Overview'),A('profile.html','Firm Profile'),A('industries.html','Industry Expertise'),A('resources.html','Knowledge Resources'),A('legal.html','Legal &amp; Regulatory Disclosures'),A('terms.html','Terms of Use'),A('privacy.html','Privacy &amp; Data Protection'),A('disclaimer.html','Disclaimer'),A('information-security.html','Information Security'),A('legal-library.html','Legal Library'),A('statutory-payments.html','Statutory Payments'),A('certifications.html','Professional Certifications'),A('legal.html#accessibility','Accessibility Statement'),A('legal.html#brand','Brand &amp; Intellectual Property'),A('credits.html','Image and Content Credits')])
     ic=lambda href,lab,svg,ext='': '<a class="ft-ic" href="%s" aria-label="%s"%s>%s</a>'%(href,lab,' target="_blank" rel="noopener"' if ext else '',raw(svg,20))
     ct=('<li><a href="tel:+91%s">Customer care: %s</a></li><li><a href="mailto:%s">%s</a></li><li class="ft2-addr">%s</li>'%(C['phone'],C['phone_disp'],C['email'],C['email'],e(C['addr'])))
-    return ('<footer class="ft2"><div class="wrap"><img class="ft2-logo" src="assets/logo.png" alt="MADIVA ARTHNITI ADVISORS&trade; logo" width="56" height="56">'
-     '<div class="ft2-cols"><div><h4>Our Services</h4><ul>'+sv+'</ul></div>'
-     '<div><h4>Help and Resources</h4><ul>'+hp+'</ul></div>'
-     '<div><h4>Related Government Sites</h4><ul>'+rs+'</ul></div>'
-     '<div><h4>About and Policies</h4><ul>'+ab+'</ul></div>'
-     '<div><h4>Contact Us</h4><ul>'+ct+'</ul><div class="ft2-soc">%s%s%s%s%s</div></div></div>'
+    return ('<footer class="ft2" aria-label="Site footer"><div class="wrap"><div class="ft2-brand"><div class="ft2-id"><img class="ft2-logo" src="assets/logo.png" alt="MADIVA ARTHNITI ADVISORS&trade; logo" width="56" height="56"><div><p class="ft2-nm">MADIVA ARTHNITI ADVISORS&trade; LLP</p><p class="ft2-tg">Strategic Financial Advisory. Regulatory Excellence. Sustainable Business Growth.</p></div></div>'
+     '<div class="ft2-ct"><h4>Engage With Us</h4><ul>'+ct+'</ul><div class="ft2-soc">%s%s%s%s%s</div></div></div>'
+     '<div class="ft2-cols"><nav aria-label="Professional advisory and solutions"><h4>Professional Advisory &amp; Solutions</h4><ul>'+sv+'</ul></nav>'
+     '<nav aria-label="Knowledge and advisory centre"><h4>Knowledge &amp; Advisory Centre</h4><ul>'+hp+'</ul></nav>'
+     '<nav aria-label="Official regulatory and government portals"><h4>Official Regulatory &amp; Government Portals</h4><ul>'+rs+'</ul></nav>'
+     '<nav aria-label="Corporate information and governance"><h4>Corporate Information &amp; Governance</h4><ul>'+ab+'</ul></nav></div>'
      '<div class="ft2-txt"><p>&copy; <span id="yr">2026</span> %s. All rights reserved.</p>'
      '<p>Legal entity: %s, a Limited Liability Partnership. LLPIN: %s. GSTIN: %s (West Bengal). Registered office: %s.</p>'
      '<p>%s</p>'
