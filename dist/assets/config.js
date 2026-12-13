@@ -5,5 +5,5 @@ window.SITE_CONFIG = {
   WEB3FORMS_KEY: "",
   WHATSAPP: "918961381535",
   // Public business email for the Contact by Email button.
-  EMAIL: "skjha0590@gmail.com"
+  EMAIL: "info@madiva.in"
 };
