@@ -1,0 +1,5 @@
+-- Phase 8: upload limits (applied as migrations phase8_upload_limits + phase8b_docs_policy_count_fix)
+-- Bucket client-documents: 2 MB per file (2097152), mime types pdf/jpeg/png only.
+-- Policies cd_ins (storage.objects) and docs_ins (documents): extension check, max 3 documents per client,
+-- documents size_bytes <= 2 MB. Limits are held in doc_max_files() and doc_max_bytes().
+-- Functions: doc_count(uuid) counts storage objects; doc_rows(uuid) counts documents rows. Execute: authenticated only.
