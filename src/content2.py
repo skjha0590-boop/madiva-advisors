@@ -5,18 +5,18 @@ U='https://images.unsplash.com/%s?auto=format&fit=crop&w=%d&q=70'
 PH={
  'hero':'photo-1431540015161-0bf868a2d407','about':'photo-1571624436279-b272aff752b5','story':'photo-1497366811353-6870744d04b2',
  'why':'photo-1559136555-9303baea8ebd','method':'photo-1519389950473-47ba0277781c','cta':'photo-1497366754035-f200968a6e72',
- 'contact':'photo-1542744173-8e7e53415bb0','resources':'photo-1505664194779-8beaceb93744','insights':'photo-1486406146926-c627a92ad1ab',
- 'services':'photo-1454165804606-c3d57bc86b40','industries':'photo-1565793298595-6a879b1d9492','tech':'photo-1644088379091-d574269d422f',
- 'gst':'photo-1556740714-a8395b3bf30f','tax':'photo-1628348068343-c6a848d2b6dd','tds':'photo-1454165804606-c3d57bc86b40',
- 'acc':'photo-1454165804606-c3d57bc86b40','fs':'photo-1526628953301-3e589a6a8b74','aud':'photo-1450101499163-c8848c66ca85',
+ 'contact':'photo-1542744173-8e7e53415bb0','resources':'photo-1773266109405-f16de7a838cd','insights':'photo-1486406146926-c627a92ad1ab',
+ 'services':'photo-1454165804606-c3d57bc86b40','industries':'photo-1565688534245-05d6b5be184a','tech':'photo-1783115259399-3a5a3e0e4592',
+ 'gst':'photo-1556740714-a8395b3bf30f','tax':'photo-1628348068343-c6a848d2b6dd','tds':'photo-1626266061368-46a8f578ddd6',
+ 'acc':'photo-1454165804606-c3d57bc86b40','fs':'photo-1762427354051-a9bdb181ae3b','aud':'photo-1450101499163-c8848c66ca85',
  'inc':'photo-1522071820081-009f0129c71c','llp':'photo-1521791136064-7986c2920216','roc':'photo-1505664194779-8beaceb93744',
- 'law':'photo-1603796846097-bee99e4a601f','adv':'photo-1517048676732-d65bc937f952','mis':'photo-1590283603385-17ffb3a7f29f',
+ 'law':'photo-1603796846097-bee99e4a601f','adv':'photo-1517048676732-d65bc937f952','mis':'photo-1781246435700-afec19012b45',
  'manufacturing':'photo-1717386255773-1e3037c81788','trading':'photo-1565793298595-6a879b1d9492','healthcare':'photo-1631549916768-4119b2e5f926',
  'infra':'photo-1541888946425-d81bb19240f5','realestate':'photo-1580587771525-78b9dba3b914','garments':'photo-1489987707025-afc232f7ea0f',
  'logistics':'photo-1601584115197-04ecc0da31d7','retail':'photo-1481437156560-3205f6a55735','prof':'photo-1542744173-8e7e53415bb0',
  'startup':'photo-1557804506-669a67965ba0',
  'a1':'photo-1758691737543-09a1b2b715fa','a2':'photo-1606836591695-4d58a73eba1e','a3':'photo-1556740758-90de374c12ad','a4':'photo-1582407947304-fd86f028f716',
- 'a5':'photo-1479839672679-a46483c0e7c8','a6':'photo-1568952433726-3896e3881c65','a7':'photo-1638262052640-82e94d64664a','a8':'photo-1521737852567-6949f3f9f2b5',
+ 'a5':'photo-1779729686198-117c1307894d','a6':'photo-1762427354397-854a52e0ded7','a7':'photo-1638262052640-82e94d64664a','a8':'photo-1521737852567-6949f3f9f2b5',
 }
 # ---------------- Navigation ----------------
 SERVICE_LIST=[ # (file, menu label, image key, short text)
