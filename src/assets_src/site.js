@@ -33,7 +33,7 @@ f.addEventListener('submit',function(ev){
  }else{
   var t='Enquiry from website%0AName: '+encodeURIComponent(name)+'%0AMobile: '+ph+(em?'%0AEmail: '+encodeURIComponent(em):'')+'%0AService: '+encodeURIComponent(svc)+'%0AMessage: '+encodeURIComponent(msg);
   say('Opening WhatsApp with your enquiry. Press Send there to deliver it.',true);
-  window.open('https://wa.me/'+(cfg.WHATSAPP||'919051234504')+'?text='+t,'_blank','noopener');
+  window.open('https://wa.me/'+(cfg.WHATSAPP||'918961381535')+'?text='+t,'_blank','noopener');
  }
 });
 })();
