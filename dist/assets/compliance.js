@@ -36,7 +36,7 @@ function status(o){var dl=Math.round((o.t-T)/DAY);var s={dl:dl,badges:[]};
  else{s.key='up';s.badges.push(['up','In '+dl+' days']);}
  if(o.ext)s.badges.push(['ext','Extended']);return s;}
 ALL.forEach(function(o){o.st=status(o);});window.MC_ALL=ALL;window.MC_T=T;
-var state={view:'all',lim:25,key:'',cat:'all',tp:'all',tier:'all',q:'',cal:{y:parts(T).y,m:parts(T).m},sel:null,fy:(parts(T).m>=4?parts(T).y:parts(T).y-1)};
+var state={view:'cal',lim:25,key:'',cat:'all',tp:'all',tier:'all',q:'',cal:{y:parts(T).y,m:parts(T).m},sel:null,fy:(parts(T).m>=4?parts(T).y:parts(T).y-1)};
 function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function pass(r){if(state.cat!=='all'&&r.c!==state.cat)return false;if(state.tp!=='all'&&r.tg.indexOf(state.tp)<0)return false;if(state.tier!=='all'&&r.v!==state.tier)return false;
@@ -50,7 +50,7 @@ function item(o,noDate){var r=o.r,p=parts(o.t),st=o.st||{badges:[]};var box=el('
  b.innerHTML='<span class="cc-dt"><b>'+p.d+'</b><span>'+MON[p.m-1]+' '+String(p.y).slice(2)+'</span></span><span><span class="cc-nm">'+esc(r.n)+'</span><span class="cc-sub">'+esc(r.f)+' &middot; '+esc(catName(r.c))+' &middot; '+esc(o.per)+(o.ext?' &middot; Original: '+esc(o.orig||'see detail')+' &rarr; Extended to: <b>'+fmt(o.t)+'</b>':'')+(o.rep?' &middot; Reported date, unconfirmed':'')+'</span></span><span class="cc-bd">'+st.badges.map(function(x){return '<span class="bdg '+x[0]+'">'+esc(x[1])+'</span>';}).join('')+'<span class="bdg '+(r.v==='o'?'off':r.v==='s'?'stat':'pend')+'">'+(r.v==='o'?'Official':r.v==='s'?'Statutory date':'Unverified')+'</span></span>';
  var dd=el('div','cc-dd');var nx=o.nx||r.nx;var N=nx&&D.notif[nx];
  var orig=o.ext?(o.orig||'Original date')+' (before extension)':(o.rep?(o.orig||'Reported date')+' (not confirmed)':fmt(o.t));
- var rows=[['Compliance',r.n],['Form',r.f],['Act / Rule',r.act],['Applicable to',r.ap],['Taxpayer categories',tpNames(r)],['Tax period',o.per],['Original due date',orig],['Extended due date',o.ext?fmt(o.t):'None seen in the sources checked'],['Due date shown',fmt(o.t)+(o.rep?' (reported, unconfirmed)':'')],['Verification',TIERN[r.v]],['Last verified',r.v==='o'?fmt(iso(D.last)):(r.v==='s'?'Schedule from the Act or Rules. Notices on the portals reached were checked on '+fmt(iso(D.last)):'Not verified')],['Official portal','<a href="'+r.pu+'" target="_blank" rel="noopener">'+esc(r.pn)+'</a>'],['Official notification',N?'<a href="'+N[1]+'" target="_blank" rel="noopener">'+esc(N[0])+'</a>':'No notification applies to this entry in the sources checked']];
+ var rows=[['Compliance',r.n],['Form',r.f],['Act / Rule',r.act],['Applicable to',r.ap],['Taxpayer categories',tpNames(r)],['Tax period',o.per],['Original due date',orig],['Extended due date',o.ext?fmt(o.t):'None seen in the sources checked'],['Final operative due date',fmt(o.t)+(o.rep?' (reported, unconfirmed)':'')],['Days remaining',(Math.round((o.t-T)/DAY)>=0?Math.round((o.t-T)/DAY)+' days':'Date passed '+(-Math.round((o.t-T)/DAY))+' days ago. Filing status unknown')],['Verification',TIERN[r.v]],['Last verified',r.v==='o'?fmt(iso(D.last)):(r.v==='s'?'Schedule from the Act or Rules. Notices on the portals reached were checked on '+fmt(iso(D.last)):'Not verified')],['Official portal','<a href="'+r.pu+'" target="_blank" rel="noopener">'+esc(r.pn)+'</a>'],['Official notification',N?'<a href="'+N[1]+'" target="_blank" rel="noopener">'+esc(N[0])+'</a>':'No notification applies to this entry in the sources checked']];
  if(r.note)rows.push(['Note',r.note]);
  dd.innerHTML='<dl>'+rows.map(function(x){return '<dt>'+esc(x[0])+'</dt><dd>'+(x[0]==='Official portal'||x[0]==='Official notification'?x[1]:esc(x[1]))+'</dd>';}).join('')+'</dl>';
  b.onclick=function(){var open=box.classList.toggle('open');b.setAttribute('aria-expanded',open);};
@@ -64,7 +64,14 @@ function range(a,b){return fil().filter(function(o){var dl=Math.round((o.t-T)/DA
 function build(){root.innerHTML='';
  var top=el('div','cc-top','<div class="cc-asof">Today (IST): <b>'+fmt(T)+'</b> &middot; Data last reviewed: <b>'+fmt(iso(D.last))+'</b></div>');root.appendChild(top);
  var cnt={t:range(0,0).length,tm:range(1,1).length,w:range(0,7).length,f:range(0,15).length,m:range(0,30).length,o:fil().filter(function(o){return o.st.key==='over'}).length};
- var stats=el('div','cc-stats');[['0','Due today',cnt.t],['1','Due tomorrow',cnt.tm],['7','Next 7 days',cnt.w],['15','Next 15 days',cnt.f],['30','Next 30 days',cnt.m],['over','Date passed, filing status unknown',cnt.o]].forEach(function(x){var b=el('button','cc-st'+(x[0]==='over'?' red':'')+(state.view===x[0]?' on':''),'<b>'+x[2]+'</b><span>'+x[1]+'</span>');b.type='button';b.onclick=function(){state.view=x[0];build();};stats.appendChild(b);});root.appendChild(stats);
+ var stats=el('div','cc-stats');[['0','Due today',cnt.t],['1','Due tomorrow',cnt.tm],['7','Next 7 days',cnt.w],['15','Next 15 days',cnt.f],['30','Next 30 days',cnt.m],['over','Date passed, filing status unknown',cnt.o]].forEach(function(x){var b=el('button','cc-st'+(x[0]==='over'?' red':'')+(state.view===x[0]?' on':''),'<b>'+x[2]+'</b><span>'+x[1]+'</span>');b.type='button';b.onclick=function(){state.view=x[0];build();};stats.appendChild(b);});
+ var cm=parts(T),nm=cm.m===12?{y:cm.y+1,m:1}:{y:cm.y,m:cm.m+1};
+ var inMon=function(o,y,m){var q=parts(o.t);return q.y===y&&q.m===m;};
+ var rem=fil().filter(function(o){return inMon(o,cm.y,cm.m)&&o.t>=T}).length,nxm=fil().filter(function(o){return inMon(o,nm.y,nm.m)}).length,exn=fil().filter(function(o){return o.ext}).length,pnd=fil().filter(function(o){return o.r.v==='p'||o.rep}).length;
+ [['rem','Remaining this month',rem],['nxt','Upcoming next month',nxm],['ext','Extended deadlines',exn],['pend','Pending verification',pnd],['cnf','Confirmed not filed',0]].forEach(function(x){var b=el('button','cc-st','<b>'+x[2]+'</b><span>'+x[1]+'</span>');b.type='button';
+  if(x[0]==='cnf'){b.title='This site does not hold filing records, so it cannot confirm non-filing. A passed date is never treated as proof of non-filing.';b.disabled=true;}
+  else b.onclick=function(){if(x[0]==='rem'){state.view='cal';state.cal={y:cm.y,m:cm.m};state.sel=null;}else if(x[0]==='nxt'){state.view='cal';state.cal={y:nm.y,m:nm.m};state.sel=null;}else if(x[0]==='ext'){state.view='ext';}else{state.view='all';state.tier='p';}build();};stats.appendChild(b);});
+ root.appendChild(stats);
  var tabs=el('div','cc-tabs');tabs.setAttribute('role','tablist');VIEWS.forEach(function(v){var b=el('button','cc-tab'+(state.view===v[0]?' on':''),v[1]);b.type='button';b.setAttribute('role','tab');b.onclick=function(){state.view=v[0];build();};tabs.appendChild(b);});root.appendChild(tabs);
  var f=el('div','cc-f');var q=el('input');q.type='search';q.placeholder='Search by form or compliance name, e.g. GSTR-3B, AOC-4, TDS';q.value=state.q;q.setAttribute('aria-label','Search compliances');
  q.oninput=function(){state.q=q.value;var p=q.selectionStart;build();var n=root.querySelector('.cc-f input');n.focus();try{n.setSelectionRange(p,p);}catch(e){}};f.appendChild(q);
@@ -91,17 +98,17 @@ function build(){root.innerHTML='';
 function calendar(){var c=state.cal,box=el('div','cc-cal');var h=el('div','cc-calh');var pb=el('button','btn ghost-d sm','&larr; Prev');var nb=el('button','btn ghost-d sm','Next &rarr;');pb.type=nb.type='button';
  pb.onclick=function(){c.m--;if(c.m<1){c.m=12;c.y--;}state.sel=null;build();};nb.onclick=function(){c.m++;if(c.m>12){c.m=1;c.y++;}state.sel=null;build();};
  var tb=el('button','btn ghost-d sm','This month');tb.type='button';tb.onclick=function(){c.y=parts(T).y;c.m=parts(T).m;state.sel=null;build();};
- h.appendChild(pb);h.appendChild(el('b',null,MONL[c.m-1]+' '+c.y));var r2=el('span');r2.appendChild(tb);r2.appendChild(document.createTextNode(' '));r2.appendChild(nb);h.appendChild(r2);box.appendChild(h);
+ var ms=el('div','cc-chips');MON.forEach(function(nm2,i){var mb=el('button','cc-chip'+(c.m===i+1?' on':''),nm2);mb.type='button';mb.onclick=function(){c.m=i+1;state.sel=null;build();};ms.appendChild(mb);});box.appendChild(ms);h.appendChild(pb);h.appendChild(el('b',null,MONL[c.m-1]+' '+c.y));var r2=el('span');r2.appendChild(tb);r2.appendChild(document.createTextNode(' '));r2.appendChild(nb);h.appendChild(r2);box.appendChild(h);
  var g=el('div','cc-g');DOW.forEach(function(d){g.appendChild(el('div','cc-gh',d));});
  var first=mk(c.y,c.m,1),sw=parts(first).w,dim=new Date(Date.UTC(c.y,c.m,0)).getUTCDate(),data=fil(),by={};
  data.forEach(function(o){by[o.t]=(by[o.t]||[]);by[o.t].push(o);});
  for(var i=0;i<sw;i++)g.appendChild(el('div','cc-c out',''));
  for(var d=1;d<=dim;d++){(function(d){var t=mk(c.y,c.m,d),n=(by[t]||[]).length;var b=el('button','cc-c'+(t===T?' td':'')+(state.sel===t?' sel':''),'<i>'+d+'</i>'+(n?'<em>'+n+'</em>':''));b.type='button';b.setAttribute('aria-label',d+' '+MONL[c.m-1]+', '+n+' items');b.onclick=function(){state.sel=t;build();};g.appendChild(b);})(d);}
  box.appendChild(g);root.appendChild(box);
- var sel=state.sel||T;if(parts(sel).m!==c.m||parts(sel).y!==c.y)sel=null;
+ var sel=state.sel;if(sel&&(parts(sel).m!==c.m||parts(sel).y!==c.y))sel=null;
  var li=el('div','cc-list');li.style.marginTop='12px';
  if(sel){li.appendChild(el('h4',null,'Due on '+fmt(sel)));var arr=by[sel]||[];if(!arr.length)li.appendChild(el('div','cc-empty','No listed due date on this day.'));arr.forEach(function(o){li.appendChild(item(o));});}
- else{li.appendChild(el('h4',null,'All due dates in '+MONL[c.m-1]+' '+c.y));var m=data.filter(function(o){var p=parts(o.t);return p.m===c.m&&p.y===c.y;});if(!m.length)li.appendChild(el('div','cc-empty','No listed due dates this month.'));m.forEach(function(o){li.appendChild(item(o));});}
+ else{li.appendChild(el('h4',null,'All compliance dates in '+MONL[c.m-1]+' '+c.y+' ('+data.filter(function(o){var p=parts(o.t);return p.m===c.m&&p.y===c.y;}).length+')'));var m=data.filter(function(o){var p=parts(o.t);return p.m===c.m&&p.y===c.y;});if(!m.length)li.appendChild(el('div','cc-empty','No listed due dates this month.'));m.forEach(function(o){li.appendChild(item(o));});}
  root.appendChild(li);}
 function fyView(){var bar=el('div','cc-f');bar.style.gridTemplateColumns='1fr';var s=el('select');s.setAttribute('aria-label','Financial year');var cur=parts(T).m>=4?parts(T).y:parts(T).y-1;for(var a=cur-1;a<=cur+1;a++)s.innerHTML+='<option value="'+a+'"'+(state.fy===a?' selected':'')+'>'+fy(a)+' (1 Apr '+a+' to 31 Mar '+(a+1)+')</option>';s.onchange=function(){state.fy=+s.value;build();};bar.appendChild(s);root.appendChild(bar);
  var a0=Date.UTC(state.fy,3,1),a1=Date.UTC(state.fy+1,2,31),arr=fil().filter(function(o){return o.t>=a0&&o.t<=a1;});
