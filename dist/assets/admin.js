@@ -27,4 +27,19 @@ var A={
  rest:function(path,tok){return fetch(URL_+'/rest/v1/'+path,{headers:hdr(tok)}).then(jget);},
  count:function(table,tok){return fetch(URL_+'/rest/v1/'+table+'?select=id',{headers:Object.assign(hdr(tok),{Prefer:'count=exact',Range:'0-0'})}).then(function(r){var c=r.headers.get('content-range');return r.ok&&c?(c.split('/')[1]||'?'):'no access';}).catch(function(){return 'error';});}
 };
+
+ /* Automatic sign-out after 40 minutes without activity (default). Timestamp kept in sessionStorage so it survives page changes. */
+ (function(){var LIM=40*60*1000,K='madiva_last',st=store();if(!st)return;
+  function now(){return Date.now();}
+  function mark(){try{if(A.load())st.setItem(K,String(now()));}catch(e){}}
+  function idle(){try{var t=parseInt(st.getItem(K)||'0',10);return t&&now()-t>LIM;}catch(e){return false;}}
+  function out(){if(!A.load())return;var cl=/client-/.test(location.pathname);try{st.setItem('madiva_idle','1');}catch(e){}
+   A.signOut().then(function(){try{st.removeItem(K);}catch(e){}location.replace((/\/admin\//.test(location.pathname)?'login.html':'client-login.html')+'?idle=1');});}
+  function check(){if(A.load()&&idle())out();}
+  if(A.load()){if(idle())out();else if(!st.getItem(K))mark();}
+  var last=0;['mousemove','mousedown','keydown','touchstart','scroll','click'].forEach(function(ev){window.addEventListener(ev,function(){var n=now();if(n-last>5000){last=n;mark();}},{passive:true,capture:true});});
+  setInterval(check,30000);document.addEventListener('visibilitychange',function(){if(!document.hidden)check();});
+ })();
+
+ if(/[?&]idle=1/.test(location.search)){document.addEventListener('DOMContentLoaded',function(){var f=document.querySelector('form')||document.querySelector('main')||document.body;var n=document.createElement('div');n.setAttribute('role','status');n.style.cssText='background:#FFF7E0;border:1px solid #B8892B;color:#0E1D36;padding:10px 14px;border-radius:6px;margin:0 0 14px;font-size:15px';n.textContent='You were signed out automatically after 40 minutes of inactivity. Please sign in again.';f.parentNode.insertBefore(n,f);});}
 window.MADIVA_ADMIN=A;})();
