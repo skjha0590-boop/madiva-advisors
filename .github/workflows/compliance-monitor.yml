@@ -1,0 +1,40 @@
+name: Compliance source monitor
+# Every day at 06:00 IST (00:30 UTC; India has no daylight saving). All categories in tools/compliance/sources.json are checked on every run.
+on:
+  schedule:
+    - cron: '30 0 * * *'
+  workflow_dispatch: {}
+permissions: {contents: write, actions: write, issues: write}
+concurrency: {group: compliance-monitor, cancel-in-progress: false}
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Check all official sources (one controlled retry after 5 minutes)
+        id: run
+        run: |
+          python tools/compliance/monitor.py || { echo "First pass unusable; retrying in 5 minutes"; sleep 300; python tools/compliance/monitor.py; }
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "madiva-compliance-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/compliance-monitor.json data/compliance-errors.log 2>/dev/null || true
+          if git diff --cached --quiet; then echo "No data change"; else git commit -m "Compliance monitor $(date -u +%Y-%m-%dT%H:%MZ)"; git pull --rebase origin main; git push origin HEAD:main; fi
+      - name: Rebuild the website so the new status is shown
+        if: always()
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh workflow run pages.yml --ref main || true
+      - name: Open an issue if the run failed
+        if: failure()
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          T="Compliance monitor failed"
+          N=$(gh issue list --state open --search "Compliance monitor failed in:title" --json number --jq '.[0].number' 2>/dev/null || true)
+          B="The 06:00 IST source check could not read enough official sources. The website keeps the last good data. Details: $RUN"
+          if [ -n "$N" ]; then gh issue comment "$N" --body "$B" || true; else gh issue create --title "$T" --body "$B" || true; fi
