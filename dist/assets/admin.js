@@ -9,6 +9,11 @@ function store(){try{return window.sessionStorage;}catch(e){return null;}}
 var A={
  isOpen:function(){return fetch(URL_+'/rest/v1/rpc/admin_bootstrap_open',{method:'POST',headers:hdr(null,true),body:'{}'}).then(jget).then(function(r){return r.ok&&r.body===true;}).catch(function(){return false;});},
  signUp:function(email,password,name){return fetch(URL_+'/auth/v1/signup?redirect_to='+encodeURIComponent(SITE+'/admin/login.html'),{method:'POST',headers:hdr(null,true),body:JSON.stringify({email:email,password:password,data:{full_name:name}})}).then(jget);},
+ signUpTo:function(email,password,name,redirect,mobile){return fetch(URL_+'/auth/v1/signup?redirect_to='+encodeURIComponent(SITE+redirect),{method:'POST',headers:hdr(null,true),body:JSON.stringify({email:email,password:password,data:{full_name:name,mobile:mobile||'',consent:true}})}).then(jget);},
+ rpc:function(name,body,tok){return fetch(URL_+'/rest/v1/rpc/'+name,{method:'POST',headers:hdr(tok,true),body:JSON.stringify(body||{})}).then(jget);},
+ post:function(path,body,tok){return fetch(URL_+'/rest/v1/'+path,{method:'POST',headers:Object.assign(hdr(tok,true),{Prefer:'return=representation'}),body:JSON.stringify(body)}).then(jget);},
+ patch:function(path,body,tok){return fetch(URL_+'/rest/v1/'+path,{method:'PATCH',headers:Object.assign(hdr(tok,true),{Prefer:'return=representation'}),body:JSON.stringify(body)}).then(jget);},
+ recover:function(email,redirect){return fetch(URL_+'/auth/v1/recover?redirect_to='+encodeURIComponent(SITE+redirect),{method:'POST',headers:hdr(null,true),body:JSON.stringify({email:email})}).then(jget);},
  signIn:function(email,password){return fetch(URL_+'/auth/v1/token?grant_type=password',{method:'POST',headers:hdr(null,true),body:JSON.stringify({email:email,password:password})}).then(jget).then(function(r){if(r.ok&&r.body.access_token)A.save(r.body);return r;});},
  save:function(b){var s=store();if(!s)return;s.setItem('madiva_sess',JSON.stringify({a:b.access_token,r:b.refresh_token,e:Date.now()+((b.expires_in||3600)-60)*1000}));},
  load:function(){var s=store();if(!s)return null;try{return JSON.parse(s.getItem('madiva_sess')||'null');}catch(e){return null;}},
