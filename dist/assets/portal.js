@@ -102,6 +102,7 @@ if(P==='dash'){var TOK=null,ME=null,CID=null,CUR='overview',ACC=null;
      var go=function(){$('dwho').textContent='Signed in as '+(ACC.email||u.body.email);menu();show();};
      if(ACC)return go();
      A.rpc('ca_register_profile',{p_name:md.full_name||'',p_mobile:md.mobile||'',p_consent:md.consent===true},t).then(function(r){if(!r.ok){out.innerHTML='<h2>Registration incomplete</h2><p>'+esc(errText(r))+'. Please sign up again or contact MADIVA.</p>';return;}
+      if(r.body&&r.body.ok===false){out.innerHTML='<h2>Verify your email</h2><p>Your email address is not verified yet. Open the verification link we sent you, then sign in again.</p>';return;}
       A.rest('client_account?select=*&id=eq.'+u.body.id,t).then(function(a2){ACC=(a2.body||[])[0];go();});});});});});});}
 
 /* ---------- official portals and forms (public) ---------- */
