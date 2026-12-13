@@ -24,6 +24,8 @@ var A={
  signOut:function(){var s=A.load();A.clear();if(!s)return Promise.resolve();A.log('logout',null,s.a);return fetch(URL_+'/auth/v1/logout?scope=local',{method:'POST',headers:hdr(s.a)}).catch(function(){});},
  log:function(ev,mod,tok){try{if(!tok)return;fetch(URL_+'/rest/v1/rpc/log_activity',{method:'POST',headers:hdr(tok,true),body:JSON.stringify({p_event:ev,p_module:mod||null}),keepalive:true}).catch(function(){});}catch(e){}},
  user:function(tok){return fetch(URL_+'/auth/v1/user',{headers:hdr(tok)}).then(jget);},
+ upload:function(path,file,tok){return fetch(URL_+'/storage/v1/object/client-documents/'+path.split('/').map(encodeURIComponent).join('/'),{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+tok,'Content-Type':file.type||'application/octet-stream','x-upsert':'false'},body:file}).then(jget);},
+ sign:function(path,tok){return fetch(URL_+'/storage/v1/object/sign/client-documents/'+path.split('/').map(encodeURIComponent).join('/'),{method:'POST',headers:hdr(tok,true),body:JSON.stringify({expiresIn:300})}).then(jget).then(function(r){return r.ok&&r.body&&r.body.signedURL?URL_+'/storage/v1'+r.body.signedURL:null;});},
  rest:function(path,tok){return fetch(URL_+'/rest/v1/'+path,{headers:hdr(tok)}).then(jget);},
  count:function(table,tok){return fetch(URL_+'/rest/v1/'+table+'?select=id',{headers:Object.assign(hdr(tok),{Prefer:'count=exact',Range:'0-0'})}).then(function(r){var c=r.headers.get('content-range');return r.ok&&c?(c.split('/')[1]||'?'):'no access';}).catch(function(){return 'error';});}
 };
