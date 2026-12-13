@@ -121,7 +121,7 @@ def header(cur):
      '<header class="hd"><div class="wrap hd-in"><a class="brand" href="index.html" aria-label="MADIVA ARTHNITI ADVISORS LLP - Home"><img src="assets/logo.png" alt="MADIVA ARTHNITI ADVISORS LLP logo" width="54" height="54"><span><b>MADIVA ARTHNITI</b><small>ADVISORS&trade;</small></span></a>'
      '<button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button><nav id="nav" aria-label="Main"><ul>%s</ul><a class="btn gold sm" href="contact.html#enquiry">Enquire now</a></nav></div></header>')%('9051234504',raw(PHI,14),'+91 90512 34504',WA,raw(WAI,14),C['email'],raw(MLI,14),items)
 # Official social profiles. Leave a value empty until the real URL is confirmed by the firm; empty ones are not shown.
-SOCIAL=[('Facebook',''),('Instagram',''),('LinkedIn',''),('YouTube',''),('X',''),('Google Business','')]
+SOCIAL=[('Facebook',''),('Instagram',''),('LinkedIn','https://www.linkedin.com/in/sumit-kumar-jha-b255b03b/'),('YouTube',''),('X',''),('Google Business','')]
 _F='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="currentColor"><path d="%s"/></svg>'
 _S='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">%s</svg>'
 ICON={
@@ -139,7 +139,7 @@ def _ic(n,u,ext=True):
 def soc():
     # The footer already has WhatsApp/Call/Email/Map icons; this row shows ONLY social profiles that have a real https URL set above.
     out=''.join(_ic(n,u) for n,u in SOCIAL if u.startswith('https://'))
-    return '<span class="ft-icons">'+out+'</span>' if out else ''
+    return out
 def footer():
     EX='<svg class="ex" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'
     lis=lambda xs:''.join('<li>%s</li>'%x for x in xs)
