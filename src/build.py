@@ -1,3 +1,4 @@
+import re
 # -*- coding: utf-8 -*-
 # Premium redesign generator. Run: SITE_URL=https://USER.github.io/REPO python src/build.py
 import os, html, json
@@ -45,6 +46,21 @@ def head(fn,title,desc,extra='',ogimg='assets/og-image.jpg'):
       "address":{"@type":"PostalAddress","streetAddress":C['addr1'],"addressLocality":C['city'],"postalCode":C['pin'],"addressRegion":C['state'],"addressCountry":"IN"},"areaServed":"Kolkata, West Bengal, India"}) if fn=='index.html' else ''
     ws='<script type="application/ld+json">%s</script>'%json.dumps({"@context":"https://schema.org","@type":"WebSite","name":"MADIVA ARTHNITI ADVISORS","alternateName":["MADIVA ARTHNITI ADVISORS LLP","MADIVA ARTHNITI"],"url":SITE_URL+"/"}) if fn=='index.html' and SITE_URL else ''
     og+='<meta property="og:site_name" content="MADIVA ARTHNITI ADVISORS">' if SITE_URL else ''
+    # SEO: keep meta descriptions within ~160 chars (cut at a word boundary, no wording change otherwise)
+    if len(desc)>160:
+        cut=desc[:158].rsplit(' ',1)[0].rstrip(' ,;:-')
+        desc=cut+('.' if not cut.endswith('.') else '')
+    # SEO: pages with no structured data of their own get a WebPage + BreadcrumbList block (facts only, no ratings/reviews)
+    if SITE_URL and fn!='index.html' and 'ld+json' not in extra:
+        _t=ptype='ContactPage' if fn=='contact.html' else ('AboutPage' if fn in('about.html','profile.html') else 'WebPage')
+        _u=SITE_URL+'/'+fn
+        _ld={"@context":"https://schema.org","@graph":[
+          {"@type":_t,"@id":_u+"#webpage","url":_u,"name":re.sub(r'<[^>]+>','',title),"description":desc,"inLanguage":"en-IN",
+           "isPartOf":{"@type":"WebSite","name":"MADIVA ARTHNITI ADVISORS","url":SITE_URL+"/"},
+           "publisher":{"@type":"ProfessionalService","name":"MADIVA ARTHNITI ADVISORS","url":SITE_URL+"/"}},
+          {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":SITE_URL+"/"},
+           {"@type":"ListItem","position":2,"name":re.sub(r'<[^>]+>','',title).split(' | ')[0],"item":_u}]}]}
+        extra+='<script type="application/ld+json">%s</script>'%json.dumps(_ld)
     extra=ws+extra
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="description" content="%s">%s%s<meta name="theme-color" content="#0E1F3D">'
      '<link rel="icon" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="preconnect" href="https://images.unsplash.com" crossorigin><link rel="stylesheet" href="assets/style.css">%s%s</head><body>')%(e(title),e(desc),canon(fn),og,'<script type="application/ld+json">%s</script>'%ld if ld else '',extra)
