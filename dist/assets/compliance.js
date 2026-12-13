@@ -29,14 +29,14 @@ ALL.sort(function(a,b){return a.t-b.t||a.r.n.localeCompare(b.r.n);});
 function status(o){var dl=Math.round((o.t-T)/DAY);var s={dl:dl,badges:[]};
  if(o.r.v==='p'||o.rep){s.badges.push(['pend','Verification Pending']);s.key='pend';if(dl<0)s.badges.push(['up','Date passed']);else if(dl===0)s.badges.push(['today','Reported date: today']);return s;}
  if(dl<-30){s.key='past';s.badges.push(['up','Date passed ('+(-dl)+' d ago)']);}
- else if(dl<0){s.key='over';s.badges.push(['over','Overdue if not filed ('+(-dl)+' d)']);}
+ else if(dl<0){s.key='over';s.badges.push(['over','Date passed '+(-dl)+' d ago. Filing status unknown']);}
  else if(dl===0){s.key='today';s.badges.push(['today','Due Today']);}
  else if(dl===1){s.key='tom';s.badges.push(['tom','Due Tomorrow']);}
  else if(dl<=7){s.key='soon';s.badges.push(['soon','Due Soon ('+dl+' d)']);}
  else{s.key='up';s.badges.push(['up','In '+dl+' days']);}
  if(o.ext)s.badges.push(['ext','Extended']);return s;}
 ALL.forEach(function(o){o.st=status(o);});window.MC_ALL=ALL;window.MC_T=T;
-var state={view:'7',cat:'all',tp:'all',tier:'all',q:'',cal:{y:parts(T).y,m:parts(T).m},sel:null,fy:(parts(T).m>=4?parts(T).y:parts(T).y-1)};
+var state={view:'all',lim:25,key:'',cat:'all',tp:'all',tier:'all',q:'',cal:{y:parts(T).y,m:parts(T).m},sel:null,fy:(parts(T).m>=4?parts(T).y:parts(T).y-1)};
 function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function pass(r){if(state.cat!=='all'&&r.c!==state.cat)return false;if(state.tp!=='all'&&r.tg.indexOf(state.tp)<0)return false;if(state.tier!=='all'&&r.v!==state.tier)return false;
@@ -47,7 +47,7 @@ function tpNames(r){return r.tg.map(function(k){var f=D.taxpayers.filter(functio
 function catName(c){var f=D.cats.filter(function(x){return x[0]===c})[0];return f?f[1]:c;}
 function item(o,noDate){var r=o.r,p=parts(o.t),st=o.st||{badges:[]};var box=el('div','cc-it');
  var b=el('button','cc-row');b.type='button';b.setAttribute('aria-expanded','false');
- b.innerHTML='<span class="cc-dt"><b>'+p.d+'</b><span>'+MON[p.m-1]+' '+String(p.y).slice(2)+'</span></span><span><span class="cc-nm">'+esc(r.n)+'</span><span class="cc-sub">'+esc(r.f)+' &middot; '+esc(catName(r.c))+' &middot; '+esc(o.per)+'</span></span><span class="cc-bd">'+st.badges.map(function(x){return '<span class="bdg '+x[0]+'">'+esc(x[1])+'</span>';}).join('')+'<span class="bdg '+(r.v==='o'?'off':r.v==='s'?'stat':'pend')+'">'+(r.v==='o'?'Official':r.v==='s'?'Statutory date':'Unverified')+'</span></span>';
+ b.innerHTML='<span class="cc-dt"><b>'+p.d+'</b><span>'+MON[p.m-1]+' '+String(p.y).slice(2)+'</span></span><span><span class="cc-nm">'+esc(r.n)+'</span><span class="cc-sub">'+esc(r.f)+' &middot; '+esc(catName(r.c))+' &middot; '+esc(o.per)+(o.ext?' &middot; Original: '+esc(o.orig||'see detail')+' &rarr; Extended to: <b>'+fmt(o.t)+'</b>':'')+(o.rep?' &middot; Reported date, unconfirmed':'')+'</span></span><span class="cc-bd">'+st.badges.map(function(x){return '<span class="bdg '+x[0]+'">'+esc(x[1])+'</span>';}).join('')+'<span class="bdg '+(r.v==='o'?'off':r.v==='s'?'stat':'pend')+'">'+(r.v==='o'?'Official':r.v==='s'?'Statutory date':'Unverified')+'</span></span>';
  var dd=el('div','cc-dd');var nx=o.nx||r.nx;var N=nx&&D.notif[nx];
  var orig=o.ext?(o.orig||'Original date')+' (before extension)':(o.rep?(o.orig||'Reported date')+' (not confirmed)':fmt(o.t));
  var rows=[['Compliance',r.n],['Form',r.f],['Act / Rule',r.act],['Applicable to',r.ap],['Taxpayer categories',tpNames(r)],['Tax period',o.per],['Original due date',orig],['Extended due date',o.ext?fmt(o.t):'None seen in the sources checked'],['Due date shown',fmt(o.t)+(o.rep?' (reported, unconfirmed)':'')],['Verification',TIERN[r.v]],['Last verified',r.v==='o'?fmt(iso(D.last)):(r.v==='s'?'Schedule from the Act or Rules. Notices on the portals reached were checked on '+fmt(iso(D.last)):'Not verified')],['Official portal','<a href="'+r.pu+'" target="_blank" rel="noopener">'+esc(r.pn)+'</a>'],['Official notification',N?'<a href="'+N[1]+'" target="_blank" rel="noopener">'+esc(N[0])+'</a>':'No notification applies to this entry in the sources checked']];
@@ -59,12 +59,12 @@ function evItem(r){var box=el('div','cc-it');var b=el('button','cc-row');b.type=
  var dd=el('div','cc-dd');var N=r.nx&&D.notif[r.nx];var rows=[['Form',r.f],['Act / Rule',r.act],['Applicable to',r.ap],['Taxpayer categories',tpNames(r)],['Due date','Event-based. No fixed calendar date.'],['Verification',TIERN[r.v]]];if(r.note)rows.push(['Note',r.note]);
  dd.innerHTML='<dl>'+rows.map(function(x){return '<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>';}).join('')+'<dt>Official portal</dt><dd><a href="'+r.pu+'" target="_blank" rel="noopener">'+esc(r.pn)+'</a></dd>'+(N?'<dt>Official notification</dt><dd><a href="'+N[1]+'" target="_blank" rel="noopener">'+esc(N[0])+'</a></dd>':'')+'</dl>';
  b.onclick=function(){box.classList.toggle('open');};box.appendChild(b);box.appendChild(dd);return box;}
-var VIEWS=[['0','Today'],['1','Tomorrow'],['7','Next 7 days'],['15','Next 15 days'],['30','Next 30 days'],['over','Overdue'],['ext','Extended dates'],['cal','Monthly calendar'],['fy','Financial year'],['ev','Event-based']];
+var VIEWS=[['all','All'],['0','Today'],['1','Tomorrow'],['7','Next 7 days'],['15','Next 15 days'],['30','Next 30 days'],['over','Overdue'],['ext','Extended dates'],['cal','Monthly calendar'],['fy','Financial year'],['ev','Event-based']];
 function range(a,b){return fil().filter(function(o){var dl=Math.round((o.t-T)/DAY);return dl>=a&&dl<=b;});}
 function build(){root.innerHTML='';
  var top=el('div','cc-top','<div class="cc-asof">Today (IST): <b>'+fmt(T)+'</b> &middot; Data last reviewed: <b>'+fmt(iso(D.last))+'</b></div>');root.appendChild(top);
  var cnt={t:range(0,0).length,tm:range(1,1).length,w:range(0,7).length,f:range(0,15).length,m:range(0,30).length,o:fil().filter(function(o){return o.st.key==='over'}).length};
- var stats=el('div','cc-stats');[['0','Due today',cnt.t],['1','Due tomorrow',cnt.tm],['7','Next 7 days',cnt.w],['15','Next 15 days',cnt.f],['30','Next 30 days',cnt.m],['over','Overdue if not filed',cnt.o]].forEach(function(x){var b=el('button','cc-st'+(x[0]==='over'?' red':'')+(state.view===x[0]?' on':''),'<b>'+x[2]+'</b><span>'+x[1]+'</span>');b.type='button';b.onclick=function(){state.view=x[0];build();};stats.appendChild(b);});root.appendChild(stats);
+ var stats=el('div','cc-stats');[['0','Due today',cnt.t],['1','Due tomorrow',cnt.tm],['7','Next 7 days',cnt.w],['15','Next 15 days',cnt.f],['30','Next 30 days',cnt.m],['over','Date passed, filing status unknown',cnt.o]].forEach(function(x){var b=el('button','cc-st'+(x[0]==='over'?' red':'')+(state.view===x[0]?' on':''),'<b>'+x[2]+'</b><span>'+x[1]+'</span>');b.type='button';b.onclick=function(){state.view=x[0];build();};stats.appendChild(b);});root.appendChild(stats);
  var tabs=el('div','cc-tabs');tabs.setAttribute('role','tablist');VIEWS.forEach(function(v){var b=el('button','cc-tab'+(state.view===v[0]?' on':''),v[1]);b.type='button';b.setAttribute('role','tab');b.onclick=function(){state.view=v[0];build();};tabs.appendChild(b);});root.appendChild(tabs);
  var f=el('div','cc-f');var q=el('input');q.type='search';q.placeholder='Search by form or compliance name, e.g. GSTR-3B, AOC-4, TDS';q.value=state.q;q.setAttribute('aria-label','Search compliances');
  q.oninput=function(){state.q=q.value;var p=q.selectionStart;build();var n=root.querySelector('.cc-f input');n.focus();try{n.setSelectionRange(p,p);}catch(e){}};f.appendChild(q);
@@ -72,9 +72,9 @@ function build(){root.innerHTML='';
  var s2=el('select');s2.setAttribute('aria-label','Verification level');s2.innerHTML=[['all','All verification levels'],['o','Official only'],['s','Standard statutory dates'],['p','Verification Pending']].map(function(x){return '<option value="'+x[0]+'"'+(state.tier===x[0]?' selected':'')+'>'+x[1]+'</option>';}).join('');s2.onchange=function(){state.tier=s2.value;build();};f.appendChild(s2);root.appendChild(f);
  var ch=el('div','cc-chips');[['all','All']].concat(D.cats).forEach(function(c){var b=el('button','cc-chip'+(state.cat===c[0]?' on':''),esc(c[1]));b.type='button';b.onclick=function(){state.cat=c[0];build();};ch.appendChild(b);});root.appendChild(ch);
  var v=state.view,list=el('div','cc-list'),note='',arr=[];
- if(v==='0')arr=range(0,0);else if(v==='1')arr=range(1,1);else if(v==='7')arr=range(0,7);else if(v==='15')arr=range(0,15);else if(v==='30')arr=range(0,30);
- if(state.q&&'0 1 7 15 30'.split(' ').indexOf(v)>=0){arr=fil().filter(function(o){return o.t>=T});note='Search results across all upcoming dates in the data window (about 14 months).';}
- else if(v==='over'){arr=fil().filter(function(o){return o.st.key==='over'}).reverse();note='Items whose date passed in the last 30 days. The site cannot know whether a return was filed, so these are listed as overdue if not filed. Unverified items are not shown here.';}
+ if(v==='all')arr=fil().sort(function(a,b){return a.t-b.t;});else if(v==='0')arr=range(0,0);else if(v==='1')arr=range(1,1);else if(v==='7')arr=range(0,7);else if(v==='15')arr=range(0,15);else if(v==='30')arr=range(0,30);
+ if(state.q&&'all 0 1 7 15 30'.split(' ').indexOf(v)>=0){arr=fil().filter(function(o){return o.t>=T});note='Search results across all upcoming dates in the data window (about 14 months).';}
+ else if(v==='over'){arr=fil().filter(function(o){return o.st.key==='over'}).reverse();note='Items whose date passed in the last 30 days. The site cannot know whether a return was filed, so these show as date passed with filing status unknown. This is not a confirmed non-filing. Unverified items are shown on the All view with their verification status.';}
  else if(v==='ext'){arr=fil().filter(function(o){return o.ext});note='Due dates extended by an official notification or circular.';}
  if(v==='cal'){root.appendChild(note&&el('p','cc-note',note)||el('span'));calendar();}
  else if(v==='fy'){fyView();}
@@ -83,7 +83,10 @@ function build(){root.innerHTML='';
   if(nxt.length){var d0=Math.round((nxt[0].t-T)/DAY);list.appendChild(el('div','cc-empty','Nothing in this category is due in this period. The next due date is in '+d0+' day'+(d0===1?'':'s')+' ('+fmt(nxt[0].t)+'). Upcoming dates for the current filter are listed below.'));nxt.forEach(function(o){list.appendChild(item(o));});}
   else if(evn.length){list.appendChild(el('div','cc-empty','No fixed calendar date is listed for this filter. These are event-based or periodic requirements. Confirm the date on the official portal before relying on it.'));evn.forEach(function(r){list.appendChild(evItem(r));});}
   else list.appendChild(el('div','cc-empty','No compliance matches this view and filter. Try another view or clear the filters.'));}
- arr.forEach(function(o){list.appendChild(item(o));});root.appendChild(list);}
+ var key=[v,state.cat,state.tp,state.tier,state.q].join('|');if(state.key!==key){state.key=key;state.lim=25;}
+ var shown=state.lim<0?arr:arr.slice(0,state.lim);var lastm='';shown.forEach(function(o){if(v==='all'){var p=parts(o.t),k=MONL[p.m-1]+' '+p.y;if(k!==lastm){list.appendChild(el('h4',null,k));lastm=k;}}list.appendChild(item(o));});root.appendChild(list);
+ if(arr.length){var ft=el('div','cc-note','Showing '+shown.length+' of '+arr.length+' dated records for this view and filter. ');if(shown.length<arr.length){var mb=el('button','btn ghost-d sm','Show 25 more');mb.type='button';mb.onclick=function(){state.lim=(state.lim<0?arr.length:state.lim)+25;build();};var ab=el('button','btn ghost-d sm','Show all '+arr.length);ab.type='button';ab.style.marginLeft='6px';ab.onclick=function(){state.lim=-1;build();};ft.appendChild(mb);ft.appendChild(ab);}root.appendChild(ft);}
+ var tot=ALL.length,ev=EVENTS.length;root.appendChild(el('p','cc-note','Reconciliation: the calendar holds '+D.rules.length+' rules. They expand to '+tot+' dated records in the data window (90 days back to about 14 months ahead) and '+ev+' event-based rules with no fixed date ('+(tot?'':'')+'see the Event-based view). With no filters, the All view lists all '+tot+' dated records.'));}
 }
 function calendar(){var c=state.cal,box=el('div','cc-cal');var h=el('div','cc-calh');var pb=el('button','btn ghost-d sm','&larr; Prev');var nb=el('button','btn ghost-d sm','Next &rarr;');pb.type=nb.type='button';
  pb.onclick=function(){c.m--;if(c.m<1){c.m=12;c.y--;}state.sel=null;build();};nb.onclick=function(){c.m++;if(c.m>12){c.m=1;c.y++;}state.sel=null;build();};
