@@ -35,7 +35,7 @@ function status(o){var dl=Math.round((o.t-T)/DAY);var s={dl:dl,badges:[]};
  else if(dl<=7){s.key='soon';s.badges.push(['soon','Due Soon ('+dl+' d)']);}
  else{s.key='up';s.badges.push(['up','In '+dl+' days']);}
  if(o.ext)s.badges.push(['ext','Extended']);return s;}
-ALL.forEach(function(o){o.st=status(o);});
+ALL.forEach(function(o){o.st=status(o);});window.MC_ALL=ALL;window.MC_T=T;
 var state={view:'7',cat:'all',tp:'all',tier:'all',q:'',cal:{y:parts(T).y,m:parts(T).m},sel:null,fy:(parts(T).m>=4?parts(T).y:parts(T).y-1)};
 function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -79,7 +79,10 @@ function build(){root.innerHTML='';
  if(v==='cal'){root.appendChild(note&&el('p','cc-note',note)||el('span'));calendar();}
  else if(v==='fy'){fyView();}
  else if(v==='ev'){root.appendChild(el('p','cc-note','Filings with no fixed calendar date. Time limits run from the event, for example allotment, appointment or change.'));var evs=EVENTS.filter(function(r){return pass(r)});if(!evs.length)list.appendChild(el('div','cc-empty','No event-based compliance matches the filters.'));evs.forEach(function(r){list.appendChild(evItem(r));});root.appendChild(list);}
- else{if(note)root.appendChild(el('p','cc-note',note));if(!arr.length)list.appendChild(el('div','cc-empty','No compliance matches this view and filter. Try another view or clear the filters.'));arr.forEach(function(o){list.appendChild(item(o));});root.appendChild(list);}
+ else{if(note)root.appendChild(el('p','cc-note',note));if(!arr.length){var win='0 1 7 15 30'.split(' ').indexOf(v)>=0;var nxt=win?fil().filter(function(o){return o.t>=T&&o.r.v!=='p';}).slice(0,5):[];
+  if(nxt.length){var d0=Math.round((nxt[0].t-T)/DAY);list.appendChild(el('div','cc-empty','Nothing in this category is due in this period. The next due date is in '+d0+' day'+(d0===1?'':'s')+' ('+fmt(nxt[0].t)+'). Upcoming dates for the current filter are listed below.'));nxt.forEach(function(o){list.appendChild(item(o));});}
+  else list.appendChild(el('div','cc-empty','No compliance matches this view and filter. Try another view or clear the filters.'));}
+ arr.forEach(function(o){list.appendChild(item(o));});root.appendChild(list);}
 }
 function calendar(){var c=state.cal,box=el('div','cc-cal');var h=el('div','cc-calh');var pb=el('button','btn ghost-d sm','&larr; Prev');var nb=el('button','btn ghost-d sm','Next &rarr;');pb.type=nb.type='button';
  pb.onclick=function(){c.m--;if(c.m<1){c.m=12;c.y--;}state.sel=null;build();};nb.onclick=function(){c.m++;if(c.m>12){c.m=1;c.y++;}state.sel=null;build();};
