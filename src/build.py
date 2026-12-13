@@ -8,6 +8,7 @@ exec(open(os.path.join(HERE,'content4.py'),encoding='utf-8').read())
 SERVICE_LIST=list(SERVICE_LIST)+list(REG_LIST)
 OUT=os.path.join(HERE,'..','dist')
 SITE_URL=os.environ.get('SITE_URL','').rstrip('/')
+if 'github.io' in SITE_URL: SITE_URL='https://madiva.in'  # official domain is canonical
 e=html.escape
 C=CFG
 WA='https://wa.me/%s?text=%s'%(C['wa'],'Hello%20MADIVA%20ARTHNITI%20ADVISORS%20LLP%2C%20I%20would%20like%20to%20make%20an%20enquiry.')
