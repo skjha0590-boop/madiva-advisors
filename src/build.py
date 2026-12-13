@@ -36,7 +36,17 @@ def img(key,w=900,h=None,alt='',cls='',eager=False):
     return '<img class="%s" src="%s" alt="%s" width="%d" height="%d" %sdecoding="async" referrerpolicy="no-referrer">'%(cls,src,e(alt),w,h or int(w*0.66),'' if eager else 'loading="lazy" ')
 def bgurl(key,w=1600): return U%(PH[key],w)
 ALLPAGES=[]
+def _hd(m):
+    # HD photos: ~2x width for retina screens and higher JPEG quality on the licensed Unsplash photos already used on the site.
+    u=m.group(0)
+    w=re.search(r'w=(\d+)',u)
+    if w:
+        nw=int(w.group(1)); u=u.replace('w=%d'%nw,'w=%d'%min(nw*2,2400) if nw<1000 else 'w=%d'%min(int(nw*1.2),1920))
+    h=re.search(r'h=(\d+)',u)
+    if h: u=u.replace('h=%s'%h.group(1),'h=%d'%(int(h.group(1))*2))
+    return re.sub(r'q=\d+','q=82',u)
 def write(fn,body):
+    body=re.sub(r'https://images\.unsplash\.com/[^"\'\s)<]*',_hd,body)
     ALLPAGES.append(fn); open(os.path.join(OUT,fn),'w',encoding='utf-8').write(body)
 def canon(fn): return '<link rel="canonical" href="%s/%s">'%(SITE_URL,fn if fn!='index.html' else '') if SITE_URL else ''
 def head(fn,title,desc,extra='',ogimg='assets/og-image.jpg'):
