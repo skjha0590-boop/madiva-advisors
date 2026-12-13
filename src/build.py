@@ -115,7 +115,7 @@ def head(fn,title,desc,extra='',ogimg='assets/og-image.jpg'):
      '<link rel="icon" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="preconnect" href="https://images.unsplash.com" crossorigin><link rel="stylesheet" href="assets/style.css">%s%s</head><body>')%(e(title),e(desc),canon(fn),og,'<script type="application/ld+json">%s</script>'%ld if ld else '',extra)
 def links(items,cls=''): return ''.join('<a href="%s">%s</a>'%(a,b) for a,b in items)
 def mega():
-    svc=''.join('<a href="%s"><b>%s</b><small>%s</small></a>'%(f,l,s) for f,l,k,s in SERVICE_LIST)
+    svc=''.join('<a href="%s"><b>%s</b><small>%s</small></a>'%(f,l,s) for f,l,k,s in SERVICE_AZ)
     ind=''.join('<a href="industries.html#%s"><b>%s</b></a>'%(s,n) for s,n,k in INDUSTRY_LIST)
     ins=''.join('<a href="insights.html?cat=%s"><b>%s</b></a>'%(c.replace(' ','+'),c) for c in INSIGHT_CATS)
     feat=lambda k,t,txt,href: '<a class="feat" href="%s">%s<span><b>%s</b>%s</span></a>'%(href,img(k,420,260,''),t,txt)
@@ -461,7 +461,7 @@ body=hero('Contact Us','Call, message or send an enquiry. We reply during office
  '<input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn gold" type="submit">Send enquiry</button><p id="fmsg" role="status" class="fmsg"></p></form></div></section>'
  '<section class="sec alt" id="map"><div class="wrap"><h2>Find us</h2><div class="map"><iframe title="Map" src="%s" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div><p><a class="btn navy sm" href="%s" target="_blank" rel="noopener">Open in Google Maps</a></p><p class="muted">%s</p></div></section></main>')%(
  box(PHI,'phone','Phone',C['phone_disp'],'tel:+91'+C['phone']),box(PHI,'care','Customer Care','+91 90512 34504','tel:+919051234504'),box(WAI,'whatsapp','WhatsApp','Chat on WhatsApp',WA,' target="_blank" rel="noopener"'),box(MLI,'email','Email',C['email'],'mailto:'+C['email']),box(PIN,'address','Office address',e(C['addr']),MAP,' target="_blank" rel="noopener"'),
- ('<p class="muted">Office hours: %s</p>'%C['hours'] if not C['hours'].startswith('[') else ''),''.join('<option>%s</option>'%l for f,l,k,s in SERVICE_LIST),MAPEMBED,MAP,e(C['addr']))
+ ('<p class="muted">Office hours: %s</p>'%C['hours'] if not C['hours'].startswith('[') else ''),''.join('<option>%s</option>'%l for f,l,k,s in SERVICE_AZ),MAPEMBED,MAP,e(C['addr']))
 body=body.replace('</main>',qa()+'</main>',1)+QA_JS
 page('contact.html','Contact Us | MADIVA ARTHNITI ADVISORS LLP, Kolkata','Contact MADIVA ARTHNITI ADVISORS LLP, Boral, Kolkata. Call, WhatsApp, email or send an enquiry.','contact.html',body)
 
