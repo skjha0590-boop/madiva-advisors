@@ -11,15 +11,40 @@ function tbl(cols,rows){if(!rows.length)return '<p class="muted">Nothing here ye
 function errText(r){var b=r.body||{};return (b.message||b.error_description||b.msg||b.error||'Request failed').toString();}
 
 /* ---------- signup ---------- */
-if(P==='signup'){var f=$('sf');f.addEventListener('submit',function(ev){ev.preventDefault();
- var n=$('sn').value.trim(),e=$('se').value.trim(),m=$('sm').value.trim(),p=$('sp').value;
- if(!n||!e||!/^[6-9][0-9]{9}$/.test(m.replace(/[\s-]/g,'').replace(/^(\+91|91|0)(?=[6-9][0-9]{9}$)/,''))){say('sg','Enter your name, a valid email and a 10-digit Indian mobile number.','err');return;}
- if(p.length<10){say('sg','Use a password of at least 10 characters.','err');return;}
- if(!$('sc').checked){say('sg','Please read and accept the privacy notice to continue.','err');return;}
- var b=$('sb');b.disabled=true;say('sg','Creating your account...','ok');
- A.signUpTo(e,p,n,'/client-login.html',m).then(function(r){b.disabled=false;$('sp').value='';
-  if(r.ok){f.style.display='none';say('sg','Almost done. We have sent a verification link to '+e+'. Open it, then sign in. Your mobile number is saved as Pending until SMS verification is introduced.','ok');}
-  else{say('sg',r.status===429?'Too many attempts. Please wait a few minutes.':'Registration could not be completed: '+errText(r),'err');}}).catch(function(){b.disabled=false;say('sg','Network error. Try again.','err');});});}
+if(P==='signup'){var f=$('sf'),busy=false,lastEmail='',cool=0,tm=null;
+ function normMobile(v){return v.replace(/[\s-]/g,'').replace(/^(\+91|91|0)(?=[6-9][0-9]{9}$)/,'');}
+ function fe(id,t){var e=$(id);if(e){e.textContent=t||'';e.style.display=t?'block':'none';}}
+ function authReason(r){var b=r.body||{},c=(b.error_code||b.code||'').toString(),m=(b.msg||b.message||b.error_description||'').toString();
+  if(r.status===429||c==='over_email_send_rate_limit'||c==='over_request_rate_limit'){
+   var w=parseInt(r.retry,10);var wait=w>0?' Please try again in about '+(w>=120?Math.ceil(w/60)+' minutes':w+' seconds')+'.':' Please wait a while (often up to an hour) before trying again; do not keep re-submitting.';
+   if(c==='over_email_send_rate_limit')return 'We have reached the limit for sending verification emails right now, so your account could not be created yet.'+wait+' If this keeps happening, please contact us.';
+   return 'Too many requests were received from your connection.'+wait;}
+  if(c==='weak_password')return 'That password is not accepted. Use a longer, less common password.';
+  if(c==='email_address_invalid'||c==='validation_failed')return 'Please enter a valid email address.';
+  if(c==='signup_disabled')return 'New registrations are temporarily closed. Please contact us.';
+  if(r.status>=500)return 'The registration service is temporarily unavailable. Please try again later.';
+  return 'Registration could not be completed'+(m?': '+m:'.');}
+ function setCool(sec){cool=sec;var rb=$('rs');if(!rb)return;clearInterval(tm);function t(){if(cool>0){rb.disabled=true;rb.textContent='Resend verification email ('+cool+'s)';cool--;}else{rb.disabled=false;rb.textContent='Resend verification email';clearInterval(tm);}}t();tm=setInterval(t,1000);}
+ function done(e,exists){lastEmail=e;f.style.display='none';$('sd').style.display='block';
+  $('sdm').textContent=exists?'An account may already exist for '+e+'. If it does, no new email is sent. Sign in below, or use "Forgot password" on the login page. If you registered earlier but did not verify, use the resend button.':'Account created. We have sent a verification link to '+e+'. Open it to verify your email, then sign in. Please check your spam folder too. Your mobile number is saved as Pending until SMS verification is introduced.';
+  setCool(60);}
+ [['sp','tp1'],['sp2','tp2']].forEach(function(x){var b=$(x[1]);if(b)b.addEventListener('click',function(){var i=$(x[0]),h=i.type==='password';i.type=h?'text':'password';b.textContent=h?'Hide':'Show';b.setAttribute('aria-pressed',h?'true':'false');});});
+ f.addEventListener('submit',function(ev){ev.preventDefault();if(busy)return;
+  var n=$('sn').value.trim(),e=$('se').value.trim().toLowerCase(),m=normMobile($('sm').value.trim()),p=$('sp').value,p2=$('sp2').value,ok=true;
+  ['en','ee','em','ep','ep2','ec'].forEach(function(i){fe(i,'');});say('sg','','');
+  if(n.length<2){fe('en','Enter your full name.');ok=false;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){fe('ee','Enter a valid email address.');ok=false;}
+  if(!/^[6-9][0-9]{9}$/.test(m)){fe('em','Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9.');ok=false;}
+  if(p.length<10){fe('ep','Password must be at least 10 characters.');ok=false;}
+  if(p2!==p){fe('ep2','Password and Confirm Password do not match.');ok=false;}
+  if(!$('sc').checked){fe('ec','Please read and accept the privacy notice to continue.');ok=false;}
+  if(!ok){var first=f.querySelector('.ferr[style*="block"]');if(first&&first.previousElementSibling)try{first.previousElementSibling.focus();}catch(x){}return;}
+  busy=true;var b=$('sb');b.disabled=true;say('sg','Creating your account...','ok');
+  A.signUpTo(e,p,n,'/client-login.html',m).then(function(r){busy=false;b.disabled=false;$('sp').value='';$('sp2').value='';
+   if(r.ok){var u=r.body&&(r.body.user||r.body);var ids=u&&u.identities;var exists=Array.isArray(ids)&&ids.length===0;say('sg','','');done(e,exists);}
+   else{say('sg',authReason(r),'err');if(r.status===429)b.disabled=true,setTimeout(function(){b.disabled=false;},30000);}}).catch(function(){busy=false;b.disabled=false;say('sg','Network error. Check your connection and try again.','err');});});
+ var rb=$('rs');if(rb)rb.addEventListener('click',function(){if(cool>0||!lastEmail)return;rb.disabled=true;say('sr','Sending...','ok');
+  A.resend(lastEmail,'/client-login.html').then(function(r){if(r.ok){say('sr','If an unverified account exists for this email, a new verification link has been sent.','ok');setCool(60);}else{say('sr',authReason(r),'err');var w=parseInt(r.retry,10);setCool(w>0?w:60);}}).catch(function(){say('sr','Network error. Try again later.','err');rb.disabled=false;});});}
 
 /* ---------- login ---------- */
 if(P==='login'){A.token().then(function(t){if(t)location.replace('client-dashboard.html');});
