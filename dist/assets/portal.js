@@ -26,7 +26,7 @@ if(P==='signup'){var f=$('sf'),busy=false,lastEmail='',cool=0,tm=null;
   return 'Registration could not be completed'+(m?': '+m:'.');}
  function setCool(sec){cool=sec;var rb=$('rs');if(!rb)return;clearInterval(tm);function t(){if(cool>0){rb.disabled=true;rb.textContent='Resend verification email ('+cool+'s)';cool--;}else{rb.disabled=false;rb.textContent='Resend verification email';clearInterval(tm);}}t();tm=setInterval(t,1000);}
  function done(e,exists){lastEmail=e;f.style.display='none';$('sd').style.display='block';
-  $('sdm').textContent=exists?'An account may already exist for '+e+'. If it does, no new email is sent. Sign in below, or use "Forgot password" on the login page. If you registered earlier but did not verify, use the resend button.':'Account created. We have sent a verification link to '+e+'. Open it to verify your email, then sign in. Please check your spam folder too. Your mobile number is saved as Pending until SMS verification is introduced.';
+  $('sdm').textContent=exists?'An account may already exist for '+e+'. If it does, no new email is sent. Sign in below, or use "Forgot password" on the login page. If you registered earlier but did not verify, use the resend button.':'Account created. We have sent a verification link to '+e+'. Open it to verify your email, then sign in. Please check your spam folder too.';
   setCool(60);}
  [['sp','tp1'],['sp2','tp2']].forEach(function(x){var b=$(x[1]);if(b)b.addEventListener('click',function(){var i=$(x[0]),h=i.type==='password';i.type=h?'text':'password';b.textContent=h?'Hide':'Show';b.setAttribute('aria-pressed',h?'true':'false');});});
  f.addEventListener('submit',function(ev){ev.preventDefault();if(busy)return;
@@ -34,7 +34,7 @@ if(P==='signup'){var f=$('sf'),busy=false,lastEmail='',cool=0,tm=null;
   ['en','ee','em','ep','ep2','ec'].forEach(function(i){fe(i,'');});say('sg','','');
   if(n.length<2){fe('en','Enter your full name.');ok=false;}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)){fe('ee','Enter a valid email address.');ok=false;}
-  if(!/^[6-9][0-9]{9}$/.test(m)){fe('em','Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9.');ok=false;}
+  if(m&&!/^[6-9][0-9]{9}$/.test(m)){fe('em','Enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9, or leave it blank.');ok=false;}
   if(p.length<10){fe('ep','Password must be at least 10 characters.');ok=false;}
   if(p2!==p){fe('ep2','Password and Confirm Password do not match.');ok=false;}
   if(!$('sc').checked){fe('ec','Please read and accept the privacy notice to continue.');ok=false;}
@@ -65,7 +65,7 @@ if(P==='dash'){var TOK=null,ME=null,CID=null,CUR='overview',ACC=null;
  function R(path){return A.rest(path,TOK).then(function(r){return r.ok&&Array.isArray(r.body)?r.body:[];});}
  function show(){out.innerHTML='<p class="muted">Loading...</p>';({overview:vOverview,profile:vProfile,regs:vRegs,services:vServices,cal:vCal,docs:vDocs,support:vSupport,notes:vNotes,privacy:vPrivacy})[CUR]();}
  function vOverview(){Promise.all([R('client_profile_request?select=kind,status,review_note,created_at&order=created_at.desc&limit=1'),R('service_request?select=id,status'),R('notifications?select=id,read&read=eq.false')]).then(function(a){var pr=a[0][0];
-  out.innerHTML='<h2>Welcome, '+esc(ACC.full_name)+'</h2><div class="ptiles"><div class="pt"><b>'+(CID?'Approved':(pr?esc(LAB[pr.status]||pr.status):'Not started'))+'</b><span>Profile status</span></div><div class="pt"><b>'+a[1].length+'</b><span>Service requests</span></div><div class="pt"><b>'+a[2].length+'</b><span>Unread notifications</span></div><div class="pt"><b>'+esc(ACC.mobile_status==='verified'?'Verified':'Pending')+'</b><span>Mobile verification</span></div></div>'+
+  out.innerHTML='<h2>Welcome, '+esc(ACC.full_name)+'</h2><div class="ptiles"><div class="pt"><b>'+(CID?'Approved':(pr?esc(LAB[pr.status]||pr.status):'Not started'))+'</b><span>Profile status</span></div><div class="pt"><b>'+a[1].length+'</b><span>Service requests</span></div><div class="pt"><b>'+a[2].length+'</b><span>Unread notifications</span></div><div class="pt"><b>'+'Verified</b><span>Email status</span></div></div>'+
   (CID?'':'<p>'+(pr?'Your profile request is <b>'+esc(LAB[pr.status])+'</b>.'+(pr.review_note?' Note from MADIVA: '+esc(pr.review_note):''):'Complete <b>My profile</b> to submit your details for review.')+'</p>')+'<p class="muted">You see only your own information. Authorised MADIVA personnel can access your records for professional and administrative purposes.</p>';});}
  function fld(id,l,v,ph,ro){return '<label for="'+id+'">'+l+'</label><input id="'+id+'" value="'+esc(v||'')+'" '+(ph?'placeholder="'+esc(ph)+'"':'')+'>';}
  function vProfile(){Promise.all([CID?R('clients?select=*&id=eq.'+CID):Promise.resolve([]),CID?R('client_extra?select=*&client_id=eq.'+CID):Promise.resolve([]),CID?R('client_registrations?select=reg_type,reg_number&client_id=eq.'+CID):Promise.resolve([]),R('client_profile_request?select=*&order=created_at.desc&limit=5')]).then(function(a){var c=a[0][0]||{},x=a[1][0]||{},rg={};a[2].forEach(function(q){rg[q.reg_type]=q.reg_number;});var last=a[3][0]||null,open=last&&['submitted','under_review'].indexOf(last.status)>-1;
