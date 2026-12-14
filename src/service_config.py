@@ -3,12 +3,12 @@
 Stored database keys (service 'MCA_ROC' / 'LLP', category 'MCA/ROC' / 'LLP') are NOT changed; only display labels are."""
 NAME = 'Corporate Governance, Entity Formation & Regulatory Compliance'
 SHORT = 'Corporate Governance & Regulatory Compliance'
-SUB = 'Company Incorporation | LLP Formation | Corporate Secretarial Compliance | ROC Filings | MCA Regulatory Administration'
+SUB = 'Corporate Governance & Advisory | LLP Formation | Corporate Secretarial Compliance | ROC & MCA Filings | MCA Regulatory Administration'
 FILE = 'corporate-governance-compliance.html'
 NAV = 'Corporate Governance & Compliance'
 TITLE = NAME + ' | MADIVA ARTHNITI ADVISORS LLP'
-DESC = 'Company and LLP incorporation, corporate law and governance, ROC and MCA filings, corporate secretarial support and verified official MCA resources, from Kolkata.'
-SVC_BLURB = 'Company and LLP formation, corporate law and governance, ROC and MCA filings and corporate secretarial compliance in one module.'
+DESC = 'Corporate governance and advisory, LLP formation, corporate secretarial compliance, ROC and MCA filings, director and DIN compliance and verified official MCA resources, from Kolkata.'
+SVC_BLURB = 'Corporate governance and advisory, LLP formation, ROC and MCA filings, director and DIN compliance and corporate secretarial support.'
 OLD_FILES = ['roc-mca-compliance.html', 'llp-incorporation.html', 'corporate-law.html']
 OLD_NAMES = ['Corporate Law and Regulatory Compliance', 'LLP Incorporation', 'ROC and MCA Compliance']
 MCA_PROSE = 'MCA and ROC'   # prose
@@ -31,20 +31,18 @@ L = dict(
 
 # divisions: (key, letter, title, icon, intro, [(item, official-link-key or None)])
 DIVISIONS = [
- ('A', 'Corporate Structuring and Entity Formation', 'build', 'Choice of entity, incorporation and name reservation, conversions and restructuring.', [
-  ('Private Limited Company Incorporation', 'inc'), ('Public Limited Company Incorporation', 'inc'), ('One Person Company (OPC)', 'inc'),
-  ('Section 8 Company Incorporation', 'inc'), ('Producer Company Incorporation', 'inc'), ('Company Name Reservation', 'name'),
+ ('A', 'LLP Formation and Corporate Restructuring', 'build', 'LLP incorporation, conversions and restructuring.', [
   ('LLP Incorporation and Name Reservation', 'llp'), ('Partnership Firm to LLP Conversion', 'llp'), ('Company to LLP Conversion', None), ('Corporate Restructuring', None)]),
- ('B', 'Corporate Law and Governance', 'scale', 'Documents, resolutions and governance records under the Companies Act, 2013 and the LLP Act, 2008.', [
+ ('B', 'Corporate Governance and Advisory', 'scale', 'Documents, resolutions and governance records under the Companies Act, 2013 and the LLP Act, 2008.', [
   ('Companies Act, 2013 Compliance', 'acts'), ('Limited Liability Partnership Act, 2008', 'acts'), ('Memorandum and Articles of Association', None),
   ('LLP Agreement Drafting and Amendments', None), ('Board Meetings and Board Resolutions', None), ('Annual General Meetings and Extraordinary General Meetings', None),
-  ('Share Capital Alteration', None), ('Director and Designated Partner Changes', 'din'), ('Registered Office Changes', 'inc'), ('Corporate Governance Documentation', None)]),
- ('C', 'ROC and MCA Statutory Filings', 'file', 'Annual and event-based filings on the MCA21 portal for companies and LLPs.', [
+  ('Share Capital Alteration', None), ('Director and Designated Partner Changes', 'din'), ('Corporate Governance Documentation', None)]),
+ ('C', 'ROC and MCA Statutory and Event-Based Filings', 'file', 'Annual and event-based filings on the MCA21 portal for companies and LLPs.', [
   ('Annual ROC Filings', 'annual'), ('Financial Statement Filing', 'annual'), ('Annual Return Filing', 'annual'), ('Director KYC and DIN Compliance', 'din'),
   ('Event-Based ROC Filings', 'co'), ('Charge Creation, Modification and Satisfaction', 'charge'), ('XBRL Filing', 'xbrl'), ('MSME and Deposit Reporting', 'msme'),
   ('Beneficial Ownership Reporting', None), ('Company Name Change', 'inc'), ('Registered Office Shifting', 'inc'), ('Striking Off and Company Closure', 'co'),
   ('LLP Annual Return and Statement of Account and Solvency', 'llp'), ('LLP Event-Based Filings', 'llp')]),
- ('D', 'Corporate Secretarial and Regulatory Administration', 'book', 'Statutory records, calendar and monitoring of notifications and filing status.', [
+ ('D', 'Corporate Secretarial and MCA Regulatory Administration', 'book', 'Statutory records, calendar and monitoring of notifications and filing status.', [
   ('Statutory Registers and Records', None), ('Statutory Documentation', None), ('Corporate Compliance Calendar', 'cc'), ('Secretarial Compliance Support', None),
   ('Regulatory Notifications and Circulars', 'notif'), ('MCA Master Data and Public Document Resources', 'master'), ('Statutory Filing Status Monitoring', 'status')]),
 ]
