@@ -96,6 +96,9 @@ jobs:
           {"appId":"in.madiva.app","appName":"MADIVA","webDir":"www","server":{"url":"https://madiva.in/index.html?source=ios","allowNavigation":["madiva.in"],"cleartext":false},"ios":{"contentInset":"always"}}
           EOF
           npx cap add ios
+          sed -i '' -E "s/platform :ios, '[0-9.]+'/platform :ios, '16.0'/" ios/App/Podfile
+          sed -i '' -E 's/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]+;/IPHONEOS_DEPLOYMENT_TARGET = 16.0;/' ios/App/App.xcodeproj/project.pbxproj
+          grep -n "platform :ios" ios/App/Podfile
           npx cap sync ios
       - name: Build for iOS Simulator (no signing)
         working-directory: ios-app/ios/App
