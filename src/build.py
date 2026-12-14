@@ -125,7 +125,7 @@ def head(fn,title,desc,extra='',ogimg='assets/og-image.jpg'):
         extra+='<script type="application/ld+json">%s</script>'%json.dumps(_ld)
     extra=ws+extra
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="description" content="%s">%s%s<meta name="theme-color" content="#0E1F3D">'
-     '<script src="assets/maintenance.js"></script><link rel="icon" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="preconnect" href="https://images.unsplash.com" crossorigin><link rel="stylesheet" href="assets/style.css">%s%s</head><body>')%(e(title),e(desc),canon(fn),og,'<script type="application/ld+json">%s</script>'%ld if ld else '',extra)
+     '<script src="assets/maintenance.js"></script><link rel="icon" href="assets/favicon.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="preconnect" href="https://images.unsplash.com" crossorigin><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/notify.css?v=20261215"><link rel="stylesheet" href="assets/header.css?v=20261216">%s%s</head><body>')%(e(title),e(desc),canon(fn),og,'<script type="application/ld+json">%s</script>'%ld if ld else '',extra)
 def links(items,cls=''): return ''.join('<a href="%s">%s</a>'%(a,b) for a,b in items)
 def mega():
     svc=''.join('<a href="%s"><b>%s</b><small>%s</small></a>'%(f,l,s) for f,l,k,s in SERVICE_AZ)
@@ -136,9 +136,9 @@ def mega():
     return [
      ('about.html','About Us','%s%s'%(know,feat('about','Who we are','<small>Partner-led tax, finance and compliance practice in Kolkata.</small>','about.html'))),
      ('services.html','Our Services','<div class="mp two">%s</div>%s'%(svc,feat('services','All services','<small>See every service and how we work.</small>','services.html'))),
-     ('services.html#compliance-centre','All Compliance Calendar',None),
+     ('services.html#compliance-centre','Compliance Calendar',None),
      ('news.html','Tax Updates &amp; Notifications','<div class="mp one">%s</div>%s'%(''.join('<a href="news.html"><b>%s</b></a>'%t for t in ['Latest updates','GST updates','Income Tax updates','MCA / ROC updates','Labour law updates','Daily digest','Archive']),feat('insights','News and regulatory updates','<small>Daily official and market updates, with source links.</small>','news.html'))),
-     ('client-portal.html','Client Portal',None),
+     ('resources.html','Government Resources',None),
      ('contact.html','Contact Us','<div class="mp one">%s</div>%s'%(links(CONTACT_MENU),feat('contact','Talk to us','<small>%s</small>'%C['phone_disp'],'contact.html'))),
     ]
 def header(cur):
@@ -148,9 +148,18 @@ def header(cur):
             items+='<li><a href="%s"%s>%s</a></li>'%(href,' aria-current="page"' if (cur==href or (href=='client-portal.html' and cur in ('client-signup.html','client-login.html','client-dashboard.html'))) else '',label); continue
         on=cur==href or (label=='Our Services' and cur in [s[0] for s in SERVICE_LIST]+['llp-company-incorporation.html']) or (label=='About Us' and (cur.startswith('insight-') or cur.startswith('industry-')))
         items+='<li class="has-mega"><a href="%s"%s>%s</a><button class="tg" aria-label="Open %s menu" aria-expanded="false">%s</button><div class="mega"><div class="wrap mega-in">%s</div></div></li>'%(href,' aria-current="page"' if on else '',label,label,raw(ARR,14),panel)
-    return ('<a class="skip" href="#main">Skip to content</a><div class="topbar"><div class="wrap tb-in"><span class="tb-l"><a href="admin/login.html" rel="nofollow" style="color:#e8d49a;text-decoration:none">Staff &amp; Admin Login</a></span><span class="tb-r"><a href="tel:+91%s">%s %s</a><a href="%s" target="_blank" rel="noopener">%s WhatsApp</a><a href="mailto:%s">%s Email</a></span></div></div>'
-     '<header class="hd"><div class="wrap hd-in"><a class="brand" href="index.html" aria-label="MADIVA ARTHNITI ADVISORS LLP - Home"><img src="assets/logo.png" alt="MADIVA ARTHNITI ADVISORS LLP logo" width="54" height="54"><span><b>MADIVA ARTHNITI</b><small>ADVISORS&trade; LLP</small></span></a>'
-     '<button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button><nav id="nav" aria-label="Main"><ul>%s</ul><a class="btn gold sm" href="contact.html#enquiry">Enquire Now</a></nav></div></header>')%('9051234504',raw(PHI,14),'+91 90512 34504',WA,raw(WAI,14),C['email'],raw(MLI,14),items)
+    CALL='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>'
+    top=('<a class="skip" href="#main">Skip to content</a><div class="topbar"><div class="wrap tb-in"><span class="tb-l">Taxation <i>|</i> Finance <i>|</i> Corporate Advisory</span>'
+     '<span class="tb-r" id="hdutil"><label class="lg"><span class="sr">Language</span><select id="hdlang" aria-label="Language"><option value="en">English</option><option value="hi">&#2361;&#2367;&#2306;&#2342;&#2368;</option></select></label>'
+     '<span class="fs" role="group" aria-label="Text size"><button type="button" data-fs="-1" aria-label="Decrease text size">A&minus;</button><button type="button" data-fs="0" aria-label="Reset text size">A</button><button type="button" data-fs="1" aria-label="Increase text size">A+</button></span>'
+     '<button type="button" class="hc-b" id="hdhc" aria-pressed="false" aria-label="High contrast mode">&#9680; Contrast</button>'
+     '<a class="tb-c" href="tel:+919051234504">Call Us</a><a class="tb-c" href="'+WA+'" target="_blank" rel="noopener">WhatsApp</a><a href="admin/login.html" rel="nofollow" class="stf">Staff &amp; Admin Login</a></span></div></div>')
+    qa=('<div class="qa"><a class="qa-i" href="tel:+91%s" aria-label="Call us on +91 90512 34504" title="Call us">%s</a><a class="qa-i qa-wa" href="%s" target="_blank" rel="noopener" aria-label="WhatsApp enquiry" title="WhatsApp enquiry">%s</a>'
+     '<a class="qa-b qa-login" href="client-login.html">Client Login</a><a class="qa-b qa-reg" href="client-signup.html">Client Registration</a></div>')%('%s',CALL,'%s','%s')
+    drawer=('<li class="qa-m"><a href="client-login.html">Client Login</a><a href="client-signup.html">Client Registration</a><a href="tel:+91%s">Call Us</a><a href="%s" target="_blank" rel="noopener">WhatsApp Enquiry</a></li>')
+    return (top+'<header class="hd"><div class="wrap hd-in"><a class="brand" href="index.html" aria-label="MADIVA ARTHNITI ADVISORS LLP - Home"><img src="assets/logo.png" alt="MADIVA ARTHNITI ADVISORS LLP logo" width="54" height="54"><span><b>MADIVA ARTHNITI</b><small>ADVISORS&trade; LLP</small></span></a>'
+     '<nav id="nav" aria-label="Main"><ul>'+items+drawer%('9051234504',WA)+'</ul></nav>'+qa%('9051234504',WA,raw(WAI,16))+
+     '<button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button></div></header>')
 # Official social profiles. Leave a value empty until the real URL is confirmed by the firm; empty ones are not shown.
 SOCIAL=[('Facebook',''),('Instagram',''),('LinkedIn','https://www.linkedin.com/company/145581775/'),('YouTube',''),('X',''),('Google Business','')]
 _F='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="currentColor"><path d="%s"/></svg>'
@@ -194,7 +203,7 @@ def footer():
      '<p>MADIVA ARTHNITI ADVISORS&trade; is the brand name of the firm. The &trade; symbol shows that the firm claims the mark; it does not mean the mark is registered. This website is not an official government website and is not endorsed by any government authority. Related government sites open in a new tab and are owned by the respective authorities.</p></div></div></footer>'
      '<a class="wa-float" href="%s" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">%s</a>'
      '<div class="dock"><a href="tel:+91%s">%s<span>Call</span></a><a href="%s" target="_blank" rel="noopener">%s<span>WhatsApp</span></a><a href="mailto:%s">%s<span>Email</span></a></div>'
-     '<script src="assets/config.js"></script><script src="assets/site.js"></script><script src="assets/protect.js?v=20261215" defer></script></body></html>')%(ic(WA,'WhatsApp',WAI,1),ic('tel:+91'+C['phone'],'Call',PHI),ic('mailto:'+C['email'],'Email',MLI),ic(MAP,'Map',PIN,1),soc(),C['name'],C['name'],C['llpin'],e(C['addr']),e(DISCLAIMER),WA,raw(WAI,28),C['phone'],raw(PHI),WA,raw(WAI),C['email'],raw(MLI))
+     '<script src="assets/config.js"></script><script src="assets/site.js"></script><script src="assets/protect.js?v=20261215" defer></script><script src="assets/notify.js?v=20261215" defer></script><script src="assets/header.js?v=20261216" defer></script></body></html>')%(ic(WA,'WhatsApp',WAI,1),ic('tel:+91'+C['phone'],'Call',PHI),ic('mailto:'+C['email'],'Email',MLI),ic(MAP,'Map',PIN,1),soc(),C['name'],C['name'],C['llpin'],e(C['addr']),e(DISCLAIMER),WA,raw(WAI,28),C['phone'],raw(PHI),WA,raw(WAI),C['email'],raw(MLI))
 def hero(h1,intro,crumb=None,key='about'):
     return ('<section class="phero" style="background:linear-gradient(135deg,#071122,#0E1F3D 60%%,#12284D);box-shadow:inset 0 -3px 0 #B8892B"><div class="wrap">%s<h1>%s</h1><p class="lead">%s</p></div></section>')%('<p class="crumb"><a href="index.html">Home</a> / %s</p>'%crumb if crumb else '',h1,intro)
 def cta(title='Talk to us about your requirement',txt='Share your question on WhatsApp or call us. We reply during office hours.'):
@@ -212,9 +221,9 @@ ins_cards=''.join('<a class="pc" href="insight-%s.html"><div class="pc-i">%s</di
 stats=''.join('<div><b>%s</b><span>%s</span><small>%s</small></div>'%s for s in STATS)
 why=''.join('<li>%s</li>'%x for x in APART)
 steps=''.join('<div class="stp"><b>%02d</b><h4>%s</h4><p>%s</p></div>'%(i+1,a,b) for i,(a,b) in enumerate([('Understand','We listen to your business, your records and your deadlines.'),('Validate','We reconcile and resolve mismatches before anything is filed.'),('Prepare','Working papers and drafts with control checks.'),('Review','Partner review before it reaches you or the authorities.'),('File and track','Filing with proof, and a calendar for what comes next.')]))
-body=('<main id="main"><section class="hero" style="--bg:url(%s)"><div class="wrap hero-in"><div class="hero-t"><p class="eyebrow">Kolkata &middot; Tax, Finance and Corporate Advisory</p><h1>Strategic Financial Advisory.<br><em>Regulatory Excellence. Business Growth.</em></h1>'
- '<p class="lead">MADIVA ARTHNITI ADVISORS&trade; LLP advises enterprises, companies and individuals on taxation, financial reporting and corporate regulation, with partner-led delivery and 21+ years of combined partner experience.</p>'
- '<div class="hero-b"><a class="btn gold" href="%s" target="_blank" rel="noopener">%s WhatsApp Enquiry</a><a class="btn ghost" href="services.html">Explore our expertise</a></div></div>'
+body=('<main id="main"><section class="hero" style="--bg:url(%s)"><div class="wrap hero-in"><div class="hero-t"><p class="eyebrow">MADIVA ARTHNITI ADVISORS&trade; LLP</p><h1>Strategic Financial Advisory.<br><em>Regulatory Excellence. Business Growth.</em></h1>'
+ '<p class="lead">Integrated Taxation, Accounting, Financial Reporting, Corporate Governance and Regulatory Compliance Solutions.</p>'
+ '<div class="hero-b"><a class="btn gold" href="%s" target="_blank" rel="noopener">%s WhatsApp Enquiry</a><a class="btn ghost" href="services.html">Explore Our Expertise</a></div></div>'
  '<div class="hero-card"><img src="assets/logo.png" alt="MADIVA ARTHNITI ADVISORS LLP" width="120" height="120"><p class="hc-n">%s</p><ul><li>Tax and Regulatory Advisory</li><li>Financial Reporting and Analytics</li><li>Corporate Governance and Regulatory Compliance</li><li>Business Structuring and Growth</li></ul></div></div></section>'
  '<section class="sec"><div class="wrap"><div class="sh"><div><p class="eyebrow dk">What we do</p><h2>Services built around your compliance calendar</h2></div><a class="btn navy sm" href="services.html">All services</a></div><div class="pgrid">%s</div></div></section>'
  '<section class="stats"><div class="wrap"><div class="sg">%s</div><p class="note">Figures are approximate and taken from the firm\'s own records. No client is named, to protect confidentiality.</p></div></section>'
