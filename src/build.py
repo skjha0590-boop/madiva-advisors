@@ -332,6 +332,8 @@ for fn,p in ALLSVC.items():
         svcld=json.dumps({"@context":"https://schema.org","@type":"Service","name":p['h1'],"description":p['desc'],"serviceType":p['nav'],"provider":{"@type":"ProfessionalService","name":"MADIVA ARTHNITI ADVISORS","url":SITE_URL+"/"},"areaServed":"India"})
         kwm='<meta name="keywords" content="%s">'%e(p['kw'])
         _rb=reg_body(fn,p,side)
+        if fn in ('xbrl-filing.html',):
+            _rb=re.sub(r'<section class="phero" style="--bg:url\([^"]*\)">','<section class="phero" style="background:linear-gradient(135deg,#071122,#0E1F3D 60%,#12284D)">',_rb,count=1)
         if fn=='payroll-professional-tax.html':
             import social_center; _rb=social_center.inject(_rb,e)
         write(fn,head(fn,p['title'],p['desc'],kwm+'<script type="application/ld+json">%s</script><script type="application/ld+json">%s</script>'%(svcld,faqld))+header(fn)+_rb+footer())
