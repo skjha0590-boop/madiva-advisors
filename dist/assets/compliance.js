@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var D=window.MC_DATA;var root=document.getElementById('cc-app');if(!D||!root)return;
+var D=window.MC_DATA;var root=document.getElementById('cc-app');if(!D)return;
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 var MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
 var DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -61,7 +61,7 @@ function evItem(r){var box=el('div','cc-it');var b=el('button','cc-row');b.type=
  b.onclick=function(){box.classList.toggle('open');};box.appendChild(b);box.appendChild(dd);return box;}
 var VIEWS=[['all','All'],['0','Today'],['1','Tomorrow'],['7','Next 7 days'],['15','Next 15 days'],['30','Next 30 days'],['over','Overdue'],['ext','Extended dates'],['cal','Monthly calendar'],['fy','Financial year'],['ev','Event-based']];
 function range(a,b){return fil().filter(function(o){var dl=Math.round((o.t-T)/DAY);return dl>=a&&dl<=b;});}
-function build(){root.innerHTML='';
+function build(){if(!root)return;root.innerHTML='';
  var top=el('div','cc-top','<div class="cc-asof">Today (IST): <b>'+fmt(T)+'</b> &middot; Data last reviewed: <b>'+fmt(iso(D.last))+'</b> &middot; Data source: <b>'+SRC.label+'</b></div>');root.appendChild(top);
  var cnt={t:range(0,0).length,tm:range(1,1).length,w:range(0,7).length,f:range(0,15).length,m:range(0,30).length,o:fil().filter(function(o){return o.st.key==='over'}).length};
  var stats=el('div','cc-stats');[['0','Due today',cnt.t],['1','Due tomorrow',cnt.tm],['7','Next 7 days',cnt.w],['15','Next 15 days',cnt.f],['30','Next 30 days',cnt.m],['over','Date passed, filing status unknown',cnt.o]].forEach(function(x){var b=el('button','cc-st'+(x[0]==='over'?' red':'')+(state.view===x[0]?' on':''),'<b>'+x[2]+'</b><span>'+x[1]+'</span>');b.type='button';b.onclick=function(){state.view=x[0];build();};stats.appendChild(b);});
