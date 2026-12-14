@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Income Tax Regulatory Intelligence & Compliance Centre (income-tax.html only)."""
-import gst_center as G
+import gst_center as G, service_config as S
 VERIFIED = '14 December 2026'
 IT_E = 'https://www.incometax.gov.in/iec/foportal/'
 EP = 'https://eportal.incometax.gov.in/iec/foservices/#/'
@@ -64,6 +64,12 @@ EXTRA_CSS = """<style>
 JS = """<script>(function(){var q=document.getElementById('it-q'),c=document.querySelectorAll('.gc-cat'),n=document.getElementById('it-none');q.addEventListener('input',function(){var t=q.value.toLowerCase().trim(),k=0;[].forEach.call(c,function(x){var ok=!t||x.textContent.toLowerCase().indexOf(t)>-1;x.style.display=ok?'':'none';if(ok)k++});n.style.display=k?'none':'block'})})();</script>"""
 
 def build(e):
+    import corporate_center as CC, service_config as S
+    tl = [('c5','Income Tax Return Filing','doc','ITR preparation and statutory filing'),('c5','Tax Computation and Assessment','ret','Tax liability and financial assessment'),
+          ('c11','Assessment and Appeals','scale','Notices, proceedings and litigation'),('c13','Direct Tax Administration','book','PAN, AIS, TIS and regulatory resources')]
+    tiles = ''.join('<a href="#%s"><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg><b>%s</b><span>%s</span></a>' % (h, G.IC[i], e(t), e(s)) for h, t, i, s in tl)
+    card = ('<div class="cg-card"><div class="hd"><small>MADIVA ARTHNITI ADVISORS LLP</small><h3>%s</h3><p>Tax Administration &middot; Return Filing &middot; Assessment &middot; Regulatory Compliance</p></div>'
+            '<div class="cg-tiles">%s</div><div class="cg-ft"><b>Official Income Tax Department Portal</b> <span class="cg-pill" style="float:right">Government Resource</span><br>Centralised access to official direct tax services, e-filing and statutory resources.<br><a href="%s" target="_blank" rel="noopener noreferrer">Access Official Income Tax Portal &#8599;</a></div></div>') % (e(S.IT_NAME), tiles, 'https://www.incometax.gov.in/iec/foportal/')
     ar = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>'
     top = ''.join('<a class="gc-card" href="%s" target="_blank" rel="noopener noreferrer" aria-label="%s (opens the official website in a new tab)"><span class="gc-ic"><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg></span><h3>%s</h3><span class="gc-foot"><span class="gc-host">%s</span><span class="gc-go">Official site %s</span></span></a>' % (u, e(t), G.IC[i], e(t), e(h), ar) for t,u,h,i in OFFICIAL8)
     ju = ''.join('<a href="#c%d">%d. %s</a>' % (i+1, i+1, e(c[0].split(' and ')[0] if len(c[0])>34 else c[0])) for i,c in enumerate(CATS))
@@ -73,10 +79,10 @@ def build(e):
         cats += '<article class="gc-cat" id="c%d"><div class="gc-top"><span class="gc-ic"><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg></span><div><span class="n">%02d</span><h3>%s</h3></div></div><p>%s</p><div class="gc-lk">%s</div></article>' % (i+1, G.IC[ic], i+1, e(t), e(d), links)
     ups = ''.join('<div class="gc-u"><h3>%s</h3><p>%s</p><div class="m"><span><span class="gc-badge off">Official source</span> %s</span><a href="%s" target="_blank" rel="noopener noreferrer">Read at source</a></div></div>' % (e(t), e(d), e(s), u) for t,d,u,s in UPD)
     html = ('<div class="gc">'
-      '<section class="gc-hero"><div class="wrap"><p class="gc-crumb"><a href="index.html">Home</a> / <a href="services.html">Services</a> / Income Tax</p>'
-      '<span class="gc-eye">Direct Tax Intelligence</span><h1>Income Tax Regulatory Intelligence <em>and Compliance Centre</em></h1>'
-      '<p class="gc-sub">Verified, direct access to the Income Tax Department\'s official resources, organised across sixteen regulatory categories: statute, rules, CBDT notifications, return filing, TDS and TCS, payments, PAN and TAN, AIS and the compliance calendar.</p>'
-      '<div class="gc-stats"><div class="gc-stat"><b>16</b><span>REGULATORY CATEGORIES</span></div><div class="gc-stat"><b>%d</b><span>OFFICIAL LINKS</span></div><div class="gc-stat"><b>%s</b><span>LINKS LAST VERIFIED</span></div></div></div></section>'
+      '<section class="gc-hero"><div class="wrap cg-hero2"><div><p class="gc-crumb"><a href="index.html">Home</a> / <a href="services.html">Services</a> / Income Tax</p>'
+      '<span class="gc-eye">Direct Tax Intelligence</span><h1>%s</h1>'
+      '<p class="gc-sub">%s</p>'
+      '<div class="gc-stats"><div class="gc-stat"><b>16</b><span>REGULATORY CATEGORIES</span></div><div class="gc-stat"><b>%d</b><span>OFFICIAL LINKS</span></div><div class="gc-stat"><b>%s</b><span>LINKS LAST VERIFIED</span></div></div></div><div>%s</div></div></section>'
       '<section class="gc-sec"><div class="wrap"><h2 class="gc-h">Official Government Portals</h2><p class="gc-lead">Primary resources on authentic Government of India domains. Each opens in a new tab.</p>'
       '<div class="gc-legend"><span><span class="gc-badge off">Official source</span> Government of India website, linked and not controlled by MADIVA</span><span><span class="gc-badge mad">MADIVA information</span> Our own summary, not an official publication</span></div>'
       '<div class="gc-grid">%s</div></div></section>'
@@ -85,5 +91,5 @@ def build(e):
       '<div class="gc-grid">%s</div><p id="it-none" class="gc-none">No category matches your search.</p></div></section>'
       '<section class="gc-sec" id="updates"><div class="wrap"><div class="gc-two"><div><h2 class="gc-h">Latest Direct Tax Updates</h2><p class="gc-lead">Items read on the official Income Tax Department sites on %s. Only what the source displays is shown; dates and conditions are at the source.</p><div class="gc-up">%s</div></div>'
       '<div><h2 class="gc-h">MADIVA Compliance Centre</h2><p class="gc-lead"><span class="gc-badge mad">MADIVA information</span></p><div class="gc-disc">Due dates for income tax, TDS and TCS, advance tax and more are on our <a href="services.html#compliance-centre">Compliance Centre</a>, where each entry shows whether it was read on an official source or is a standard statutory date. Always confirm on the official portal before filing.<br><br>Looking for help with your own return, notice or computation? <a href="contact.html#enquiry">Send us an enquiry</a>. We prepare the work for your review and approval.</div></div></div></div></section>'
-      '<section class="gc-sec alt"><div class="wrap"><div class="gc-disc"><b>Disclaimer.</b> This page indexes official resources for general information. It is not tax or legal advice. Links were checked on %s and lead to third-party Government and authorised service-provider websites that we do not control; addresses and content can change. The Income-tax Act, 2025 and the Income-tax Act, 1961 apply to different periods, so confirm the law for your year on the official source. AIS, TIS and returns are viewed only after login on the official portal. Never share your portal password, OTP or other credentials with anyone, including this website.</div></div></section></div>') % (sum(len(c[3]) for c in CATS)+len(OFFICIAL8), VERIFIED, top, ju, cats, VERIFIED, ups, VERIFIED)
-    return G.CSS + EXTRA_CSS + html + JS
+      '<section class="gc-sec alt"><div class="wrap"><div class="gc-disc"><b>Disclaimer.</b> This page indexes official resources for general information. It is not tax or legal advice. Links were checked on %s and lead to third-party Government and authorised service-provider websites that we do not control; addresses and content can change. The Income-tax Act, 2025 and the Income-tax Act, 1961 apply to different periods, so confirm the law for your year on the official source. AIS, TIS and returns are viewed only after login on the official portal. Never share your portal password, OTP or other credentials with anyone, including this website.</div></div></section></div>') % (e(S.IT_NAME), e(S.IT_SUB), sum(len(c[3]) for c in CATS)+len(OFFICIAL8), VERIFIED, card, top, ju, cats, VERIFIED, ups, VERIFIED)
+    return G.CSS + EXTRA_CSS + CC.EXTRA + html + JS

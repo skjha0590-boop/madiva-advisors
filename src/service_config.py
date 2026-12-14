@@ -115,3 +115,11 @@ TDS_OFFICIAL = [
  ('Income-tax Act, 2025', 'act', 'book', 'In force from 1 April 2026'),
  ('Income-tax Act, 1961 and Rules', 'act61', 'book', 'For periods before 1 April 2026'),
 ]
+
+# ---------------- Income Tax module (income-tax.html; URL unchanged) ----------------
+IT_NAME = 'Income Tax & Direct Tax Regulatory Intelligence'
+IT_SUB = 'Tax Administration | Return Filing | Assessment | Regulatory Compliance'
+IT_FILE = 'income-tax.html'
+IT_TITLE = IT_NAME + ' | MADIVA ARTHNITI ADVISORS LLP'
+IT_BLURB = 'Income tax return filing, tax computation and assessment, appeals, direct tax administration and verified official resources.'
+PORTAL_SERVICE_LABELS['ITR'] = IT_NAME
