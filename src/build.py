@@ -242,6 +242,7 @@ HOME_GOV=''.join(_pc(*x) for x in [
  ('ESIC','Employees\' State Insurance: employer and insured person services','https://www.esic.gov.in/','ES'),
  ('GeM','Government e-Marketplace for public procurement','https://gem.gov.in/','GM')])
 body=body.replace('</main>',_re.sub(r'(<h3 class="qa-h3">Public use: government portals</h3><div class="qa-grid">).*?(</div>)(?=<p class="qa-note">)',lambda m:m.group(1)+HOME_GOV+m.group(2),qa(),flags=_re.S)+'</main>',1)+QA_JS
+body=re.sub(r'<section class="hero" style="--bg:url\([^)]*\)"','<section class="hero" style="--bg:none;background:linear-gradient(135deg,#071122,#0E1F3D 60%,#12284D);box-shadow:inset 0 -3px 0 #B8892B"',body,count=1)
 write('index.html',head('index.html',t,d)+header('index.html')+body+footer())
 
 # ---------------- ABOUT ----------------
