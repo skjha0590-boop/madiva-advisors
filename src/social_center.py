@@ -66,6 +66,8 @@ def section(e):
 
 def inject(html, e):
     """Payroll page: plain navy hero (no photo) with the full official-resources section directly below it."""
-    html = re.sub(r'<section class="phero" style="--bg:url\([^"]*\)">', '<section class="phero" style="background:linear-gradient(135deg,#071122,#0E1F3D 60%,#12284D)">', html, count=1)
+    m = re.search(r'<section class="phero".*?<h1>(.*?)</h1>.*?</section>', html, flags=re.S)
+    h1 = m.group(1) if m else 'Payroll, PF, ESI and Professional Tax'
+    html = re.sub(r'<section class="phero".*?</section>', '<h1 class="sr">' + h1 + '</h1>', html, count=1, flags=re.S)
     html = re.sub(r'<h2>Official sources</h2><ul class="ticks">.*?</ul>', '<h2>Official sources</h2><p>EPFO and ESIC official portals and quick-access links are in the <a href="#social-security">Employment &amp; Social Security: Official Government Resources</a> section near the top of this page.</p>', html, count=1, flags=re.S)
     return html.replace('<main id="main">', section(e) + '<main id="main">', 1)
