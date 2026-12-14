@@ -1,5 +1,5 @@
 /* MADIVA expertise showcase v20261218 */
-.hero-in{grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:40px;align-items:start}
+.hero-in{grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:40px;align-items:center}
 .sx{background:rgba(10,24,48,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(232,212,154,.38);border-radius:20px;padding:20px 18px 16px;color:#fff;box-shadow:0 18px 48px rgba(0,0,0,.35);text-align:left}
 .sx-top{display:flex;gap:14px;align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(232,212,154,.3)}
 .sx-top img{border-radius:50%;background:#fff;flex:0 0 auto}
