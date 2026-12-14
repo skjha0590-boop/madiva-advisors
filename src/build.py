@@ -838,3 +838,4 @@ page('resource-workspace.html','Resource Workspace | MADIVA ARTHNITI ADVISORS LL
 open(os.path.join(OUT,'assets','mdv-ui.css'),'w').write(MDV_CSS);open(os.path.join(OUT,'assets','mdv-ui.js'),'w').write(MDV_JS)
 print('built',len(ALLPAGES),'pages')
 # rebuild4 1797250621
+# rebuild285
