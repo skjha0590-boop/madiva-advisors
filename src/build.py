@@ -11,6 +11,7 @@ import service_config as SCFG
 SERVICE_LIST=[x for x in SERVICE_LIST if x[0] not in SCFG.OLD_FILES]+[(SCFG.FILE,SCFG.NAME,'roc',SCFG.SVC_BLURB)]
 SERVICE_LIST=[((x[0],SCFG.TDS_NAME,x[2],SCFG.TDS_BLURB) if x[0]==SCFG.TDS_FILE else x) for x in SERVICE_LIST]
 SERVICE_LIST=[((x[0],SCFG.IT_NAME,x[2],SCFG.IT_BLURB) if x[0]==SCFG.IT_FILE else x) for x in SERVICE_LIST]
+SERVICE_LIST=[x for x in SERVICE_LIST if x[0]!=SCFG.WB_FILE]+[(SCFG.WB_FILE,SCFG.WB_NAME,[y[2] for y in SERVICE_LIST if y[0]=='gst-consultancy.html'][0],SCFG.WB_BLURB)]
 # Positioning update: the eight professional service areas lead the list (same page files, new headings and descriptions).
 _NEW={
 'gst-consultancy.html':('GST and Indirect Tax Advisory','Registration strategy, input tax credit governance, return and reconciliation oversight, and representation in notices and assessments.'),
@@ -19,6 +20,7 @@ SCFG.TDS_FILE:(SCFG.TDS_NAME,SCFG.TDS_BLURB),
 'accounting-bookkeeping.html':('Accounting, Financial Reporting and MIS','Books of account, financial statements under applicable frameworks, and management information built for decisions.'),
 'management-reporting.html':('Financial Management and Business Analytics','Cash-flow monitoring, ratio and variance analysis, budgeting support and performance reporting.'),
 SCFG.FILE:(SCFG.NAME,SCFG.SVC_BLURB),
+SCFG.WB_FILE:(SCFG.WB_NAME,SCFG.WB_BLURB),
 'business-advisory.html':('Business Structuring, MSME and Startup Advisory','Entity selection, Udyam and Startup India registrations, and compliance roadmaps for growing enterprises.')}
 _by={x[0]:x for x in SERVICE_LIST}
 _lead=[(f,_NEW[f][0],_by[f][2],_NEW[f][1]) for f in _NEW if f in _by]
@@ -357,6 +359,8 @@ for fn,p in ALLSVC.items():
 # unified Corporate Governance module (replaces three former service pages; old URLs redirect)
 import corporate_center
 write(SCFG.FILE,head(SCFG.FILE,SCFG.TITLE,SCFG.DESC,'')+header(SCFG.FILE)+'<main id="main">'+corporate_center.build(e)+'</main>'+cta()+footer())
+import wb_center
+write(SCFG.WB_FILE,head(SCFG.WB_FILE,SCFG.WB_TITLE,SCFG.WB_DESC,'')+header(SCFG.WB_FILE)+'<main id="main">'+wb_center.build(e)+'</main>'+cta()+footer())
 # central service config for client portal and other scripts (display labels only; stored keys unchanged)
 open(OUT+'/assets/service-config.js','w',encoding='utf-8').write('window.MADIVA_SVC='+json.dumps({'name':SCFG.NAME,'file':SCFG.FILE,'serviceLabels':SCFG.PORTAL_SERVICE_LABELS,'categoryLabels':SCFG.PORTAL_CATEGORY_LABELS,'oldNames':SCFG.OLD_NAMES},ensure_ascii=False)+';')
 # ---------------- INDUSTRIES ----------------
@@ -391,9 +395,7 @@ body=hero('Resources','A compliance calendar, official portals and answers to co
  '<section class="sec" id="mca"><div class="wrap"><h2>MCA resources</h2><ul class="ticks">%s</ul><p><a class="btn navy sm" href="https://www.mca.gov.in/" target="_blank" rel="noopener">MCA Portal</a></p></div></section>'
  '<section class="sec" id="ai-tools"><div class="wrap"><h2>AI assistants</h2><p>General-purpose AI assistants you can open in a new tab. You sign in with your own account on each service. This website does not connect to them and never sees your account, password or conversations. Do not enter confidential client information, PAN, Aadhaar, bank details or passwords into any AI tool, and verify every tax or legal answer against the official source or a qualified professional. Service names belong to their respective owners; no affiliation or endorsement is implied.</p><div class="qa-grid">%s</div></div></section>'
  '<section class="sec alt" id="faq"><div class="wrap"><h2>Frequently asked questions</h2>%s</div></section>%s</main>')%(cal,resl('GST Updates'),resl('Income Tax Updates'),resl('MCA and ROC Updates'),''.join(_pc(*x) for x in [('ChatGPT','Opens the official ChatGPT website (OpenAI)','https://chatgpt.com/','GP'),('Claude AI','Opens the official Claude website (Anthropic)','https://claude.ai/','Cl')]),fq,cta())
-RES_WB=''.join(_pc(*x) for x in [
- ('Commercial Taxes (Profession Tax)','West Bengal Directorate of Commercial Taxes','https://comtax.wb.gov.in/','CT'),
- ('Silpasathi','West Bengal State Online Single Window','https://silpasathi.wb.gov.in/','SS'),
+RES_WB='<a class="qa-card" href="west-bengal-taxation.html"><span class="qa-ic"><span class="qa-ab" aria-hidden="true">WB</span></span><span class="qa-t"><b>West Bengal Taxation &amp; State Revenue Compliance</b><small>Professional tax, State GST, GRIPS and official State tax resources in one place</small></span><span class="qa-go" aria-hidden="true">Open &rarr;</span></a>'+''.join(_pc(*x) for x in [
  ('Registration and Stamp Revenue','Directorate of Registration and Stamp Revenue, West Bengal','https://igr.wb.gov.in/','RS'),
  ('Registrar of Firms and Societies','West Bengal firms and societies services','https://registrarfsntc.wb.gov.in/firms/','RF'),
  ('West Bengal e-Services','Government of West Bengal online services directory','https://wb.gov.in/e-services.aspx','WB'),
