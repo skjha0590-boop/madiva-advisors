@@ -41,7 +41,7 @@ INDUSTRY_LIST=[
 ]
 INSIGHT_CATS=['GST Updates','Income Tax Updates','MCA and ROC Updates','Regulatory Developments','Accounting and Audit Insights','Business and Finance Articles']
 ABOUT_MENU=[('about.html#who','Who We Are'),('about.html#approach','Our Approach'),('about.html#values','Our Values'),('about.html#team','Leadership and Team'),('about.html#why','Why Choose MADIVA')]
-RESOURCE_MENU=[('resources.html#calendar','Compliance Calendar'),('resources.html#gst','GST Resources'),('resources.html#income-tax','Income Tax Resources'),('resources.html#mca','MCA Resources'),('tools.html','Tools and Quick Guides'),('state-tax-guide.html','State-wise Tax Guide'),('resources.html#portals','Useful Government Portals'),('resources.html#faq','Frequently Asked Questions')]
+RESOURCE_MENU=[('resources.html#calendar','Compliance Calendar'),('resources.html#gst','GST Resources'),('resources.html#income-tax','Income Tax Resources'),('resources.html#mca','MCA Resources'),('tools.html','Tools and Quick Guides'),('state-tax-guide.html','State-wise Tax Guide'),('resources.html#faq','Frequently Asked Questions')]
 CONTACT_MENU=[('contact.html#address','Office Address'),('contact.html#phone','Phone'),('contact.html#whatsapp','WhatsApp'),('contact.html#email','Email'),('contact.html#map','Google Maps'),('contact.html#enquiry','Enquiry Form')]
 
 # ---------------- New service pages (same structure as PAGES in content.py) ----------------
