@@ -751,6 +751,90 @@ ACCT_HTML='<main id="main"><section class="sec"><div class="wrap narrow mdv-acct
 body=hero('MADIVA Account','Create your secure MADIVA account and access authorised professional services','Account','about')+ACCT_HTML+ACCT_JS
 page('account.html','Login or Create Account | MADIVA ARTHNITI ADVISORS LLP','Secure MADIVA login, new account registration with mobile OTP verification, and password reset.','account.html',body)
 
+
+# ---------------- RESOURCE WORKSPACE ----------------
+import json as _j2
+RW_CSS=r"""
+.rw{background:#fff;padding:18px 0 40px}.rw-w{max-width:1280px;margin:0 auto;padding:0 16px}
+.rw-top{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,#0A1830,#12284D);color:#fff;border-bottom:3px solid #B8892B;border-radius:14px 14px 0 0;padding:16px 20px}
+.rw-top img{border-radius:50%;background:#fff;border:2px solid #B8892B;flex:none}.rw-id{flex:1;min-width:220px}
+.rw-id h1{font-family:Georgia,serif;font-size:1.5rem;margin:0 0 4px;color:#fff}.rw-meta{display:flex;gap:8px;flex-wrap:wrap;font-size:13px}
+.rw-tag{background:rgba(227,203,146,.16);border:1px solid #C6A15B;color:#F1DEA6;border-radius:999px;padding:2px 10px}
+.rw-src{margin:8px 0 0;font-size:13px;color:#E3CB92;word-break:break-all}.rw-src b{color:#fff}
+.rw-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 20px;background:#FFFDF8;border:1px solid #E3CB92;border-top:0}
+.rw-btn{font:600 14px/1 inherit;font-family:inherit;border:1.5px solid #B8892B;background:#fff;color:#0A1830;border-radius:8px;padding:10px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+.rw-btn.g{background:#B8892B;color:#0A1830}.rw-btn:hover{box-shadow:0 2px 8px rgba(10,24,48,.2)}
+.rw-note{font-size:12.5px;color:#444;padding:8px 20px;background:#fff;border:1px solid #E3CB92;border-top:0}
+.rw-view{position:relative;border:1px solid #E3CB92;border-top:0;border-radius:0 0 14px 14px;background:#f6f4ee;min-height:60vh;overflow:hidden}
+.rw-view iframe{display:block;width:100%;height:72vh;min-height:480px;border:0;background:#fff}
+.rw-load{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:rgba(255,253,248,.95);color:#0A1830;font-weight:600;z-index:2}
+.rw-load[hidden],.rw-fb[hidden],.rw-view iframe[hidden]{display:none}
+.rw-spin{width:44px;height:44px;border:4px solid #E3CB92;border-top-color:#0A1830;border-radius:50%;animation:rws 1s linear infinite}@keyframes rws{to{transform:rotate(360deg)}}
+.rw-fb{padding:40px 20px;text-align:center;max-width:680px;margin:0 auto}.rw-fb h2{font-family:Georgia,serif;color:#0A1830}.rw-fb p{margin:10px 0}
+.rw-fb .rw-act{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.rw-full .rw-view iframe{height:calc(100vh - 150px)}
+@media(max-width:700px){.rw-top{padding:14px}.rw-id h1{font-size:1.2rem}.rw-view iframe{height:68vh;min-height:420px}.rw-btn{flex:1 1 44%;text-align:center}}
+"""
+RW_JS=r"""(function(){'use strict';
+var D=window.MDV_RES||{departments:[],resources:[]},EM=window.MDV_EMBED||{};
+var AU={central:'Central Government',state:'State Government',private:'Private Platform',professional:'Professional Body'};
+function slug(n){return String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
+function $(i){return document.getElementById(i)}
+function okUrl(u){return /^https:\/\/[^\s]+$/i.test(u||'')}
+var id=(location.search.match(/[?&]r=([a-z0-9-]{1,80})(?:&|$)/)||[])[1]||'';
+var cur=null,tm=null;
+function find(list){for(var i=0;i<list.length;i++){if(slug(list[i].name)===id&&okUrl(list[i].url))return list[i]}return null}
+function deptName(r){var d=D.departments.filter(function(x){return x.slug===r.dept})[0];return d?d.name:''}
+function setText(i,t){$(i).textContent=t}
+function notFound(){$('rw-main').hidden=true;$('rw-nf').hidden=false}
+function fallback(why){clearTimeout(tm);$('rw-load').hidden=true;$('rw-frame').hidden=true;$('rw-fb').hidden=false;setText('rw-why',why)}
+function loadFrame(){
+ $('rw-fb').hidden=true;$('rw-load').hidden=false;var f=$('rw-frame');f.hidden=false;
+ clearTimeout(tm);
+ if(EM[id]&&EM[id].s==='blocked'){fallback('This official website does not permit display inside other websites. This is a security setting of the website, and MADIVA does not bypass it.');return}
+ f.onload=function(){clearTimeout(tm);$('rw-load').hidden=true};
+ tm=setTimeout(function(){$('rw-load').hidden=true;setText('rw-hint','Not displaying? The website may block embedding. Use Open Official Portal.')},9000);
+ f.src='about:blank';setTimeout(function(){f.src=cur.url},30)}
+function show(r){cur=r;
+ document.title=r.name+' | MADIVA Resource Workspace';
+ setText('rw-name',r.name);setText('rw-dept',deptName(r)||'Resource');setText('rw-cat',r.gov?'Official Government Portal':(AU[r.auth]||'Resource'));
+ var host=r.url.replace(/^https:\/\//,'').split('/')[0];setText('rw-host',host);setText('rw-url',r.url);
+ setText('rw-fbname',r.name);
+ var o=$('rw-open'),o2=$('rw-open2');[o,o2].forEach(function(a){a.href=r.url;a.target='_blank';a.rel='noopener noreferrer'});
+ if(!r.gov)setText('rw-own','This is a private commercial platform and is not a government portal.');
+ $('rw-refresh').onclick=function(){loadFrame()};
+ $('rw-home').onclick=function(){loadFrame()};
+ $('rw-full').onclick=function(){document.getElementById('rw-root').classList.toggle('rw-full')};
+ try{var c=JSON.parse(localStorage.getItem('mdv_rc_clicks')||'{}');c[r.url]=(c[r.url]||0)+1;localStorage.setItem('mdv_rc_clicks',JSON.stringify(c))}catch(e){}
+ loadFrame()}
+var r0=find(D.resources||[]);
+if(r0)show(r0);else notFound();
+/* use the live directory when available, but only for the same approved resource */
+var base='https://mysdjdkgpwudrrrwdgag.supabase.co',key='sb_publishable_gYMrkolgWK1ArIL9cNyNFA_w3Nsrao5';
+fetch(base+'/rest/v1/rpc/public_resource_directory',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},body:'{}'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+ if(!j||!j.resources||!j.resources.length)return;var r=find(j.resources);D={departments:j.departments||D.departments,resources:j.resources};
+ if(r&&(!cur||r.url!==cur.url)){$('rw-main').hidden=false;$('rw-nf').hidden=true;show(r)}else if(!r&&!cur)notFound()}).catch(function(){});
+})();"""
+RW_BODY=('<main id="main"><section class="rw" id="rw-root"><div class="rw-w">'
+ '<div id="rw-nf" hidden style="padding:50px 0;text-align:center"><h1>Resource not found</h1><p>This resource is not in the approved MADIVA Resource Centre list.</p><p><a class="rw-btn g" href="resource-centre.html">Back to Resource Centre</a></p></div>'
+ '<div id="rw-main"><div class="rw-top"><img src="assets/logo.png" alt="MADIVA ARTHNITI ADVISORS logo" width="56" height="56"><div class="rw-id"><h1 id="rw-name">Loading&hellip;</h1>'
+ '<div class="rw-meta"><span class="rw-tag" id="rw-dept"></span><span class="rw-tag" id="rw-cat"></span></div>'
+ '<p class="rw-src">Official source: <b id="rw-host"></b> &middot; <span id="rw-url"></span></p></div></div>'
+ '<div class="rw-bar"><a class="rw-btn" href="resource-centre.html">&larr; Back to Resource Centre</a><button type="button" class="rw-btn" id="rw-refresh">Refresh</button><button type="button" class="rw-btn" id="rw-home">Reload start page</button><button type="button" class="rw-btn" id="rw-full">Full screen</button><a class="rw-btn g" id="rw-open" href="#">Open Official Portal &#8599;</a></div>'
+ '<p class="rw-note">You are viewing an external website inside the MADIVA workspace. It is owned and operated by its own organisation, not by MADIVA. <span id="rw-own"></span> For login, OTP or CAPTCHA, please use <b>Open Official Portal</b> so that you sign in directly on the official website. MADIVA never sees or stores your password or OTP. <span id="rw-hint"></span></p>'
+ '<div class="rw-view"><div class="rw-load" id="rw-load" role="status"><div class="rw-spin"></div><span>Opening official website&hellip;</span></div>'
+ '<iframe id="rw-frame" title="Official website shown inside MADIVA workspace" referrerpolicy="no-referrer" sandbox="allow-forms allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-downloads" loading="eager" hidden></iframe>'
+ '<div class="rw-fb" id="rw-fb" hidden><h2>Open <span id="rw-fbname"></span> on the official website</h2><p id="rw-why"></p><p>Use the button below to open the genuine official website in a new tab. Your sign-in stays with that website.</p><div class="rw-act"><a class="rw-btn g" id="rw-open2" href="#">Open Official Portal &#8599;</a><a class="rw-btn" href="resource-centre.html">Return to MADIVA Resource Centre</a></div></div></div></div>'
+ '</div></section></main><noscript><p style="padding:20px">JavaScript is required to open the resource workspace. Return to the <a href="resource-centre.html">Resource Centre</a>.</p></noscript>')
+import os as _os
+_EMB=_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'resource_embed.json')
+_emb=_j2.load(open(_EMB)) if _os.path.exists(_EMB) else {}
+open(os.path.join(OUT,'assets','resource-embed.js'),'w').write('window.MDV_EMBED='+_j2.dumps(_emb)+';')
+open(os.path.join(OUT,'assets','resource-workspace.css'),'w').write(RW_CSS)
+open(os.path.join(OUT,'assets','resource-workspace.js'),'w').write(RW_JS)
+page('resource-workspace.html','Resource Workspace | MADIVA ARTHNITI ADVISORS LLP','Open official government portals and professional resources inside the MADIVA Resource Workspace, with a secure link to the official website.','resource-workspace.html',
+ '<link rel="stylesheet" href="assets/resource-workspace.css?v=20261227"><meta name="robots" content="noindex">'+RW_BODY+'<script src="assets/resource-data.js?v=20261223"></script><script src="assets/resource-embed.js?v=20261227"></script><script src="assets/resource-workspace.js?v=20261227"></script>')
+
 open(os.path.join(OUT,'assets','mdv-ui.css'),'w').write(MDV_CSS);open(os.path.join(OUT,'assets','mdv-ui.js'),'w').write(MDV_JS)
 print('built',len(ALLPAGES),'pages')
 # rebuild4 1797250621

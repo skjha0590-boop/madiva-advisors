@@ -1,0 +1,218 @@
+{
+"income-tax-department": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"income-tax-e-filing-portal": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"gst-portal": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"gst-portal-login": {
+"s": "allowed",
+"t": "2026-12-14"
+},
+"gstr-2b": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"traces": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"cbic": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"gst-news-and-advisories": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"gst-portal-sitemap": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"gst-registration": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"gst-application-tracking": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"gst-payment-and-challan": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"gst-payment-status": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"gst-law-and-notifications": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"gst-offline-tools": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"ministry-of-corporate-affairs": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"west-bengal-professional-tax": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"west-bengal-commercial-taxes": {
+"s": "unknown",
+"t": "2026-12-14"
+},
+"west-bengal-registration-and-stamp-revenue": {
+"s": "allowed",
+"t": "2026-12-14"
+},
+"registrar-of-firms-and-societies": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"west-bengal-e-services": {
+"s": "unknown",
+"t": "2026-12-14"
+},
+"wbsedcl": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"cesc": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"epfo": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"epfo-employer-unified-portal": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"esic": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"udyam-registration": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"msme": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"dgft": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"icegate": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"gem": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"uidai": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"digilocker": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"icai-official-website": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"icai-udin-portal": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"icai-udin-search": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"chatgpt": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"claude-ai": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"google": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"google-docs": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"google-sheets": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"google-forms": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"google-maps": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"youtube": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"whatsapp": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"gmail": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"microsoft-outlook": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"yahoo-mail": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"linkedin": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"hdfc-bank": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"state-bank-of-india": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"punjab-national-bank": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"groww": {
+"s": "blocked",
+"t": "2026-12-14"
+},
+"motilal-oswal": {
+"s": "allowed",
+"t": "2026-12-14"
+}
+}
