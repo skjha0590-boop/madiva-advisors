@@ -334,8 +334,10 @@ for fn,p in ALLSVC.items():
       '<h2>Documents usually needed</h2><ul class="ticks">%s</ul><p class="muted">Compliance note: law, forms and due dates change. We apply the provisions relevant to the period concerned and confirm current requirements before every filing. We do not guarantee tax savings, approvals or outcomes.</p><h2>Common questions</h2>%s</div>'
       '<aside><div class="side"><h4>Our services</h4><ul>%s</ul></div><div class="side gold-b"><h4>Need help?</h4><p>Message us your question.</p><a class="btn gold sm" href="%s" target="_blank" rel="noopener">WhatsApp</a> <a class="btn ghost-d sm" href="tel:+91%s">Call</a> <a class="btn navy sm" href="contact.html#enquiry">Enquiry form</a></div></aside></div></section>%s</main>')%(hs,hcards(chall),ds,fq,side,WA,C['phone'],cta())
     if fn=='gst-consultancy.html':
-        import gst_extra
-        body=body.replace('<main id="main">','<main id="main">'+gst_extra.build(e),1)
+        import gst_center
+        body='<main id="main">'+gst_center.build(e)+'</main>'
+        write(fn,head(fn,'GST Regulatory Intelligence and Official Resources | MADIVA ARTHNITI ADVISORS LLP','Verified official GST resources: GST common portal, e-invoice, e-way bill, GSTN advisories, notifications and circulars, GST law and helpdesk, with a statutory compliance overview.','')+header(fn)+body+cta()+footer())
+        continue
     write(fn,head(fn,p['title'],p['desc'],'<script type="application/ld+json">%s</script>'%faqld)+header(fn)+body+footer())
 
 # ---------------- INDUSTRIES ----------------
