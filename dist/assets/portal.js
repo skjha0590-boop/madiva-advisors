@@ -49,7 +49,8 @@ if(P==='signup'){var f=$('sf'),busy=false,lastEmail='',cool=0,tm=null;
 /* ---------- login ---------- */
 if(P==='login'){A.token().then(function(t){if(t)location.replace('client-dashboard.html');});
  if(location.hash.indexOf('access_token')>-1||location.hash.indexOf('type=signup')>-1)say('lg','Email verified. Please sign in.','ok');
- $('lf').addEventListener('submit',function(ev){ev.preventDefault();var b=$('lb');b.disabled=true;say('lg','Signing in...','ok');
+ var CAP=window.MADIVA_CAPTCHA&&window.MADIVA_CAPTCHA.mount($('lcap'));
+ $('lf').addEventListener('submit',function(ev){ev.preventDefault();if(CAP&&!CAP.check()){say('lg','Security code is incorrect. A new code has been generated.','err');return;}var b=$('lb');b.disabled=true;say('lg','Signing in...','ok');
   A.signIn($('le').value.trim(),$('lp').value).then(function(r){b.disabled=false;$('lp').value='';
    if(r.ok){location.replace('client-dashboard.html');}else{say('lg',r.status===400?'Email or password is incorrect, or your email is not verified yet.':'Sign-in is not available right now.','err');}}).catch(function(){b.disabled=false;say('lg','Network error. Try again.','err');});});
  $('lr').addEventListener('click',function(ev){ev.preventDefault();var e=$('le').value.trim();if(!e){say('lg','Enter your email above first.','err');return;}A.recover(e,'/client-login.html').then(function(){say('lg','If that email is registered, a password reset link has been sent.','ok');});});}
