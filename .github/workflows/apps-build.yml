@@ -1,0 +1,44 @@
+name: Build MADIVA apps
+# Manual run only. Builds the Android test APK + unsigned release bundle, and the Windows installer, on GitHub's own machines.
+# No passwords or signing keys are stored here. Store signing is a separate, owner-approved step.
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir appsrc && unzip -q apps-source/MADIVA_apps_phase1.zip -d appsrc
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '8.10.2'}
+      - run: yes | sdkmanager --licenses >/dev/null 2>&1 || true
+      - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Build
+        working-directory: appsrc/android
+        run: gradle --no-daemon assembleDebug bundleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: madiva-android
+          path: |
+            appsrc/android/app/build/outputs/apk/debug/*.apk
+            appsrc/android/app/build/outputs/bundle/release/*.aab
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir appsrc; Expand-Archive apps-source/MADIVA_apps_phase1.zip -DestinationPath appsrc
+        shell: pwsh
+      - uses: actions/setup-node@v4
+        with: {node-version: '20'}
+      - working-directory: appsrc/windows
+        run: npm install
+      - working-directory: appsrc/windows
+        run: npx electron-builder --win nsis --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: madiva-windows
+          path: appsrc/windows/dist/*.exe
