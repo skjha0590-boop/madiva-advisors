@@ -11,15 +11,15 @@ function slug(n){return String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').repla
 function okUrl(u){return /^https:\/\/[^\s]+$/i.test(u||'');}
 var st={q:'',dept:'',auth:'',view:''};
 var bar=root.querySelector('.rc-bar'),nav=root.querySelector('.rc-nav'),out=root.querySelector('.rc-out'),cnt=document.getElementById('rc-count');
-function card(r){var a=el('a','rc-c');a.href='resource-workspace.html?r='+slug(r.name);
+function card(r){var a=el('a','rc-c');var _s=slug(r.name),_e=(window.MDV_EMBED||{})[_s];if(_e&&_e.s==='blocked'&&okUrl(r.url)){a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('data-direct','1');}else a.href='resource-workspace.html?r='+_s;
  var t=el('div','rc-t'),ic=el('span','rc-ic');
  if(r.icon&&okUrl(r.icon)){var im=document.createElement('img');im.src=r.icon;im.alt='';im.loading='lazy';ic.appendChild(im);}else ic.textContent=(r.abbr||r.name.slice(0,2));
  t.appendChild(ic);t.appendChild(el('strong','',r.name));a.appendChild(t);a.appendChild(el('p','',r.desc||''));
  var m=el('div','rc-m');m.appendChild(el('span','rc-tag '+(r.gov?'gov':(r.auth==='private'?'pv':'')),r.gov?'Official Government Portal':(AU[r.auth]||'Resource')));
  if(r.auth==='private')m.appendChild(el('span','rc-tag pv','Private commercial platform'));
  if(r.verified&&r.lastVerified)m.appendChild(el('span','rc-tag ok','Verified '+r.lastVerified));
- a.appendChild(m);a.appendChild(el('span','rc-go','Open in MADIVA Workspace →'));
- var sr=el('span','sr',r.name+' (opens in the MADIVA Resource Workspace)');a.appendChild(sr);
+ a.appendChild(m);a.appendChild(el('span','rc-go',(a.getAttribute('data-direct')?'Open Official Portal ↗':'Open in MADIVA Workspace →')));
+ var sr=el('span','sr',r.name+' (opens the official website)');a.appendChild(sr);
  a.addEventListener('click',function(){bump(r.url);});return a;}
 function match(r){var q=st.q.toLowerCase();
  if(st.dept&&r.dept!==st.dept)return false;if(st.auth&&r.auth!==st.auth)return false;
