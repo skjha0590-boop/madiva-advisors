@@ -46,7 +46,9 @@ PU_TOOLS=''.join(_pc(*x) for x in [
  ('Google Docs','Collaborative online documents','https://docs.google.com/','Dc'),
  ('Google Sheets','Online spreadsheets and data','https://sheets.google.com/','Sh'),
  ('Google Forms','Online forms and surveys','https://forms.google.com/','Fm'),
- ('ICAI UDIN Search','Search the ICAI website for UDIN information','https://search.icai.org/search?querystring=udin','IC')])
+ ('ICAI UDIN Search','Search the ICAI website for UDIN information','https://search.icai.org/search?querystring=udin','IC'),
+ ('ChatGPT','Opens the official ChatGPT website (OpenAI)','https://chatgpt.com/','GP'),
+ ('Claude AI','Opens the official Claude website (Anthropic)','https://claude.ai/','Cl')])
 QA_CARDS+=''.join(_pc(*x) for x in [
  ('Groww','Investing and trading platform','https://groww.in/','Gr'),
  ('Motilal Oswal','Broking and investment services','https://www.motilaloswal.com/','MO')])
@@ -350,7 +352,8 @@ body=hero('Resources','A compliance calendar, official portals and answers to co
  '<section class="sec alt" id="gst"><div class="wrap two"><div><h2>GST resources</h2><ul class="ticks">%s</ul><p><a class="btn navy sm" href="https://www.gst.gov.in/" target="_blank" rel="noopener">GST Portal</a></p></div><div><h2>Income tax resources</h2><ul class="ticks" id="income-tax">%s</ul><p><a class="btn navy sm" href="https://www.incometax.gov.in/" target="_blank" rel="noopener">Income Tax e-Filing</a></p></div></div></section>'
  '<section class="sec" id="mca"><div class="wrap"><h2>MCA resources</h2><ul class="ticks">%s</ul><p><a class="btn navy sm" href="https://www.mca.gov.in/" target="_blank" rel="noopener">MCA Portal</a></p></div></section>'
  '<section class="sec alt" id="portals"><div class="wrap"><h2>Useful government portals</h2><div class="hgrid">%s</div></div></section>'
- '<section class="sec" id="faq"><div class="wrap"><h2>Frequently asked questions</h2>%s</div></section>%s</main>')%(cal,resl('GST Updates'),resl('Income Tax Updates'),resl('MCA and ROC Updates'),por,fq,cta())
+ '<section class="sec" id="ai-tools"><div class="wrap"><h2>AI assistants</h2><p>General-purpose AI assistants you can open in a new tab. You sign in with your own account on each service. This website does not connect to them and never sees your account, password or conversations. Do not enter confidential client information, PAN, Aadhaar, bank details or passwords into any AI tool, and verify every tax or legal answer against the official source or a qualified professional. Service names belong to their respective owners; no affiliation or endorsement is implied.</p><div class="qa-grid">%s</div></div></section>'
+ '<section class="sec alt" id="faq"><div class="wrap"><h2>Frequently asked questions</h2>%s</div></section>%s</main>')%(cal,resl('GST Updates'),resl('Income Tax Updates'),resl('MCA and ROC Updates'),por,''.join(_pc(*x) for x in [('ChatGPT','Opens the official ChatGPT website (OpenAI)','https://chatgpt.com/','GP'),('Claude AI','Opens the official Claude website (Anthropic)','https://claude.ai/','Cl')]),fq,cta())
 faqld=json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQS]})
 write('resources.html',head('resources.html','Resources | MADIVA ARTHNITI ADVISORS LLP, Kolkata','Compliance calendar, GST, income tax and MCA resources, government portals and FAQs from MADIVA ARTHNITI ADVISORS LLP.','<script type="application/ld+json">%s</script>'%faqld)+header('resources.html')+body+footer())
 
