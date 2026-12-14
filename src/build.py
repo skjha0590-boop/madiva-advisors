@@ -54,14 +54,18 @@ QA_CARDS+=''.join(_pc(*x) for x in [
  ('Motilal Oswal','Broking and investment services','https://www.motilaloswal.com/','MO')])
 PU_GOV=''.join(_pc(*x) for x in [
  ('Income Tax','Returns, e-proceedings and statements','https://www.incometax.gov.in/','IT'),
+ ('Income Tax e-Filing Portal','Taxpayer services on the e-filing portal','https://www.incometax.gov.in/iec/foportal/','EF'),
  ('GST Portal','Registration, returns, payments and notices','https://www.gst.gov.in/','GS'),
- ('MCA','Company and LLP filings and records','https://www.mca.gov.in/','MC'),
- ('TRACES','TDS and TCS statements, certificates and defaults','https://www.tdscpc.gov.in/','TR'),
+ ('GSTR-2B','View GSTR-2B summary (login required)','https://gstr2b.gst.gov.in/gstr2b/auth/gstr2b/summary','2B'),
+ ('MCA','Company and LLP filings and records','https://www.mca.gov.in/content/mca/global/en/home.html','MC'),
+ ('TRACES','TDS and TCS statements, certificates and defaults','https://traces.tdscpc.gov.in/','TR'),
  ('EPFO','Provident fund member and employer services','https://www.epfindia.gov.in/','PF'),
+ ('EPFO Employer Portal','Unified portal for employers (login required)','https://unifiedportal-emp.epfindia.gov.in/epfo/','EE'),
  ('ESIC','Employees\' State Insurance: employer and insured person services','https://www.esic.gov.in/','ES'),
  ('UIDAI','Aadhaar services and updates','https://uidai.gov.in/','UI'),
  ('DigiLocker','Authentic digital documents and certificates','https://www.digilocker.gov.in/','DL'),
  ('Udyam','MSME registration and certificate','https://udyamregistration.gov.in/','UD'),
+ ('MSME','Ministry of Micro, Small and Medium Enterprises','https://msme.gov.in/','MS'),
  ('GeM','Government e-Marketplace for public procurement','https://gem.gov.in/','GM')])
 def qa(h='qa'):
     return ('<section class="sec qa" id="quick-access" aria-labelledby="qa-h"><div class="wrap"><div class="sh"><div><p class="eyebrow dk">Digital communication</p><h2 id="qa-h">Quick Access</h2></div></div>'
