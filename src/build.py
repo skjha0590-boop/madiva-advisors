@@ -677,4 +677,4 @@ if SITE_URL:
         q.make_image(fill_color='#14284B',back_color='white').save(OUT+'/assets/profile-qr.png')
     except ImportError: print('qrcode module missing')
 print('built',len(ALLPAGES),'pages')
-# rebuild2 1797250029
+# rebuild3 1797250182
