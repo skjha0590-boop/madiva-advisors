@@ -109,6 +109,31 @@ CSS = """<style>
 JS = """<script>(function(){var b=document.querySelectorAll('.gc-chip'),c=document.querySelectorAll('.gc-card'),q=document.getElementById('gc-q'),n=document.getElementById('gc-none'),cur='all';function f(){var t=(q.value||'').toLowerCase().trim(),k=0;[].forEach.call(c,function(x){var ok=(cur==='all'||x.getAttribute('data-c')===cur)&&(!t||x.textContent.toLowerCase().indexOf(t)>-1);x.style.display=ok?'':'none';if(ok)k++});n.style.display=k?'none':'block'}
 [].forEach.call(b,function(x){x.addEventListener('click',function(){cur=x.getAttribute('data-k');[].forEach.call(b,function(y){y.setAttribute('aria-pressed',y===x?'true':'false')});f()})});q.addEventListener('input',f)})();</script>"""
 
+PANEL_CSS = """<style>
+.gp{background:#FAF6EC;padding:0 0 8px}.gp .wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+.gp-box{margin-top:-28px;position:relative;z-index:2;background:#fff;border:1px solid #E4D9BC;border-radius:18px;box-shadow:0 16px 40px rgba(10,24,48,.14);padding:22px}
+.gp-g{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.gp-g{grid-template-columns:1fr}}
+.gp-t{display:flex;align-items:center;gap:14px;text-decoration:none;color:#0A1830;border:1px solid #EFE7D1;border-radius:14px;padding:14px 16px;background:linear-gradient(135deg,#fff,#FBF6E9);transition:transform .15s,box-shadow .15s,border-color .15s}
+.gp-t:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(10,24,48,.12);border-color:#B8892B}
+.gp-i{flex:0 0 52px;height:52px;border-radius:12px;background:#F3ECD9;display:flex;align-items:center;justify-content:center}.gp-i svg{width:28px;height:28px;stroke:#8A6720;fill:none;stroke-width:1.6}
+.gp-t b{display:block;font-size:1.02rem}.gp-t small{color:#5B6472;font-size:.84rem}.gp-t .ch{margin-left:auto;color:#8A6720;border:1px solid #DDB760;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex:0 0 28px}
+.gp-o{margin-top:18px;border-top:1px solid #E4D9BC;padding-top:18px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.gp-m{width:84px;height:84px;border-radius:50%;background:#0A1830;border:3px solid #B8892B;color:#DDB760;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center;flex:0 0 84px}
+.gp-o h3{margin:0 0 4px;font-size:1.2rem;color:#0A1830}.gp-o p{margin:0 0 10px;color:#4A5568}.gp-x{flex:1;min-width:240px}
+.gp-pill{margin-left:auto;background:#DFF3E5;color:#1E6B3A;font-weight:700;font-size:.82rem;border-radius:999px;padding:6px 14px;align-self:flex-start}
+.gp-b{display:inline-block;background:#0A1830;color:#fff;text-decoration:none;font-weight:700;padding:11px 20px;border-radius:10px;border:1px solid #B8892B;box-shadow:0 3px 0 #B8892B}.gp-b:hover{background:#12284D}
+.gp-n{font-size:.8rem;color:#6B7280;margin:12px 0 0}
+.gc-art{position:absolute;right:4%;top:50%;transform:translateY(-50%);width:min(300px,26vw);opacity:.9;pointer-events:none}@media(max-width:900px){.gc-art{display:none}}
+</style>"""
+ART = '<svg class="gc-art" viewBox="0 0 300 220" aria-hidden="true"><rect x="40" y="30" width="150" height="150" rx="14" fill="#F3ECD9" stroke="#B8892B" stroke-width="3"/><text x="115" y="95" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="44" fill="#0A1830">GST</text><text x="115" y="130" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#8A6720">INDIRECT TAX</text><line x1="65" y1="145" x2="165" y2="145" stroke="#B8892B"/><rect x="185" y="80" width="95" height="120" rx="12" fill="#12284D" stroke="#DDB760" stroke-width="2"/><rect x="196" y="94" width="73" height="26" rx="5" fill="#0A1830" stroke="#DDB760"/><g fill="#DDB760"><circle cx="205" cy="140" r="6"/><circle cx="232" cy="140" r="6"/><circle cx="259" cy="140" r="6"/><circle cx="205" cy="162" r="6"/><circle cx="232" cy="162" r="6"/><circle cx="259" cy="162" r="6"/><circle cx="205" cy="184" r="6"/><circle cx="232" cy="184" r="6"/></g><circle cx="259" cy="184" r="6" fill="#fff"/></svg>'
+TILES = [('GST Registration and Amendments','Registration, amendments and portal access','user','#resources'),
+ ('Return Filing and Reconciliation','GSTR forms, schedule and filing resources','ret','#updates'),
+ ('Notices, Appeals and Refunds','Official notices, refund and helpdesk resources','scale','#resources'),
+ ('GST Law and Regulatory Framework','Acts, Rules, notifications and circulars','book','#framework')]
+def panel(e):
+    t = ''.join('<a class="gp-t" href="%s"><span class="gp-i"><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg></span><span><b>%s</b><small>%s</small></span><span class="ch" aria-hidden="true">&#8250;</span></a>' % (h, IC[i], e(a), e(b)) for a, b, i, h in TILES)
+    return PANEL_CSS + ('<section class="gp"><div class="wrap"><div class="gp-box"><div class="gp-g">%s</div><div class="gp-o"><span class="gp-m" aria-hidden="true">GST</span><div class="gp-x"><h3>Official GST Common Portal</h3><p>Centralised access to registration, returns, payments, notices and e-services on the Government of India GST portal.</p><a class="gp-b" href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer">Access Official GST Portal &#8599;</a></div><span class="gp-pill">Government Resource</span></div><p class="gp-n">External link to the official Government of India website. MADIVA is not part of or endorsed by the GST Council, GSTN or the Government. We never ask for your portal password or OTP.</p></div></div></section>') % t
+
 def build(e):
     arrow = '<svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg>'
     cards = ''.join(
@@ -120,11 +145,11 @@ def build(e):
     frame = ''.join('<div class="gc-fr"><h3>%s</h3><p>%s</p></div>' % (e(t), e(d)) for t, d in FRAME)
     adv = ''.join('<li><time>%s</time><span>%s</span></li>' % (e(d), e(t)) for d, t in ADV)
     rows = ''.join('<tr><td><b>%s</b></td><td>%s</td><td>%s</td></tr>' % tuple(e(x) for x in r) for r in RETURNS)
-    return CSS + ('<div class="gc">'
-      '<section class="gc-hero"><div class="wrap"><p class="gc-crumb"><a href="index.html">Home</a> / <a href="services.html">Services</a> / GST</p>'
+    out = CSS + ('<div class="gc">'
+      '<section class="gc-hero">@@ART@@<div class="wrap"><p class="gc-crumb"><a href="index.html">Home</a> / <a href="services.html">Services</a> / GST</p>'
       '<span class="gc-eye">Indirect Tax Intelligence</span><h1>GST Regulatory Intelligence <em>and Official Resources</em></h1>'
       '<p class="gc-sub">A curated centre of statutory compliance resources: every link goes to an official Government of India website. Use it to reach the GST common portal, e-invoicing and e-way bill systems, legislative updates, notifications and circulars, and the official helpdesk.</p>'
-      '<div class="gc-stats"><div class="gc-stat"><b>%d</b><span>OFFICIAL RESOURCES</span></div><div class="gc-stat"><b>6</b><span>RESOURCE CATEGORIES</span></div><div class="gc-stat"><b>%s</b><span>LINKS LAST VERIFIED</span></div></div></div></section>'
+      '<div class="gc-stats"><div class="gc-stat"><b>%d</b><span>OFFICIAL RESOURCES</span></div><div class="gc-stat"><b>6</b><span>RESOURCE CATEGORIES</span></div><div class="gc-stat"><b>%s</b><span>LINKS LAST VERIFIED</span></div></div></div></section>@@PANEL@@'
       '<section class="gc-sec" id="resources"><div class="wrap"><h2 class="gc-h">GST Resource Dashboard</h2>'
       '<p class="gc-lead">Statutory Compliance Resources organised by purpose. Each card opens the official website in a new tab.</p>'
       '<div class="gc-bar"><div class="gc-chips" role="group" aria-label="Filter resources">%s</div><input id="gc-q" class="gc-q" type="search" placeholder="Search resources" aria-label="Search GST resources" autocomplete="off"></div>'
@@ -135,3 +160,5 @@ def build(e):
       '<div><h2 class="gc-h">Return Filing Schedule</h2><p class="gc-lead">The standard statutory schedule at a glance.</p><div class="gc-tw"><table><thead><tr><th>Form</th><th>Purpose</th><th>Standard due date</th></tr></thead><tbody>%s</tbody></table></div>'
       '<p class="gc-note">Extensions and state-wise dates are announced by notification. Check the GST portal before filing. Current dates are in the <a href="services.html#compliance-centre">Compliance Centre</a>.</p></div></div></div></section>'
       '<section class="gc-sec alt"><div class="wrap"><div class="gc-disc"><b>Disclaimer.</b> This page is an index of official resources for general information and is not legal or tax advice. Links were checked on %s and open third-party Government websites that we do not control. Website addresses, content and due dates can change; verify on the official source before relying on them. Never share your GST portal password, OTP or other credentials with anyone, including this website. For advice on your facts, <a href="contact.html#enquiry">send us an enquiry</a>.</div></div></section></div>') % (len(RES), VERIFIED, chips, cards, frame, adv, rows, VERIFIED) + JS
+    out = out.replace('@@ART@@', ART).replace('@@PANEL@@', panel(e))
+    return out
