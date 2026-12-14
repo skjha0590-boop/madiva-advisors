@@ -59,11 +59,11 @@ def section(e):
             '<p class="ss-d">Official access to employer registration, employee insurance, contribution payments, e-Challan and statutory insurance resources.</p><ul class="ss-t">%s</ul>'
             '<div class="ss-ft"><a class="ss-btn" href="%s" target="_blank" rel="noopener noreferrer">ACCESS OFFICIAL ESIC PORTAL %s</a></div></article>') % (_tiles(ESIC_TILES, e), ESIC, AR)
     html = ('<section class="ss" id="social-security"><div class="wrap"><div class="ss-hd"><small>MADIVA ARTHNITI ADVISORS LLP</small><h2>EMPLOYMENT &amp; SOCIAL SECURITY &ndash; OFFICIAL GOVERNMENT RESOURCES</h2><p>@SUB@</p></div>'
-            '<div class="ss-grid">@EPFO@@ESIC@</div><p class="ss-note"><b>Official resources, not MADIVA services.</b> EPFO and ESIC are Government of India bodies. These links open their own websites in a new tab, last checked on @V@. Each tile opens the portal or homepage where that service is found; sign in with your own credentials. MADIVA never asks for your password, OTP or DSC PIN, and is not part of or endorsed by EPFO or ESIC. Our PF, ESI and payroll compliance services are described above.</p></div></section>')
+            '<div class="ss-grid">@EPFO@@ESIC@</div><p class="ss-note"><b>Official resources, not MADIVA services.</b> EPFO and ESIC are Government of India bodies. These links open their own websites in a new tab, last checked on @V@. Each tile opens the portal or homepage where that service is found; sign in with your own credentials. MADIVA never asks for your password, OTP or DSC PIN, and is not part of or endorsed by EPFO or ESIC. Our PF, ESI and payroll compliance services are on the Payroll, PF, ESI and Professional Tax page.</p></div></section>')
     for k, v in (('@SUB@', e(SUB)), ('@EPFO@', epfo), ('@ESIC@', esic), ('@V@', VERIFIED)):
         html = html.replace(k, v)
     return CSS + html
 
 def inject(html, e):
-    html = re.sub(r'<h2>Official sources</h2><ul class="ticks">.*?</ul>', '<h2>Official sources</h2><p>EPFO and ESIC official portals and quick-access links are in <a href="#social-security">Employment &amp; Social Security: Official Government Resources</a> below.</p>', html, count=1, flags=re.S)
-    return html.replace('</main>', section(e) + '</main>', 1)
+    html = re.sub(r'<h2>Official sources</h2><ul class="ticks">.*?</ul>', '<h2>Official sources</h2><p>EPFO and ESIC official portals and quick-access links are in <a href="resources.html#social-security">Employment &amp; Social Security: Official Government Resources</a> on the Resources page.</p>', html, count=1, flags=re.S)
+    return html.replace('</main>', '<section class="sec"><div class="wrap"><p><b>Official EPFO and ESIC portals:</b> direct links to the EPFO, Employer Unified Portal and ESIC websites are in <a href="resources.html#social-security">Employment &amp; Social Security: Official Government Resources</a> on the Resources page.</p></div></section></main>', 1)
