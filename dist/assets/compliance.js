@@ -36,10 +36,10 @@ function status(o){var dl=Math.round((o.t-T)/DAY);var s={dl:dl,badges:[]};
  else{s.key='up';s.badges.push(['up','In '+dl+' days']);}
  if(o.ext)s.badges.push(['ext','Extended']);return s;}
 ALL.forEach(function(o){o.st=status(o);});window.MC_ALL=ALL;window.MC_T=T;
-var state={view:'cal',lim:25,key:'',cat:'all',tp:'all',tier:'all',q:'',cal:{y:parts(T).y,m:parts(T).m},sel:null,fy:(parts(T).m>=4?parts(T).y:parts(T).y-1)};
+var state={view:'cal',lim:25,key:'',cat:'all',tp:'all',tier:'all',q:'',cal:{y:parts(T).y,m:parts(T).m},form:'all',sel:null,fy:(parts(T).m>=4?parts(T).y:parts(T).y-1)};
 function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function pass(r){if(state.cat!=='all'&&r.c!==state.cat)return false;if(state.tp!=='all'&&r.tg.indexOf(state.tp)<0)return false;if(state.tier!=='all'&&r.v!==state.tier)return false;
+function pass(r){if(state.form!=='all'&&r.f!==state.form)return false;if(state.cat!=='all'&&r.c!==state.cat)return false;if(state.tp!=='all'&&r.tg.indexOf(state.tp)<0)return false;if(state.tier!=='all'&&r.v!==state.tier)return false;
  if(state.q){var q=state.q.toLowerCase();if((r.n+' '+r.f+' '+r.act+' '+r.ap+' '+r.id).toLowerCase().indexOf(q)<0)return false;}return true;}
 function fil(){return ALL.filter(function(o){return pass(o.r);});}
 var TIERN={o:'Official: read on the official source on '+fmt(iso(D.last)),s:'Standard statutory date: re-verify on the portal before filing',p:'Verification Pending: not confirmed from an official source'};
@@ -59,7 +59,7 @@ function evItem(r){var box=el('div','cc-it');var b=el('button','cc-row');b.type=
  var dd=el('div','cc-dd');var N=r.nx&&D.notif[r.nx];var rows=[['Form',r.f],['Act / Rule',r.act],['Applicable to',r.ap],['Taxpayer categories',tpNames(r)],['Due date','Event-based. No fixed calendar date.'],['Verification',TIERN[r.v]]];if(r.note)rows.push(['Note',r.note]);
  dd.innerHTML='<dl>'+rows.map(function(x){return '<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>';}).join('')+'<dt>Official portal</dt><dd><a href="'+r.pu+'" target="_blank" rel="noopener">'+esc(r.pn)+'</a></dd>'+(N?'<dt>Official notification</dt><dd><a href="'+N[1]+'" target="_blank" rel="noopener">'+esc(N[0])+'</a></dd>':'')+'</dl>';
  b.onclick=function(){box.classList.toggle('open');};box.appendChild(b);box.appendChild(dd);return box;}
-var VIEWS=[['all','All'],['0','Today'],['1','Tomorrow'],['7','Next 7 days'],['15','Next 15 days'],['30','Next 30 days'],['over','Overdue'],['ext','Extended dates'],['cal','Monthly calendar'],['fy','Financial year'],['ev','Event-based']];
+var VIEWS=[['all','All'],['0','Today'],['1','Tomorrow'],['7','Next 7 days'],['15','Next 15 days'],['30','Next 30 days'],['over','Overdue'],['ext','Extended dates'],['cal','Monthly calendar'],['qtr','Quarterly'],['fy','Annual (FY / AY)'],['ev','Event-based']];
 function range(a,b){return fil().filter(function(o){var dl=Math.round((o.t-T)/DAY);return dl>=a&&dl<=b;});}
 function build(){if(!root)return;root.innerHTML='';
  var top=el('div','cc-top','<div class="cc-asof">Today (IST): <b>'+fmt(T)+'</b> &middot; Data last reviewed: <b>'+fmt(iso(D.last))+'</b> &middot; Data source: <b>'+SRC.label+'</b></div>');root.appendChild(top);
@@ -76,7 +76,8 @@ function build(){if(!root)return;root.innerHTML='';
  var f=el('div','cc-f');var q=el('input');q.type='search';q.placeholder='Search by form or compliance name, e.g. GSTR-3B, AOC-4, TDS';q.value=state.q;q.setAttribute('aria-label','Search compliances');
  q.oninput=function(){state.q=q.value;var p=q.selectionStart;build();var n=root.querySelector('.cc-f input');n.focus();try{n.setSelectionRange(p,p);}catch(e){}};f.appendChild(q);
  var s1=el('select');s1.setAttribute('aria-label','Taxpayer type');s1.innerHTML='<option value="all">All taxpayer types</option>'+D.taxpayers.map(function(x){return '<option value="'+x[0]+'"'+(state.tp===x[0]?' selected':'')+'>'+esc(x[1])+'</option>';}).join('');s1.onchange=function(){state.tp=s1.value;build();};f.appendChild(s1);
- var s2=el('select');s2.setAttribute('aria-label','Verification level');s2.innerHTML=[['all','All verification levels'],['o','Official only'],['s','Standard statutory dates'],['p','Verification Pending']].map(function(x){return '<option value="'+x[0]+'"'+(state.tier===x[0]?' selected':'')+'>'+x[1]+'</option>';}).join('');s2.onchange=function(){state.tier=s2.value;build();};f.appendChild(s2);root.appendChild(f);
+ var s2=el('select');s2.setAttribute('aria-label','Verification level');s2.innerHTML=[['all','All verification levels'],['o','Official only'],['s','Standard statutory dates'],['p','Verification Pending']].map(function(x){return '<option value="'+x[0]+'"'+(state.tier===x[0]?' selected':'')+'>'+x[1]+'</option>';}).join('');s2.onchange=function(){state.tier=s2.value;build();};f.appendChild(s2);
+ var forms=[];D.rules.forEach(function(r){if(r.f&&forms.indexOf(r.f)<0)forms.push(r.f);});forms.sort();var s3=el('select');s3.setAttribute('aria-label','Form');s3.innerHTML='<option value="all">All forms</option>'+forms.map(function(x){return '<option value="'+esc(x)+'"'+(state.form===x?' selected':'')+'>'+esc(x)+'</option>';}).join('');s3.onchange=function(){state.form=s3.value;build();};f.appendChild(s3);root.appendChild(f);
  var ch=el('div','cc-chips');[['all','All']].concat(D.cats).forEach(function(c){var b=el('button','cc-chip'+(state.cat===c[0]?' on':''),esc(c[1]));b.type='button';b.onclick=function(){state.cat=c[0];build();};ch.appendChild(b);});root.appendChild(ch);
  var v=state.view,list=el('div','cc-list'),note='',arr=[];
  if(v==='all')arr=fil().sort(function(a,b){return a.t-b.t;});else if(v==='0')arr=range(0,0);else if(v==='1')arr=range(1,1);else if(v==='7')arr=range(0,7);else if(v==='15')arr=range(0,15);else if(v==='30')arr=range(0,30);
@@ -84,7 +85,7 @@ function build(){if(!root)return;root.innerHTML='';
  else if(v==='over'){arr=fil().filter(function(o){return o.st.key==='over'}).reverse();note='Items whose date passed in the last 30 days. The site cannot know whether a return was filed, so these show as date passed with filing status unknown. This is not a confirmed non-filing. Unverified items are shown on the All view with their verification status.';}
  else if(v==='ext'){arr=fil().filter(function(o){return o.ext});note='Due dates extended by an official notification or circular.';}
  if(v==='cal'){root.appendChild(note&&el('p','cc-note',note)||el('span'));calendar();}
- else if(v==='fy'){fyView();}
+ else if(v==='fy'||v==='qtr'){fyView();}
  else if(v==='ev'){root.appendChild(el('p','cc-note','Filings with no fixed calendar date. Time limits run from the event, for example allotment, appointment or change.'));var evs=EVENTS.filter(function(r){return pass(r)});if(!evs.length)list.appendChild(el('div','cc-empty','No event-based compliance matches the filters.'));evs.forEach(function(r){list.appendChild(evItem(r));});root.appendChild(list);}
  else{if(note)root.appendChild(el('p','cc-note',note));if(!arr.length){var win='0 1 7 15 30'.split(' ').indexOf(v)>=0;var nxt=win?fil().filter(function(o){return o.t>=T;}).slice(0,5):[];var evn=win&&!nxt.length?EVENTS.filter(function(r){return pass(r)}):[];
   if(nxt.length){var d0=Math.round((nxt[0].t-T)/DAY);list.appendChild(el('div','cc-empty','Nothing in this category is due in this period. The next due date is in '+d0+' day'+(d0===1?'':'s')+' ('+fmt(nxt[0].t)+'). Upcoming dates for the current filter are listed below.'));nxt.forEach(function(o){list.appendChild(item(o));});}
@@ -110,11 +111,11 @@ function calendar(){var c=state.cal,box=el('div','cc-cal');var h=el('div','cc-ca
  if(sel){li.appendChild(el('h4',null,'Due on '+fmt(sel)));var arr=by[sel]||[];if(!arr.length)li.appendChild(el('div','cc-empty','No listed due date on this day.'));arr.forEach(function(o){li.appendChild(item(o));});}
  else{li.appendChild(el('h4',null,'All compliance dates in '+MONL[c.m-1]+' '+c.y+' ('+data.filter(function(o){var p=parts(o.t);return p.m===c.m&&p.y===c.y;}).length+')'));var m=data.filter(function(o){var p=parts(o.t);return p.m===c.m&&p.y===c.y;});if(!m.length)li.appendChild(el('div','cc-empty','No listed due dates this month.'));m.forEach(function(o){li.appendChild(item(o));});}
  root.appendChild(li);}
-function fyView(){var bar=el('div','cc-f');bar.style.gridTemplateColumns='1fr';var s=el('select');s.setAttribute('aria-label','Financial year');var cur=parts(T).m>=4?parts(T).y:parts(T).y-1;for(var a=cur-1;a<=cur+1;a++)s.innerHTML+='<option value="'+a+'"'+(state.fy===a?' selected':'')+'>'+fy(a)+' (1 Apr '+a+' to 31 Mar '+(a+1)+')</option>';s.onchange=function(){state.fy=+s.value;build();};bar.appendChild(s);root.appendChild(bar);
+function fyView(){var bar=el('div','cc-f');bar.style.gridTemplateColumns='1fr';var s=el('select');s.setAttribute('aria-label','Financial year');var cur=parts(T).m>=4?parts(T).y:parts(T).y-1;for(var a=cur-1;a<=cur+1;a++)s.innerHTML+='<option value="'+a+'"'+(state.fy===a?' selected':'')+'>'+fy(a)+' / AY '+(a+1)+'-'+String((a+2)%100).padStart(2,'0')+' (1 Apr '+a+' to 31 Mar '+(a+1)+')</option>';s.onchange=function(){state.fy=+s.value;build();};bar.appendChild(s);root.appendChild(bar);
  var a0=Date.UTC(state.fy,3,1),a1=Date.UTC(state.fy+1,2,31),arr=fil().filter(function(o){return o.t>=a0&&o.t<=a1;});
  root.appendChild(el('p','cc-note','Due dates falling between 1 April '+state.fy+' and 31 March '+(state.fy+1)+', grouped by month. Data is built for a window of about 14 months from today, so dates beyond it are not listed.'));
  var list=el('div','cc-list'),last='';if(!arr.length)list.appendChild(el('div','cc-empty','No due dates in the data window for this financial year and filter.'));
- arr.forEach(function(o){var p=parts(o.t),k=MONL[p.m-1]+' '+p.y;if(k!==last){list.appendChild(el('h4',null,k));last=k;}list.appendChild(item(o));});root.appendChild(list);}
+ arr.forEach(function(o){var p=parts(o.t),k=MONL[p.m-1]+' '+p.y;if(state.view==='qtr'){var qn=p.m>=4&&p.m<=6?'Q1 (April to June)':p.m>=7&&p.m<=9?'Q2 (July to September)':p.m>=10?'Q3 (October to December)':'Q4 (January to March)';k=qn+' '+(p.m>=4?p.y:p.y-1)+'-'+String(((p.m>=4?p.y:p.y-1)+1)%100).padStart(2,'0');}if(k!==last){list.appendChild(el('h4',null,k));last=k;}list.appendChild(item(o));});root.appendChild(list);}
 var SRC={label:'Built-in data (static)',mode:'static'};
 var DBC={url:'https://mysdjdkgpwudrrrwdgag.supabase.co',key:'sb_publishable_gYMrkolgWK1ArIL9cNyNFA_w3Nsrao5'};
 /* Optional live data from the database (read-only, public key). Any failure keeps the built-in data above. */
@@ -129,6 +130,7 @@ function dbSync(){if(!window.fetch||!DBC.url)return;var ctl=window.AbortControll
   ALL.length=0;all.forEach(function(o){ALL.push(o);});EVENTS.length=0;rules.forEach(function(q){if(q.sched&&q.sched.t==='E')EVENTS.push(map[q.id]);});
   window.MC_ALL=ALL;SRC.label='Live database';SRC.mode='db';build();
  }).catch(function(e){clearTimeout(to);SRC.mode='static';try{console.info('MADIVA calendar: using built-in data ('+e.message+')');}catch(z){}});}
+(function(){var h=location.hash.match(/dept=([A-Z]+)/);if(h&&D.cats.some(function(c){return c[0]===h[1];}))state.cat=h[1];var w=location.hash.match(/view=(\w+)/);if(w&&VIEWS.some(function(x){return x[0]===w[1];}))state.view=w[1];})();
 build();dbSync();
 // updates feed
 var ub=document.getElementById('cc-updates');if(ub){var uk='all',uc='all';var ctr=el('div','cc-f');ctr.style.gridTemplateColumns='1fr 1fr';

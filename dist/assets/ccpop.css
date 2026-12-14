@@ -1,0 +1,22 @@
+.ccp-in{width:min(1040px,100%)!important;display:block!important}
+.ccp-card{width:100%;box-sizing:border-box;background:#FFFDF8;border:1px solid #E8D49A;border-radius:18px;padding:20px 22px 16px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.ccp-h{background:#0E1F3D;border-radius:14px;padding:16px 20px;margin-bottom:14px;box-shadow:inset 0 -3px 0 #B8892B}
+.ccp-h h2{margin:0;color:#E3CB92;font:700 1.5rem/1.2 Georgia,serif}
+.ccp-h p{margin:5px 0 0;color:#fff;font:500 .9rem/1.4 system-ui,Arial,sans-serif}
+.ccp-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.ccp-t{display:flex;flex-direction:column;gap:4px;padding:13px 14px;background:#fff;border:1px solid #E5E1D6;border-radius:12px;text-decoration:none;color:#111;transition:border-color .15s,box-shadow .15s,transform .15s}
+.ccp-t b{font:700 1rem/1.25 system-ui,Arial,sans-serif;color:#0A1830}
+.ccp-t span{font:400 .82rem/1.35 system-ui,Arial,sans-serif;color:#555}
+.ccp-t i{font:600 .72rem/1 system-ui,Arial,sans-serif;color:#8A6A1F;font-style:normal;margin-top:2px}
+.ccp-t:hover,.ccp-t:focus-visible{border-color:#C6A15B;box-shadow:0 6px 16px rgba(10,24,48,.14);transform:translateY(-1px);outline:none}
+.ccp-f{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:16px;padding-top:14px;border-top:1px solid #E5E1D6}
+.ccp-f h3{margin:0;font:700 1rem/1 system-ui,Arial,sans-serif;color:#0A1830}
+.ccp-cs{display:flex;flex-wrap:wrap;gap:8px}
+.ccp-c{padding:5px 11px;border-radius:999px;font:700 .78rem/1.2 system-ui,Arial,sans-serif;text-decoration:none}
+.ccp-c.up{background:#DDF0FF;color:#0B6FB8}.ccp-c.td{background:#FFE5D6;color:#9A4A12}.ccp-c.ov{background:#FFD9DC;color:#C0242F}.ccp-c.ok{background:#D6F3E2;color:#12803C}
+.ccp-all{margin-left:auto;padding:8px 14px;border-radius:999px;background:linear-gradient(180deg,#E3CB92,#C6A15B);color:#0A1830;font:700 .82rem/1.2 system-ui,Arial,sans-serif;text-decoration:none}
+.ccp-n{margin:12px 0 0;font:400 .76rem/1.4 system-ui,Arial,sans-serif;color:#666}
+.ccp-open{bottom:62px!important}
+@media(max-width:980px){.ccp-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.ccp-g{grid-template-columns:repeat(2,minmax(0,1fr))}.ccp-card{padding:14px 12px}.ccp-h h2{font-size:1.2rem}.ccp-all{margin-left:0}.ccp-open{bottom:56px!important;left:10px!important}}
+@media print{.ccp,.ccp-open{display:none!important}}
