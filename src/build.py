@@ -333,6 +333,10 @@ for fn,p in ALLSVC.items():
     body=hero(p['h1'],p['intro'],'<a href="services.html">Services</a> / '+p['nav'],k)+('<main id="main"><section class="sec"><div class="wrap layout"><div><h2>What we handle</h2><div class="hgrid">%s</div><h2>Business challenges we address</h2><div class="hgrid">%s</div><h2>Our service approach</h2><ol class="steps"><li><b>Understand</b> your facts, records and deadlines.</li><li><b>Validate</b> data and resolve mismatches before filing.</li><li><b>Prepare and review</b> with a partner maker-checker process.</li><li><b>File and track</b> with proof, and plan what comes next.</li></ol>'
       '<h2>Documents usually needed</h2><ul class="ticks">%s</ul><p class="muted">Compliance note: law, forms and due dates change. We apply the provisions relevant to the period concerned and confirm current requirements before every filing. We do not guarantee tax savings, approvals or outcomes.</p><h2>Common questions</h2>%s</div>'
       '<aside><div class="side"><h4>Our services</h4><ul>%s</ul></div><div class="side gold-b"><h4>Need help?</h4><p>Message us your question.</p><a class="btn gold sm" href="%s" target="_blank" rel="noopener">WhatsApp</a> <a class="btn ghost-d sm" href="tel:+91%s">Call</a> <a class="btn navy sm" href="contact.html#enquiry">Enquiry form</a></div></aside></div></section>%s</main>')%(hs,hcards(chall),ds,fq,side,WA,C['phone'],cta())
+    if fn=='income-tax.html':
+        import it_center
+        write(fn,head(fn,'Income Tax Regulatory Intelligence and Compliance Centre | MADIVA ARTHNITI ADVISORS LLP','Verified official Income Tax resources: e-Filing portal, CBDT, Income-tax Act 2025 and 1961, rules, notifications and circulars, TRACES, e-Pay Tax, PAN and TAN, AIS and the compliance calendar.','')+header(fn)+'<main id="main">'+it_center.build(e)+'</main>'+cta()+footer())
+        continue
     if fn=='gst-consultancy.html':
         import gst_center
         body='<main id="main">'+gst_center.build(e)+'</main>'
