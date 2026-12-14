@@ -17,7 +17,7 @@ function spot(n){idx=(n+cs.length)%cs.length;cs.forEach(function(c,k){c.classLis
  var c=cs[idx];if(body.scrollHeight>body.clientHeight&&c.offsetParent){body.scrollTo?body.scrollTo({top:c.offsetTop-body.offsetTop-4,behavior:'smooth'}):0;}
  fill.classList.remove('run');void fill.offsetWidth;if(!hold&&!user)fill.classList.add('run');}
 function stop(){hold=true;fill.classList.remove('run');}
-function tick(){if(document.hidden||hold||user||q.value.trim())return;spot(idx+1);}
+function tick(){var P=document.getElementById('sxp');if(P&&!P.classList.contains('open'))return;if(document.hidden||hold||user||q.value.trim())return;spot(idx+1);}
 function start(){if(timer||mq)return;spot(idx<0?0:idx);timer=setInterval(tick,5000);}
 var box=document.querySelector('.sx');
 box.addEventListener('mouseenter',stop);box.addEventListener('focusin',stop);
