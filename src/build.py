@@ -219,7 +219,15 @@ body=('<main id="main"><section class="hero" style="--bg:url(%s)"><div class="wr
  '<section class="sec"><div class="wrap"><div class="sh"><div><p class="eyebrow dk">Insights</p><h2>Latest from our knowledge centre</h2></div><a class="btn navy sm" href="insights.html">All insights</a></div><div class="pgrid three">%s</div><p class="muted">General information only, reviewed on the date shown. Always check the current law.</p></div></section>'
  '%s</main>')%(bgurl('hero',1800),WA,raw(WAI,18),C['name'],svc_cards,stats,ind_cards,img('why',760,560,'Modern office'),why,steps,ins_cards,cta('Book a consultation','Tell us what you need. We will tell you what is involved, in writing.'))
 import re as _re
-body=body.replace('</main>',_re.sub(r'<h3 class="qa-h3">Public use: government portals</h3><div class="qa-grid">.*?</div>(?=<p class="qa-note">)','',qa(),flags=_re.S)+'</main>',1)+QA_JS
+HOME_GOV=''.join(_pc(*x) for x in [
+ ('GST Portal Login','Sign in to the GST portal (login required)','https://services.gst.gov.in/services/login','GS'),
+ ('Income Tax e-Filing','Taxpayer services on the e-filing portal','https://www.incometax.gov.in/iec/foportal/','IT'),
+ ('TRACES','TDS and TCS statements, certificates and defaults','https://traces.tdscpc.gov.in/','TR'),
+ ('MCA','Company and LLP filings and records','https://www.mca.gov.in/content/mca/global/en/home.html','MC'),
+ ('EPFO Employer Portal','Unified portal for employers (login required)','https://unifiedportal-emp.epfindia.gov.in/epfo/','PF'),
+ ('ESIC','Employees\' State Insurance: employer and insured person services','https://www.esic.gov.in/','ES'),
+ ('GeM','Government e-Marketplace for public procurement','https://gem.gov.in/','GM')])
+body=body.replace('</main>',_re.sub(r'(<h3 class="qa-h3">Public use: government portals</h3><div class="qa-grid">).*?(</div>)(?=<p class="qa-note">)',lambda m:m.group(1)+HOME_GOV+m.group(2),qa(),flags=_re.S)+'</main>',1)+QA_JS
 write('index.html',head('index.html',t,d)+header('index.html')+body+footer())
 
 # ---------------- ABOUT ----------------
