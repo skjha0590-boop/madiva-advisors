@@ -33,8 +33,8 @@ SERVICES = [  # (title, short, icon, page)
  ('Financial Statements','Balance sheet, profit and loss and notes prepared in the format that suits your entity.','fs','audit-financial-reporting.html'),
  ('Statutory and Tax Audit Support','Schedules, reconciliations and working papers prepared for the auditor.','aud','audit-financial-reporting.html'),
  ('Company and LLP Incorporation','Name approval, incorporation filings, agreements and post-incorporation registrations.','inc','llp-company-incorporation.html'),
- ('ROC / MCA Annual Compliance','Annual returns, financial statement filings, KYC and event-based forms for companies and LLPs.','roc','roc-mca-compliance.html'),
- ('Digital Signature Certificates','Class 3 DSC for individuals and organisations, for filings and e-tendering.','dsc','roc-mca-compliance.html'),
+ ('Corporate Governance, Entity Formation & Regulatory Compliance','Company and LLP formation, corporate law and governance, ROC and MCA filings and corporate secretarial compliance.','roc','corporate-governance-compliance.html'),
+ ('Digital Signature Certificates','Class 3 DSC for individuals and organisations, for filings and e-tendering.','dsc','digital-signature-certificate.html'),
  ('Business Registration and Advisory','Udyam, trade licence, FSSAI, import-export code and other registrations, with practical advice.','reg','llp-company-incorporation.html'),
 ]
 PAGES = {
