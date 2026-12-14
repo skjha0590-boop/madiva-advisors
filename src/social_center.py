@@ -65,5 +65,7 @@ def section(e):
     return CSS + html
 
 def inject(html, e):
-    html = re.sub(r'<h2>Official sources</h2><ul class="ticks">.*?</ul>', '<h2>Official sources</h2><p>EPFO and ESIC official portals and quick-access links are in <a href="resources.html#social-security">Employment &amp; Social Security: Official Government Resources</a> on the Resources page.</p>', html, count=1, flags=re.S)
-    return html.replace('</main>', '<section class="sec"><div class="wrap"><p><b>Official EPFO and ESIC portals:</b> direct links to the EPFO, Employer Unified Portal and ESIC websites are in <a href="resources.html#social-security">Employment &amp; Social Security: Official Government Resources</a> on the Resources page.</p></div></section></main>', 1)
+    """Payroll page: plain navy hero (no photo) with the full official-resources section directly below it."""
+    html = re.sub(r'<section class="phero" style="--bg:url\([^"]*\)">', '<section class="phero" style="background:linear-gradient(135deg,#071122,#0E1F3D 60%,#12284D)">', html, count=1)
+    html = re.sub(r'<h2>Official sources</h2><ul class="ticks">.*?</ul>', '<h2>Official sources</h2><p>EPFO and ESIC official portals and quick-access links are in the <a href="#social-security">Employment &amp; Social Security: Official Government Resources</a> section near the top of this page.</p>', html, count=1, flags=re.S)
+    return html.replace('<main id="main">', section(e) + '<main id="main">', 1)
