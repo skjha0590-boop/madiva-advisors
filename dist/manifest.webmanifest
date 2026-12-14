@@ -1,0 +1,27 @@
+{
+  "id": "/",
+  "name": "MADIVA ARTHNITI ADVISORS LLP",
+  "short_name": "MADIVA",
+  "description": "MADIVA ARTHNITI ADVISORS LLP - taxation, GST, TDS, ROC/MCA compliance, accounting and advisory, Kolkata.",
+  "start_url": "/index.html?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#0E1F3D",
+  "background_color": "#0A1830",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    {"src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/assets/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "/assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Client Portal", "short_name": "Portal", "url": "/client-login.html?source=pwa", "icons": [{"src": "/assets/icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Compliance Calendar", "short_name": "Calendar", "url": "/services.html?source=pwa#compliance-centre", "icons": [{"src": "/assets/icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Resource Centre", "short_name": "Resources", "url": "/resource-centre.html?source=pwa", "icons": [{"src": "/assets/icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Contact Us", "short_name": "Contact", "url": "/contact.html?source=pwa", "icons": [{"src": "/assets/icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}
