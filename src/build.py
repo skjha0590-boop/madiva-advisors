@@ -389,7 +389,12 @@ RES_ST=''.join(_pc(*x) for x in [
  ('EPFO','Employees Provident Fund Organisation','https://www.epfindia.gov.in/','EP'),
  ('ESIC','Employees State Insurance Corporation','https://www.esic.gov.in/','ES'),
  ('GeM','Government e-Marketplace','https://gem.gov.in/','GM')])
-GOVSEC='<section class="sec alt" id="official-portals"><div class="wrap"><h2>Official portals: West Bengal and statutory</h2><p>Links to official government websites, opened in a new tab. You sign in with your own account on each site. This website never asks for, stores or sees your password, OTP or DSC PIN. MADIVA is not affiliated with these bodies; names belong to their respective owners.</p><h3>West Bengal and local services</h3><div class="qa-grid">'+RES_WB+'</div><h3>Statutory and central portals</h3><div class="qa-grid">'+RES_ST+'</div></div></section>'
+RES_BK=''.join(_pc(*x) for x in [
+ ('HDFC Bank','Official website and net banking','https://www.hdfcbank.com/','HD'),
+ ('State Bank of India','Official website of SBI','https://sbi.co.in/','SB'),
+ ('SBI Online Banking','Retail internet banking login','https://onlinesbi.sbi/','OS'),
+ ('Punjab National Bank','Official website of PNB','https://www.pnbindia.in/','PN')])
+GOVSEC='<section class="sec alt" id="official-portals"><div class="wrap"><h2>Official portals: West Bengal and statutory</h2><p>Links to official government websites, opened in a new tab. You sign in with your own account on each site. This website never asks for, stores or sees your password, OTP or DSC PIN. MADIVA is not affiliated with these bodies; names belong to their respective owners.</p><h3>West Bengal and local services</h3><div class="qa-grid">'+RES_WB+'</div><h3>Statutory and central portals</h3><div class="qa-grid">'+RES_ST+'</div><h3>Banks</h3><div class="qa-grid">'+RES_BK+'</div><p class="qa-note">Bank links open the banks\' own official websites. Never share your net banking password, OTP or card details with anyone, including this website.</p></div></section>'
 body=body.replace('<section class="sec" id="ai-tools">',GOVSEC+'<section class="sec" id="ai-tools">',1)
 faqld=json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQS]})
 write('resources.html',head('resources.html','Resources | MADIVA ARTHNITI ADVISORS LLP, Kolkata','Compliance calendar, GST, income tax and MCA resources, government portals and FAQs from MADIVA ARTHNITI ADVISORS LLP.','<script type="application/ld+json">%s</script>'%faqld)+header('resources.html')+body+footer())
