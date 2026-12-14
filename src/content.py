@@ -6,6 +6,7 @@ CFG = dict(
     llpin='ACE-8422', gstin='',
     phone='9051234504', phone_disp='+91 90512 34504', wa='918961381535',
     email='info@madiva.in',
+phone2='8961381535',phone2_disp='+91 89613 81535',email2='skjha0590@gmail.com',
     addr1='3rd Floor, Flat No. 3D, Block 1, BSA Nagar Housing Complex Phase 1, Holding No. 366, Malipara, Santanu Bastralay, Boral',
     city='Kolkata', pin='700154', state='West Bengal',
     hours='[Office hours - to be confirmed]',
