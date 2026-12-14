@@ -45,6 +45,13 @@ function bar(reg){
  document.body.appendChild(b);
  b.querySelector('#pwa-l').onclick=function(){b.remove();};
  b.querySelector('#pwa-r').onclick=function(){var w=reg.waiting;if(w){var done=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(done)return;done=true;location.reload();});w.postMessage({type:'SKIP_WAITING'});}else location.reload();};}
+
+// Release notes / critical notice from /app-version.json (public file, no private data)
+function vcheck(r){try{fetch('/app-version.json?t='+Date.now(),{cache:'no-store'}).then(function(x){return x.json();}).then(function(j){
+ var seen=st('mdv_web_ver');if(j&&j.web&&seen&&seen!==j.web.version&&navigator.serviceWorker.controller){r.update().catch(function(){});}
+ if(j&&j.web)st('mdv_web_ver',j.web.version);
+ if(j&&j.critical&&j.critical.message&&st('mdv_crit')!==j.critical.id){var b=document.createElement('div');b.className='pwa-bar';b.setAttribute('role','alert');b.innerHTML='<span></span><button type="button">OK</button>';b.firstChild.textContent=j.critical.message;b.querySelector('button').onclick=function(){st('mdv_crit',j.critical.id);b.remove();};document.body.appendChild(b);}
+ }).catch(function(){});}catch(e){}}
 function reg(){
  if(!('serviceWorker' in navigator))return;
  if(location.protocol!=='https:'&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1')return;
@@ -52,6 +59,10 @@ function reg(){
   if(r.waiting&&navigator.serviceWorker.controller)bar(r);
   r.addEventListener('updatefound',function(){var n=r.installing;if(!n)return;n.addEventListener('statechange',function(){if(n.state==='installed'&&navigator.serviceWorker.controller)bar(r);});});
   setInterval(function(){r.update().catch(function(){});},3600000);
+  // also check when the app returns to the foreground or comes back online (stale content must not stay active)
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')r.update().catch(function(){});});
+  window.addEventListener('online',function(){r.update().catch(function(){});});
+  vcheck(r);
  }).catch(function(){});}
 // Public hook so sign-out code may clear caches if ever needed.
 window.MDV_PWA={clearCaches:function(){try{if(navigator.serviceWorker&&navigator.serviceWorker.controller)navigator.serviceWorker.controller.postMessage({type:'CLEAR_CACHES'});}catch(e){}}};
