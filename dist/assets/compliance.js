@@ -131,15 +131,27 @@ function dbSync(){if(!window.fetch||!DBC.url)return;var ctl=window.AbortControll
   window.MC_ALL=ALL;SRC.label='Live database';SRC.mode='db';build();
  }).catch(function(e){clearTimeout(to);SRC.mode='static';try{console.info('MADIVA calendar: using built-in data ('+e.message+')');}catch(z){}});}
 (function(){var h=location.hash.match(/dept=([A-Z]+)/);if(h&&D.cats.some(function(c){return c[0]===h[1];}))state.cat=h[1];var w=location.hash.match(/view=(\w+)/);if(w&&VIEWS.some(function(x){return x[0]===w[1];}))state.view=w[1];})();
-build();dbSync();
+build();if(root)dbSync();
 // updates feed
-var ub=document.getElementById('cc-updates');if(ub){var uk='all',uc='all';var ctr=el('div','cc-f');ctr.style.gridTemplateColumns='1fr 1fr';
- var a=el('select');a.setAttribute('aria-label','Type of update');a.innerHTML='<option value="all">All updates</option><option value="ext">Extended due dates</option><option value="change">Statutory and system changes</option><option value="notif">Recently issued notices and advisories</option>';
- var b2=el('select');b2.setAttribute('aria-label','Source');b2.innerHTML='<option value="all">All sources</option>'+D.cats.filter(function(c){return D.updates.some(function(u){return u.c===c[0]})}).map(function(c){return '<option value="'+c[0]+'">'+esc(c[1])+'</option>';}).join('');
- var out=el('div','cc-upd');function draw(){out.innerHTML='';var us=D.updates.filter(function(u){return (uk==='all'||u.k===uk)&&(uc==='all'||u.c===uc);});
-  if(!us.length)out.appendChild(el('div','cc-empty','No update matches the selected filters.'));
-  us.forEach(function(u){var d=u.d?fmt(iso(u.d)):'Date not shown on source';var e=u.eff?fmt(iso(u.eff)):'Not stated';var x=el('article','cc-u','<p class="cc-meta">Published: '+esc(d)+' &middot; Effective: '+esc(e)+' &middot; '+esc(u.ref)+'</p><h4>'+esc(u.t)+'</h4><p>'+esc(u.s)+'</p><p><b>Who is affected:</b> '+esc(u.who)+'</p><p><b>Action:</b> '+esc(u.act)+'</p><p><a href="'+u.url+'" target="_blank" rel="noopener">Source: '+esc(u.src)+'</a></p>');out.appendChild(x);});}
- a.onchange=function(){uk=a.value;draw();};b2.onchange=function(){uc=b2.value;draw();};ctr.appendChild(a);ctr.appendChild(b2);ub.appendChild(ctr);ub.appendChild(out);draw();}
+var ub=document.getElementById('cc-updates-list');if(ub&&D.updates){
+var DEPTS=[['IT','Income Tax & Direct Tax'],['GST','GST & Indirect Tax'],['TDS','TDS & TCS'],['MCA','ROC & MCA'],['LLP','Company Law & LLP'],['PT','West Bengal Professional Tax'],['EPF','EPFO & Provident Fund'],['ESI','ESIC'],['LAB','Labour Law & Employment Compliance'],['RBI','RBI & FEMA'],['DGFT','DGFT & Import Export'],['OTH','Other Government Regulatory Updates']];
+function dept(u){var c=u.c;if(/RBI|Reserve Bank/i.test(u.src||''))return 'RBI';if(/DGFT/i.test(u.src||''))return 'DGFT';return DEPTS.some(function(d){return d[0]===c;})?c:'OTH';}
+var dn={};DEPTS.forEach(function(d){dn[d[0]]=d[1];});
+var cnt={all:D.updates.length};D.updates.forEach(function(u){var k=dept(u);cnt[k]=(cnt[k]||0)+1;});
+var st={d:'all',k:'all',s:'all',q:''};
+var chips=el('div','cc-chips');chips.setAttribute('aria-label','Department filters');
+var ctr=el('div','cc-f');ctr.style.gridTemplateColumns='2fr 1fr 1fr';
+var q=el('input');q.type='search';q.placeholder='Search by notification, department or keyword';q.setAttribute('aria-label','Search updates');
+var a=el('select');a.setAttribute('aria-label','Type of update');a.innerHTML='<option value="all">All types</option><option value="ext">Extended due dates</option><option value="change">Statutory and system changes</option><option value="notif">Notices and advisories</option>';
+var srcs=[];D.updates.forEach(function(u){if(u.src&&srcs.indexOf(u.src)<0)srcs.push(u.src);});srcs.sort();
+var b2=el('select');b2.setAttribute('aria-label','Official source');b2.innerHTML='<option value="all">All official sources</option>'+srcs.map(function(s){return '<option value="'+esc(s)+'">'+esc(s)+'</option>';}).join('');
+var out=el('div','cc-upd');
+function chipDraw(){chips.innerHTML='';[['all','All updates']].concat(DEPTS).forEach(function(d){var n=cnt[d[0]]||0;var b=el('button','cc-chip'+(st.d===d[0]?' on':''),esc(d[1])+' ('+n+')');b.type='button';b.onclick=function(){st.d=d[0];chipDraw();draw();};chips.appendChild(b);});}
+function draw(){out.innerHTML='';var qq=st.q.trim().toLowerCase();var us=D.updates.filter(function(u){if(st.d!=='all'&&dept(u)!==st.d)return false;if(st.k!=='all'&&u.k!==st.k)return false;if(st.s!=='all'&&u.src!==st.s)return false;if(qq&&[u.t,u.s,u.who,u.act,u.ref,u.src,dn[dept(u)]].join(' ').toLowerCase().indexOf(qq)<0)return false;return true;});
+ if(!us.length)out.appendChild(el('div','cc-empty',st.d!=='all'&&!qq&&st.k==='all'&&st.s==='all'?'No update is published for this department yet. An update is added only after it is read on the official source.':'No update matches the selected filters.'));
+ us.forEach(function(u){var d=u.d?fmt(iso(u.d)):'Date not shown on source';var e=u.eff?fmt(iso(u.eff)):'Not stated';var kind=u.k==='notif'?'Notice or advisory on the official source':u.k==='ext'?'Extension reported on the official source':'Statutory or system change';var x=el('article','cc-u','<p class="cc-meta"><span class="cc-dep">'+esc(dn[dept(u)])+'</span> Published: '+esc(d)+' &middot; Effective: '+esc(e)+' &middot; '+esc(u.ref)+'</p><h4>'+esc(u.t)+'</h4><p>'+esc(u.s)+'</p><p><b>Who is affected:</b> '+esc(u.who)+'</p><p><b>Action:</b> '+esc(u.act)+'</p><p class="cc-ver"><b>Verification:</b> Read on the official source ('+esc(kind)+'). Data last reviewed: '+esc(fmt(iso(D.last)))+'.</p><p><a href="'+u.url+'" target="_blank" rel="noopener noreferrer">Official source: '+esc(u.src)+'</a></p>');out.appendChild(x);});}
+q.oninput=function(){st.q=q.value;draw();};a.onchange=function(){st.k=a.value;draw();};b2.onchange=function(){st.s=b2.value;draw();};
+ctr.appendChild(q);ctr.appendChild(a);ctr.appendChild(b2);ub.appendChild(chips);ub.appendChild(ctr);ub.appendChild(out);chipDraw();draw();}
 // applicability guide
 var gb=document.getElementById('cc-guide');if(gb){var t=el('table','cc-guide');t.innerHTML='<thead><tr><th>Taxpayer type</th><th>Compliances listed for this type</th></tr></thead>';var tb=el('tbody');
  D.taxpayers.forEach(function(tp){var rs=D.rules.filter(function(r){return r.tg.indexOf(tp[0])>=0});var tr=el('tr');var td=el('td',null,'<b>'+esc(tp[1])+'</b><br><button type="button" class="btn ghost-d sm" style="margin-top:6px">Filter calendar</button>');td.querySelector('button').onclick=function(){state.tp=tp[0];state.view='30';build();document.getElementById('cc-app').scrollIntoView({behavior:'smooth'});};
