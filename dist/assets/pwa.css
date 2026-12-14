@@ -1,0 +1,8 @@
+.pwa-btn{display:none;align-items:center;gap:8px;margin:12px 0 0;padding:9px 16px;border:1px solid #C6A15B;border-radius:6px;background:linear-gradient(#12284D,#0E1F3D);color:#E3CB92;font:600 14px/1.2 system-ui,Arial,sans-serif;cursor:pointer}
+.pwa-btn.show{display:inline-flex}.pwa-btn:hover,.pwa-btn:focus-visible{background:#B8892B;color:#0A1830;outline:2px solid #E3CB92;outline-offset:2px}
+.pwa-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99999;max-width:calc(100vw - 32px);display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;background:#0E1F3D;color:#fff;border:1px solid #C6A15B;border-radius:8px;padding:10px 14px;box-shadow:0 6px 22px #0006;font:14px/1.4 system-ui,Arial,sans-serif}
+.pwa-bar button{background:#B8892B;color:#0A1830;border:0;border-radius:5px;padding:7px 14px;font-weight:700;cursor:pointer}.pwa-bar button.alt{background:transparent;color:#E3CB92;border:1px solid #C6A15B}
+.pwa-dlg{position:fixed;inset:0;z-index:100000;background:#0008;display:none;align-items:center;justify-content:center;padding:16px}.pwa-dlg.show{display:flex}
+.pwa-dlg>div{background:#fff;color:#0E1F3D;max-width:480px;width:100%;border-top:4px solid #B8892B;border-radius:10px;padding:22px;font:15px/1.55 system-ui,Arial,sans-serif;max-height:90vh;overflow:auto}
+.pwa-dlg h2{margin:0 0 8px;font:700 20px Georgia,serif}.pwa-dlg ol{padding-left:20px;margin:8px 0}.pwa-dlg button{margin-top:10px;background:#0E1F3D;color:#E3CB92;border:0;border-radius:6px;padding:9px 18px;font-weight:700;cursor:pointer}
+@media print{.pwa-btn,.pwa-bar,.pwa-dlg{display:none!important}}
