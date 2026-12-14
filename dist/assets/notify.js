@@ -29,6 +29,7 @@ function boot(D){
  var overdue=DL.filter(function(o){return o.dl<0&&o.dl>=-30;}).slice(-5).reverse();
  var ups=(D&&D.updates?D.updates.slice().sort(function(a,b){return a.d<b.d?1:-1;}).slice(0,5):[]);
  var nextOne=DL.filter(function(o){return o.dl>=0;})[0];
+ window.MDV_NT={DL:DL,T:T};try{document.dispatchEvent(new Event('mdv-nt'));}catch(e){}
  ticker(nextOne);bell(upcoming,overdue,ups);if(/(^|\/)(index\.html)?$/.test(location.pathname))slider();}
 /* ---- Ticker: one message at a time, every 10 s ---- */
 function ticker(nx){var hd=document.querySelector('header.hd');if(!hd||document.querySelector('.nt-bar'))return;
