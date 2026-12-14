@@ -367,6 +367,30 @@ body=hero('Resources','A compliance calendar, official portals and answers to co
  '<section class="sec" id="mca"><div class="wrap"><h2>MCA resources</h2><ul class="ticks">%s</ul><p><a class="btn navy sm" href="https://www.mca.gov.in/" target="_blank" rel="noopener">MCA Portal</a></p></div></section>'
  '<section class="sec" id="ai-tools"><div class="wrap"><h2>AI assistants</h2><p>General-purpose AI assistants you can open in a new tab. You sign in with your own account on each service. This website does not connect to them and never sees your account, password or conversations. Do not enter confidential client information, PAN, Aadhaar, bank details or passwords into any AI tool, and verify every tax or legal answer against the official source or a qualified professional. Service names belong to their respective owners; no affiliation or endorsement is implied.</p><div class="qa-grid">%s</div></div></section>'
  '<section class="sec alt" id="faq"><div class="wrap"><h2>Frequently asked questions</h2>%s</div></section>%s</main>')%(cal,resl('GST Updates'),resl('Income Tax Updates'),resl('MCA and ROC Updates'),''.join(_pc(*x) for x in [('ChatGPT','Opens the official ChatGPT website (OpenAI)','https://chatgpt.com/','GP'),('Claude AI','Opens the official Claude website (Anthropic)','https://claude.ai/','Cl')]),fq,cta())
+RES_WB=''.join(_pc(*x) for x in [
+ ('Commercial Taxes (Profession Tax)','West Bengal Directorate of Commercial Taxes','https://comtax.wb.gov.in/','CT'),
+ ('Silpasathi','West Bengal State Online Single Window','https://silpasathi.wb.gov.in/','SS'),
+ ('Registration and Stamp Revenue','Directorate of Registration and Stamp Revenue, West Bengal','https://igr.wb.gov.in/','RS'),
+ ('Registrar of Firms and Societies','West Bengal firms and societies services','https://registrarfsntc.wb.gov.in/firms/','RF'),
+ ('West Bengal e-Services','Government of West Bengal online services directory','https://wb.gov.in/e-services.aspx','WB'),
+ ('WBSEDCL','West Bengal State Electricity Distribution Company','https://www.wbsedcl.in/','WE'),
+ ('CESC','CESC Limited, Kolkata electricity services','https://www.cesc.co.in/','CE'),
+ ('Udyam Registration','MSME Udyam registration portal','https://udyamregistration.gov.in/','UD')])
+RES_ST=''.join(_pc(*x) for x in [
+ ('CBIC','Central Board of Indirect Taxes and Customs','https://www.cbic.gov.in/','CB'),
+ ('Income Tax Department','Tax laws, rules, circulars and notifications','https://www.incometaxindia.gov.in/','TL'),
+ ('DGFT','Directorate General of Foreign Trade','https://www.dgft.gov.in/','DG'),
+ ('ICEGATE','Customs e-commerce gateway','https://www.icegate.gov.in/','IG'),
+ ('ICAI UDIN Portal','Unique Document Identification Number portal of ICAI','https://udin.icai.org/','UI'),
+ ('Income Tax e-Filing Portal','Taxpayer services on the e-filing portal','https://www.incometax.gov.in/iec/foportal/','EF'),
+ ('GST Portal','Registration, returns, payments and notices','https://www.gst.gov.in/','GS'),
+ ('TRACES','TDS and TCS services','https://traces.tdscpc.gov.in/','TR'),
+ ('MCA','Company and LLP filings and records','https://www.mca.gov.in/content/mca/global/en/home.html','MC'),
+ ('EPFO','Employees Provident Fund Organisation','https://www.epfindia.gov.in/','EP'),
+ ('ESIC','Employees State Insurance Corporation','https://www.esic.gov.in/','ES'),
+ ('GeM','Government e-Marketplace','https://gem.gov.in/','GM')])
+GOVSEC='<section class="sec alt" id="official-portals"><div class="wrap"><h2>Official portals: West Bengal and statutory</h2><p>Links to official government websites, opened in a new tab. You sign in with your own account on each site. This website never asks for, stores or sees your password, OTP or DSC PIN. MADIVA is not affiliated with these bodies; names belong to their respective owners.</p><h3>West Bengal and local services</h3><div class="qa-grid">'+RES_WB+'</div><h3>Statutory and central portals</h3><div class="qa-grid">'+RES_ST+'</div></div></section>'
+body=body.replace('<section class="sec" id="ai-tools">',GOVSEC+'<section class="sec" id="ai-tools">',1)
 faqld=json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQS]})
 write('resources.html',head('resources.html','Resources | MADIVA ARTHNITI ADVISORS LLP, Kolkata','Compliance calendar, GST, income tax and MCA resources, government portals and FAQs from MADIVA ARTHNITI ADVISORS LLP.','<script type="application/ld+json">%s</script>'%faqld)+header('resources.html')+body+footer())
 
