@@ -223,9 +223,7 @@ stats=''.join('<div><b>%s</b><span>%s</span><small>%s</small></div>'%s for s in 
 why=''.join('<li>%s</li>'%x for x in APART)
 steps=''.join('<div class="stp"><b>%02d</b><h4>%s</h4><p>%s</p></div>'%(i+1,a,b) for i,(a,b) in enumerate([('Understand','We listen to your business, your records and your deadlines.'),('Validate','We reconcile and resolve mismatches before anything is filed.'),('Prepare','Working papers and drafts with control checks.'),('Review','Partner review before it reaches you or the authorities.'),('File and track','Filing with proof, and a calendar for what comes next.')]))
 MOVED_HOME=(
- '<section class="sec"><div class="wrap two"><div class="why-i">%s</div><div><p class="eyebrow dk">Why choose MADIVA</p><h2>One firm. Every compliance. Partner-led.</h2><ul class="ticks">%s</ul><p><a class="btn gold" href="about.html#why">More about us</a></p></div></div></section>'
- '<section class="sec dark"><div class="wrap"><p class="eyebrow">How we work</p><h2>A method, not a rush</h2><div class="stps">%s</div></div></section>'
- '<section class="sec"><div class="wrap"><div class="sh"><div><p class="eyebrow dk">Insights</p><h2>Latest from our knowledge centre</h2></div><a class="btn navy sm" href="insights.html">All insights</a></div><div class="pgrid three">%s</div><p class="muted">General information only, reviewed on the date shown. Always check the current law.</p></div></section>')%(img('why',760,560,'Modern office'),why,steps,ins_cards)
+ '<section class="sec"><div class="wrap two"><div class="why-i">%s</div><div><p class="eyebrow dk">Why choose MADIVA</p><h2>One firm. Every compliance. Partner-led.</h2><ul class="ticks">%s</ul><p><a class="btn gold" href="about.html#why">More about us</a></p></div></div></section>')%(img('why',760,560,'Modern office'),why)
 body=('<main id="main"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">MADIVA ARTHNITI ADVISORS&trade; LLP: Strategic Financial Advisory, Regulatory Excellence, Business Growth</h1>'
  '%s</main>')%(cta('Book a consultation','Tell us what you need. We will tell you what is involved, in writing.'))
 import re as _re
