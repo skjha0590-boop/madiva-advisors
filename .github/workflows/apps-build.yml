@@ -42,7 +42,67 @@ jobs:
         run: npm install
       - working-directory: appsrc/windows
         run: npx electron-builder --win nsis --publish never
+      - name: Smoke test (launch app, confirm it loads madiva.in)
+        working-directory: appsrc/windows
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath "npx" -ArgumentList "electron . --remote-debugging-port=9222" -PassThru -WindowStyle Hidden
+          Start-Sleep -Seconds 40
+          $j = Invoke-RestMethod http://127.0.0.1:9222/json
+          $j | ConvertTo-Json -Depth 4 | Out-File smoke.json
+          Write-Host ($j | ConvertTo-Json -Depth 4)
+          if (-not ($j | Where-Object { $_.url -like 'https://madiva.in/*' -or $_.url -like '*offline*' })) { throw 'App window did not open' }
+          if (-not ($j | Where-Object { $_.url -like 'https://madiva.in/*' })) { throw 'App opened but did not reach madiva.in (offline page shown)' }
+          Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
       - uses: actions/upload-artifact@v4
         with:
           name: madiva-windows
-          path: appsrc/windows/dist/*.exe
+          path: |
+            appsrc/windows/dist/*.exe
+            appsrc/windows/smoke.json
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir appsrc && unzip -q apps-source/MADIVA_apps_phase1.zip -d appsrc
+      - uses: actions/setup-node@v4
+        with: {node-version: '20'}
+      - working-directory: appsrc/windows
+        run: |
+          cp ../store-assets/play-icon-512.png build/icon.png
+          npm install
+          npx electron-builder --mac dmg zip --publish never -c.mac.identity=null -c.mac.icon=build/icon.png -c.mac.category=public.app-category.business
+      - uses: actions/upload-artifact@v4
+        with:
+          name: madiva-mac-unsigned
+          path: |
+            appsrc/windows/dist/*.dmg
+            appsrc/windows/dist/*.zip
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '20'}
+      - name: Create iOS wrapper project (Capacitor)
+        run: |
+          mkdir ios-app && cd ios-app
+          npm init -y >/dev/null
+          npm i @capacitor/core @capacitor/cli @capacitor/ios
+          mkdir www && echo '<!doctype html><title>MADIVA</title>' > www/index.html
+          cat > capacitor.config.json <<'EOF'
+          {"appId":"in.madiva.app","appName":"MADIVA","webDir":"www","server":{"url":"https://madiva.in/index.html?source=ios","allowNavigation":["madiva.in"],"cleartext":false},"ios":{"contentInset":"always"}}
+          EOF
+          npx cap add ios
+          npx cap sync ios
+      - name: Build for iOS Simulator (no signing)
+        working-directory: ios-app/ios/App
+        run: |
+          xcodebuild -project App.xcodeproj -scheme App -sdk iphonesimulator -configuration Debug -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -40
+          ls build/Build/Products/Debug-iphonesimulator/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: madiva-ios-simulator-build
+          path: ios-app/ios/App/build/Build/Products/Debug-iphonesimulator/App.app
