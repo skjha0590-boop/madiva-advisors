@@ -7,18 +7,19 @@ var CK='mdv_rc_clicks',AU={central:'Central Government',state:'State Government'
 function clicks(){try{return JSON.parse(localStorage.getItem(CK)||'{}')||{};}catch(e){return{};}}
 function bump(u){try{var c=clicks();c[u]=(c[u]||0)+1;localStorage.setItem(CK,JSON.stringify(c));}catch(e){}}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function slug(n){return String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
 function okUrl(u){return /^https:\/\/[^\s]+$/i.test(u||'');}
 var st={q:'',dept:'',auth:'',view:''};
 var bar=root.querySelector('.rc-bar'),nav=root.querySelector('.rc-nav'),out=root.querySelector('.rc-out'),cnt=document.getElementById('rc-count');
-function card(r){var a=el('a','rc-c');a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';
+function card(r){var a=el('a','rc-c');a.href='resource-workspace.html?r='+slug(r.name);
  var t=el('div','rc-t'),ic=el('span','rc-ic');
  if(r.icon&&okUrl(r.icon)){var im=document.createElement('img');im.src=r.icon;im.alt='';im.loading='lazy';ic.appendChild(im);}else ic.textContent=(r.abbr||r.name.slice(0,2));
  t.appendChild(ic);t.appendChild(el('strong','',r.name));a.appendChild(t);a.appendChild(el('p','',r.desc||''));
  var m=el('div','rc-m');m.appendChild(el('span','rc-tag '+(r.gov?'gov':(r.auth==='private'?'pv':'')),r.gov?'Official Government Portal':(AU[r.auth]||'Resource')));
  if(r.auth==='private')m.appendChild(el('span','rc-tag pv','Private commercial platform'));
  if(r.verified&&r.lastVerified)m.appendChild(el('span','rc-tag ok','Verified '+r.lastVerified));
- a.appendChild(m);a.appendChild(el('span','rc-go','Visit Resource ↗'));
- var sr=el('span','sr',r.name+' (opens an external website in a new tab)');a.appendChild(sr);
+ a.appendChild(m);a.appendChild(el('span','rc-go','Open in MADIVA Workspace →'));
+ var sr=el('span','sr',r.name+' (opens in the MADIVA Resource Workspace)');a.appendChild(sr);
  a.addEventListener('click',function(){bump(r.url);});return a;}
 function match(r){var q=st.q.toLowerCase();
  if(st.dept&&r.dept!==st.dept)return false;if(st.auth&&r.auth!==st.auth)return false;
