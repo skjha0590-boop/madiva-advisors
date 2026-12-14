@@ -9,7 +9,8 @@ NAV = 'Corporate Governance & Compliance'
 TITLE = NAME + ' | MADIVA ARTHNITI ADVISORS LLP'
 DESC = 'Corporate governance and advisory, LLP formation, corporate secretarial compliance, ROC and MCA filings, director and DIN compliance and verified official MCA resources, from Kolkata.'
 SVC_BLURB = 'Corporate governance and advisory, LLP formation, ROC and MCA filings, director and DIN compliance and corporate secretarial support.'
-OLD_FILES = ['roc-mca-compliance.html', 'llp-incorporation.html', 'corporate-law.html', 'company-incorporation.html']
+OLD_FILES = ['roc-mca-compliance.html', 'llp-incorporation.html', 'corporate-law.html', 'company-incorporation.html', 'pan-tan-services.html']
+REDIRECT_TO = {'pan-tan-services.html': ('tds.html#div-F', 'TDS Compliance, Reconciliation & TRACES Intelligence Centre')}
 OLD_NAMES = ['Corporate Law and Regulatory Compliance', 'LLP Incorporation', 'ROC and MCA Compliance']
 MCA_PROSE = 'MCA and ROC'   # prose
 MCA_SHORT = 'MCA / ROC'     # compact chips and tags
@@ -79,12 +80,12 @@ TL = dict(
  traces='https://traces.tdscpc.gov.in/', efile='https://www.incometax.gov.in/iec/foportal/', tin='https://tinpan.proteantech.in/',
  oltas='https://tin.tin.proteantech.in/oltas/index.html', rpu='https://tinpan.proteantech.in/services/etds-etcs', tan='https://tinpan.proteantech.in/services/tan/tan-downloads',
  act=IT+'income-tax-act-202511', act61=IT+'income-tax-act', rules=IT+'income-tax-rule-2026', rules61=IT+'income-tax-rules',
- notif=IT+'notifications', circ=IT+'circulars', cal=IT+'tax-calendar', info=IT+'tax-information-services', help='https://www.incometax.gov.in/iec/foportal/help', utiitsl='https://www.pan.utiitsl.com/', pantan='pan-tan-services.html')
+ notif=IT+'notifications', circ=IT+'circulars', cal=IT+'tax-calendar', info=IT+'tax-information-services', help='https://www.incometax.gov.in/iec/foportal/help', utiitsl='https://www.pan.utiitsl.com/', pantan='https://tinpan.proteantech.in/')
 TL_LABEL = dict(traces='TRACES', efile='Income Tax e-Filing', tin='Protean TIN', oltas='OLTAS challan status', rpu='e-TDS/TCS RPU (Protean)', tan='TAN downloads (Protean)',
  act='Income-tax Act, 2025', act61='Income-tax Act, 1961', rules='Income-tax Rules, 2026', rules61='Income-tax Rules, 1962', notif='CBDT notifications', circ='CBDT circulars',
- cal='Tax calendar', info='Tax information services', help='e-Filing help', cc='MADIVA Compliance Centre', ct='Contact us', utiitsl='UTIITSL PAN portal', pantan='MADIVA PAN and TAN page')
+ cal='Tax calendar', info='Tax information services', help='e-Filing help', cc='MADIVA Compliance Centre', ct='Contact us', utiitsl='UTIITSL PAN portal', pantan='Protean PAN and TAN portal')
 TL_URL = dict(TL); TL_URL['cc'] = 'services.html#compliance-centre'; TL_URL['ct'] = 'contact.html#enquiry'
-TL_INTERNAL = ('cc', 'ct', 'pantan')
+TL_INTERNAL = ('cc', 'ct')
 TDS_DIVISIONS = [
  ('A', 'TDS and TCS Compliance Administration', 'scale', 'Preparation and filing of deduction and collection statements, with challan and TAN checks.', [
   ('TDS Return Preparation and Filing', 'rpu'), ('TCS Return Preparation and Filing', 'rpu'), ('Quarterly Return Compliance', 'cal'), ('Challan Identification and Verification', 'oltas'),

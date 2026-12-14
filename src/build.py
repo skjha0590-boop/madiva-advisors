@@ -322,12 +322,19 @@ def reg_body(fn,p,side):
       '<aside><div class="side"><h4>Our services</h4><ul>%s</ul></div><div class="side gold-b"><h4>Need help?</h4><p>Message us your question.</p><a class="btn gold sm" href="%s" target="_blank" rel="noopener">WhatsApp</a> <a class="btn ghost-d sm" href="tel:+91%s">Call</a> <a class="btn navy sm" href="contact.html#enquiry">Enquiry form</a></div></aside></div></section>%s</main>')%(
       ''.join('<p>%s</p>'%x for x in p['defn']),L(p['elig']),L(p['benefits']),ex,kd,L(p['docs']),''.join('<li>%s</li>'%x for x in p['steps']),p['govfee'],PROF_FEE,L(p['laws']),srcs,ASOF,COMMON_NOTE,fq,side,WA,C['phone'],cta())
 for fn,p in ALLSVC.items():
+    if fn in SCFG.OLD_FILES:
+        _dst,_nm=SCFG.REDIRECT_TO.get(fn,(SCFG.FILE,SCFG.NAME))
+        open(os.path.join(OUT,fn),'w',encoding='utf-8').write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="%s/%s"><meta http-equiv="refresh" content="0; url=%s"><script>location.replace(%s)</script></head><body><p>This page has moved to <a href="%s">%s</a>.</p></body></html>'%(e(_nm),SITE_URL,_dst,_dst,json.dumps(_dst),_dst,e(_nm)))
+        continue
     if 'handles' not in p:
         side=''.join('<li><a href="%s"%s>%s</a></li>'%(f,' class="on"' if f==fn else '',l) for f,l,k,s in SERVICE_AZ)
         faqld=json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in p['faq']]})
         svcld=json.dumps({"@context":"https://schema.org","@type":"Service","name":p['h1'],"description":p['desc'],"serviceType":p['nav'],"provider":{"@type":"ProfessionalService","name":"MADIVA ARTHNITI ADVISORS","url":SITE_URL+"/"},"areaServed":"India"})
         kwm='<meta name="keywords" content="%s">'%e(p['kw'])
-        write(fn,head(fn,p['title'],p['desc'],kwm+'<script type="application/ld+json">%s</script><script type="application/ld+json">%s</script>'%(svcld,faqld))+header(fn)+reg_body(fn,p,side)+footer())
+        _rb=reg_body(fn,p,side)
+        if fn=='payroll-professional-tax.html':
+            import social_center; _rb=social_center.inject(_rb,e)
+        write(fn,head(fn,p['title'],p['desc'],kwm+'<script type="application/ld+json">%s</script><script type="application/ld+json">%s</script>'%(svcld,faqld))+header(fn)+_rb+footer())
         continue
     hs=hcards(p['handles']); ds=''.join('<li>%s</li>'%x for x in p['docs'])
     fq=''.join('<details><summary>%s</summary><p>%s</p></details>'%(q,a) for q,a in p['faq'])
@@ -338,9 +345,6 @@ for fn,p in ALLSVC.items():
     body=hero(p['h1'],p['intro'],'<a href="services.html">Services</a> / '+p['nav'],k)+('<main id="main"><section class="sec"><div class="wrap layout"><div><h2>What we handle</h2><div class="hgrid">%s</div><h2>Business challenges we address</h2><div class="hgrid">%s</div><h2>Our service approach</h2><ol class="steps"><li><b>Understand</b> your facts, records and deadlines.</li><li><b>Validate</b> data and resolve mismatches before filing.</li><li><b>Prepare and review</b> with a partner maker-checker process.</li><li><b>File and track</b> with proof, and plan what comes next.</li></ol>'
       '<h2>Documents usually needed</h2><ul class="ticks">%s</ul><p class="muted">Compliance note: law, forms and due dates change. We apply the provisions relevant to the period concerned and confirm current requirements before every filing. We do not guarantee tax savings, approvals or outcomes.</p><h2>Common questions</h2>%s</div>'
       '<aside><div class="side"><h4>Our services</h4><ul>%s</ul></div><div class="side gold-b"><h4>Need help?</h4><p>Message us your question.</p><a class="btn gold sm" href="%s" target="_blank" rel="noopener">WhatsApp</a> <a class="btn ghost-d sm" href="tel:+91%s">Call</a> <a class="btn navy sm" href="contact.html#enquiry">Enquiry form</a></div></aside></div></section>%s</main>')%(hs,hcards(chall),ds,fq,side,WA,C['phone'],cta())
-    if fn in SCFG.OLD_FILES:
-        open(os.path.join(OUT,fn),'w',encoding='utf-8').write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="%s/%s"><meta http-equiv="refresh" content="0; url=%s"><script>location.replace(%s)</script></head><body><p>This page has moved to <a href="%s">%s</a>.</p></body></html>'%(e(SCFG.NAME),SITE_URL,SCFG.FILE,SCFG.FILE,json.dumps(SCFG.FILE),SCFG.FILE,e(SCFG.NAME)))
-        continue
     if fn==SCFG.TDS_FILE:
         import tds_center
         write(fn,head(fn,SCFG.TDS_TITLE,SCFG.TDS_DESC,'')+header(fn)+'<main id="main">'+tds_center.build(e)+'</main>'+cta()+footer())
@@ -412,8 +416,7 @@ RES_ST=''.join(_pc(*x) for x in [
  ('GST Portal','Registration, returns, payments and notices','https://www.gst.gov.in/','GS'),
  ('TRACES','TDS and TCS services','https://traces.tdscpc.gov.in/','TR'),
  ('MCA','Company and LLP filings and records','https://www.mca.gov.in/content/mca/global/en/home.html','MC'),
- ('EPFO','Employees Provident Fund Organisation','https://www.epfindia.gov.in/','EP'),
- ('ESIC','Employees State Insurance Corporation','https://www.esic.gov.in/','ES'),
+ ('EPFO and ESIC (official resources)','Provident fund and employee insurance portals: see the section on the Payroll, PF, ESI and Professional Tax page','payroll-professional-tax.html#social-security','PF'),
  ('GeM','Government e-Marketplace','https://gem.gov.in/','GM')])
 RES_BK=''.join(_pc(*x) for x in [
  ('HDFC Bank','Official website and net banking','https://www.hdfcbank.com/','HD'),
