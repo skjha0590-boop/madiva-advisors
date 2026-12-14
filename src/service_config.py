@@ -64,3 +64,54 @@ OFFICIAL = [
  ('Public Documents', 'pub', 'doc', 'Sign-in required'),
  ('MCA Helpdesk', 'help', 'help', 'Help and FAQs'),
 ]
+
+# ---------------- TDS / TRACES module (tds.html; URL unchanged) ----------------
+TDS_NAME = 'TDS Compliance, Reconciliation & TRACES Intelligence Centre'
+TDS_SHORT = 'TDS Compliance & Regulatory Intelligence'
+TDS_SUB = 'TDS Administration | Tax Credit Reconciliation | Return Compliance | Correction Management | Regulatory Resources'
+TDS_FILE = 'tds.html'
+TDS_NAV = 'TDS & TRACES'
+TDS_TITLE = TDS_NAME + ' | MADIVA ARTHNITI ADVISORS LLP'
+TDS_DESC = 'TDS and TCS return compliance, challan and Form 26AS reconciliation, correction management and verified official TRACES, e-Filing, Protean and OLTAS resources, from Kolkata.'
+TDS_BLURB = 'TDS and TCS returns, tax credit reconciliation, TRACES administration, correction management and regulatory resources.'
+# stored service key TDS_TCS and category 'TDS/TCS' are unchanged; display labels only
+PORTAL_SERVICE_LABELS['TDS_TCS'] = TDS_NAME
+IT = 'https://www.incometaxindia.gov.in/'
+TL = dict(
+ traces='https://traces.tdscpc.gov.in/', efile='https://www.incometax.gov.in/iec/foportal/', tin='https://tinpan.proteantech.in/',
+ oltas='https://tin.tin.proteantech.in/oltas/index.html', rpu='https://tinpan.proteantech.in/services/etds-etcs', tan='https://tinpan.proteantech.in/services/tan/tan-downloads',
+ act=IT+'income-tax-act-202511', act61=IT+'income-tax-act', rules=IT+'income-tax-rule-2026', rules61=IT+'income-tax-rules',
+ notif=IT+'notifications', circ=IT+'circulars', cal=IT+'tax-calendar', info=IT+'tax-information-services', help='https://www.incometax.gov.in/iec/foportal/help')
+TL_LABEL = dict(traces='TRACES', efile='Income Tax e-Filing', tin='Protean TIN', oltas='OLTAS challan status', rpu='e-TDS/TCS RPU (Protean)', tan='TAN downloads (Protean)',
+ act='Income-tax Act, 2025', act61='Income-tax Act, 1961', rules='Income-tax Rules, 2026', rules61='Income-tax Rules, 1962', notif='CBDT notifications', circ='CBDT circulars',
+ cal='Tax calendar', info='Tax information services', help='e-Filing help', cc='MADIVA Compliance Centre', ct='Contact us')
+TL_URL = dict(TL); TL_URL['cc'] = 'services.html#compliance-centre'; TL_URL['ct'] = 'contact.html#enquiry'
+TDS_DIVISIONS = [
+ ('A', 'TDS and TCS Compliance Administration', 'scale', 'Preparation and filing of deduction and collection statements, with challan and TAN checks.', [
+  ('TDS Return Preparation and Filing', 'rpu'), ('TCS Return Preparation and Filing', 'rpu'), ('Quarterly Return Compliance', 'cal'), ('Challan Identification and Verification', 'oltas'),
+  ('TDS/TCS Payment Reconciliation', None), ('TAN Administration', 'tan'), ('Deductor Compliance Monitoring', 'cc')]),
+ ('B', 'TRACES Portal Administration', 'portal', 'Services on the TRACES portal for deductors and taxpayers. Sign-in on TRACES is with your own credentials.', [
+  ('Deductor Portal Services', 'traces'), ('Taxpayer Portal Services', 'traces'), ('Form 16 and Form 16A Downloads', 'traces'), ('Form 16B, 16C and 16D Resources', 'traces'),
+  ('Form 26AS Verification', 'efile'), ('TDS Certificate Management', 'traces'), ('Justification Report Downloads', 'traces'), ('Conso File Downloads', 'traces'),
+  ('Challan Status Verification', 'oltas'), ('Online Correction Facilities', 'traces')]),
+ ('C', 'TDS Reconciliation and Correction Management', 'ret', 'Matching books, challans and credit data, and preparing corrections.', [
+  ('TDS Ledger Reconciliation', None), ('Challan and OLTAS Reconciliation', 'oltas'), ('Form 26AS Reconciliation', 'efile'), ('AIS and TIS Information Review', 'efile'),
+  ('Short Deduction Identification', None), ('Interest and Late Fee Analysis', None), ('PAN and TAN Mismatch Identification', None), ('Challan Mismatch Identification', None),
+  ('TDS Return Error Analysis', None), ('Correction Statement Preparation', 'traces'), ('Default Resolution and Compliance Review', 'traces')]),
+ ('D', 'TDS Regulatory and Statutory Intelligence', 'book', 'Law, rules and notifications from the Income Tax Department. Rates, thresholds and dates depend on the period and are confirmed at source.', [
+  ('Income-tax Act and TDS Provisions', 'act'), ('TDS and TCS Rules', 'rules'), ('CBDT Notifications and Circulars', 'notif'), ('Applicable TDS Rate Reference', 'info'),
+  ('Deduction and Collection Thresholds', 'info'), ('TDS Deposit Due Dates', 'cal'), ('Quarterly Return Due Dates', 'cal'), ('TDS Certificate Issuance Timelines', 'cal'), ('Regulatory Amendments and Updates', 'notif')]),
+ ('E', 'Grievance and Compliance Resolution', 'help', 'Help with grievances, notices and demands arising from TDS and TCS filings.', [
+  ('TRACES Grievance Management', 'traces'), ('TDS CPC Communication', 'traces'), ('Default and Demand Resolution', 'traces'), ('Deductor Account Assistance', 'traces'),
+  ('Taxpayer Credit-Related Assistance', 'efile'), ('Compliance Status Monitoring', 'cc')]),
+]
+TDS_OFFICIAL = [
+ ('TRACES', 'traces', 'portal', 'TDS Reconciliation Analysis and Correction Enabling System'),
+ ('Income Tax e-Filing', 'efile', 'portal', 'Income Tax Department e-Filing portal'),
+ ('Protean TIN Services', 'tin', 'doc', 'TIN, TAN and e-TDS/TCS services'),
+ ('OLTAS Challan Status', 'oltas', 'track', 'Challan status inquiry'),
+ ('CBDT Notifications', 'notif', 'bell', 'Income Tax Department notifications'),
+ ('CBDT Circulars', 'circ', 'bell', 'Income Tax Department circulars'),
+ ('Income-tax Act, 2025', 'act', 'book', 'In force from 1 April 2026'),
+ ('Income-tax Act, 1961 and Rules', 'act61', 'book', 'For periods before 1 April 2026'),
+]

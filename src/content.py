@@ -28,7 +28,7 @@ ICONS = {
 SERVICES = [  # (title, short, icon, page)
  ('GST Registration and Returns','New registration, amendments, monthly and quarterly returns, reconciliations and notice replies.','gst','gst-consultancy.html'),
  ('Income Tax Return Filing','Returns for individuals, firms, LLPs and companies, with advance tax and notice support.','tax','income-tax.html'),
- ('TDS / TCS Compliance','Deduction and collection statements, TAN work, challan checks and certificates.','tds','tds.html'),
+ ('TDS Compliance, Reconciliation & TRACES Intelligence Centre','TDS and TCS returns, tax credit reconciliation, TRACES administration and correction management.','tds','tds.html'),
  ('Accounting and Bookkeeping','Day-to-day books, reconciliations, accounts reports and organised records kept ready for GST, tax and audit.','acc','accounting-bookkeeping.html'),
  ('Financial Statements','Balance sheet, profit and loss and notes prepared in the format that suits your entity.','fs','audit-financial-reporting.html'),
  ('Statutory and Tax Audit Support','Schedules, reconciliations and working papers prepared for the auditor.','aud','audit-financial-reporting.html'),
