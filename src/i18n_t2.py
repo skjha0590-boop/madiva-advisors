@@ -25,4 +25,7 @@ ROWS2=[
 ("Intelligence in Finance.","वित्त में बुद्धिमत्ता।","অর্থে বুদ্ধিমত্তা।"),
 ("Excellence in Business.","व्यवसाय में उत्कृष्टता।","ব্যবসায় উৎকর্ষ।"),
 ("MADIVA ARTHNITI ADVISORS™ LLP: Intelligence in Finance. Excellence in Business.","MADIVA ARTHNITI ADVISORS™ LLP: वित्त में बुद्धिमत्ता। व्यवसाय में उत्कृष्टता।","MADIVA ARTHNITI ADVISORS™ LLP: অর্থে বুদ্ধিমত্তা। ব্যবসায় উৎকর্ষ।"),
+("Trust","विश्वास","বিশ্বাস"),
+("Precision","सटीकता","নির্ভুলতা"),
+("Excellence","उत्कृष्टता","উৎকর্ষ"),
 ]
