@@ -304,6 +304,8 @@ import ccpanel as _ccpn
 def _ccp_html():
     return ('<link rel="stylesheet" href="assets/ccpop.css?v=20261226"><button type="button" class="sxp-open ccp-open" id="ccp-open" aria-haspopup="dialog" aria-expanded="false" aria-controls="ccp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Compliance Centre</button><div class="sxp ccp" id="ccp" role="dialog" aria-modal="true" aria-label="MADIVA Compliance Centre" hidden><div class="sxp-in ccp-in"><button type="button" class="sxp-x" aria-label="Close Compliance Centre">&times;</button>'+_ccpn.panel()+'</div></div><script src="assets/ccpop.js?v=20261226" defer></script>')
 body=body.replace('</main>','<button type="button" class="sxp-open" id="sxp-open" aria-haspopup="dialog" aria-expanded="false" aria-controls="sxp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Professional Expertise</button><div class="sxp" id="sxp" role="dialog" aria-modal="true" aria-label="MADIVA Professional Expertise" hidden><div class="sxp-in"><button type="button" class="sxp-x" aria-label="Close Professional Expertise">&times;</button>'+_sx.panel()+'</div></div><script src="assets/expertise-popup.js?v=20261226" defer></script>'+_ccp_html()+'</main>',1)
+import promo as _promo
+body=body.replace('</main>',_promo.html()+'</main>',1)
 write('index.html',head('index.html',t,d)+header('index.html')+body+footer())
 
 # ---------------- ABOUT ----------------
@@ -836,6 +838,7 @@ open(os.path.join(OUT,'assets','resource-workspace.js'),'w').write(RW_JS)
 page('resource-workspace.html','Resource Workspace | MADIVA ARTHNITI ADVISORS LLP','Open official government portals and professional resources inside the MADIVA Resource Workspace, with a secure link to the official website.','resource-workspace.html',
  '<link rel="stylesheet" href="assets/resource-workspace.css?v=20261227"><meta name="robots" content="noindex">'+RW_BODY+'<script src="assets/resource-data.js?v=20261223"></script><script src="assets/resource-embed.js?v=20261227"></script><script src="assets/resource-workspace.js?v=20261227"></script>')
 
+open(os.path.join(OUT,'assets','promo.css'),'w').write(_promo.CSS);open(os.path.join(OUT,'assets','promo.js'),'w').write(_promo.JS)
 open(os.path.join(OUT,'assets','mdv-ui.css'),'w').write(MDV_CSS);open(os.path.join(OUT,'assets','mdv-ui.js'),'w').write(MDV_JS)
 print('built',len(ALLPAGES),'pages')
 # rebuild4 1797250621
