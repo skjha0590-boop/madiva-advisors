@@ -44,3 +44,10 @@
 .hs-dots button[aria-current="true"]{background:#DDB760}
 @media(max-width:700px){.hs-in{flex-wrap:wrap;gap:8px}.hs-tx{flex:1 0 100%;order:3;font-size:.88rem}.hs-dots{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){.hs-l,.nt-track{transition:none}}
+/* Automated ticker: priority chip, meta line, red urgent state */
+.nt-pr{flex:0 0 auto;margin-right:8px;border-radius:999px;padding:2px 9px;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#B8892B;color:#0A1830}
+.nt-pr.u{background:#E5252B;color:#fff}.nt-pr.i{background:#DDB760;color:#0A1830}.nt-pr.w{background:#5B6B86;color:#fff}
+.nt-meta{flex:0 0 auto;margin-left:10px;font-size:.74rem;color:#C9D3E6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34%}
+.nt-bar.urg{background:#7A0F14;border-bottom-color:#E5252B}.nt-bar.urg .nt-meta{color:#FFD9DA}.nt-bar.urg .nt-ar{border-color:#FFB3B5;color:#FFD9DA}
+.nt-bar{transition:background .4s ease}
+@media(max-width:700px){.nt-meta{display:none}.nt-pr{font-size:.6rem;padding:2px 7px}}

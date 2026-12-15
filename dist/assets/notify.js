@@ -33,21 +33,44 @@ function boot(D){
  ticker(nextOne);bell(upcoming,overdue,ups);if(/(^|\/)(index\.html)?$/.test(location.pathname))slider();}
 /* ---- Ticker: one message at a time, every 10 s ---- */
 function ticker(nx){var hd=document.querySelector('header.hd');if(!hd||document.querySelector('.nt-bar'))return;
- var M=[['Important Income Tax Return Filing Deadlines: Check Applicable Due Dates.','income-tax.html'],['GST Return Filing: Review Upcoming GSTR-1 and GSTR-3B Deadlines.','gst-consultancy.html'],['ROC & MCA Annual Compliance: Check Upcoming Statutory Filing Obligations.','corporate-governance-compliance.html'],['West Bengal Professional Tax: Review Applicable Payment and Return Deadlines.','west-bengal-taxation.html'],['EPFO Monthly ECR: Complete Applicable PF Contribution Compliance.','payroll-professional-tax.html#social-security'],['ESIC Monthly Contributions: Review Applicable Payment Deadlines.','payroll-professional-tax.html#social-security'],['Important Government Notifications: Explore the Latest Regulatory Updates.','news.html']];
- (window.MC_DATA&&MC_DATA.updates||[]).slice().sort(function(a,b){return a.d<b.d?1:-1;}).slice(0,2).forEach(function(u){M.push([u.t+' ('+(u.src||'Official source')+', '+fmt(iso(u.d))+')',u.url||'news.html']);});
- if(nx)M.unshift(['Next verified due date: '+nx.r.n+' ('+nx.per+') on '+fmt(nx.t)+(nx.dl===0?', due today.':', in '+nx.dl+' day'+(nx.dl===1?'':'s')+'.'),'services.html#compliance-centre']);
+ var BASE=[['Important Income Tax Return Filing Deadlines: Check Applicable Due Dates.','income-tax.html'],['GST Return Filing: Review Upcoming GSTR-1 and GSTR-3B Deadlines.','gst-consultancy.html'],['ROC & MCA Annual Compliance: Check Upcoming Statutory Filing Obligations.','corporate-governance-compliance.html'],['West Bengal Professional Tax: Review Applicable Payment and Return Deadlines.','west-bengal-taxation.html'],['EPFO Monthly ECR: Complete Applicable PF Contribution Compliance.','payroll-professional-tax.html#social-security'],['ESIC Monthly Contributions: Review Applicable Payment Deadlines.','payroll-professional-tax.html#social-security'],['Important Government Notifications: Explore the Latest Regulatory Updates.','news.html']].map(function(m){return{t:m[0],h:m[1],p:'n'};});
+ var CURATED=[];(window.MC_DATA&&MC_DATA.updates||[]).slice().sort(function(a,b){return a.d<b.d?1:-1;}).slice(0,2).forEach(function(u){CURATED.push({t:u.t,h:u.url||'news.html',p:'i',meta:(u.src||'Official source')+' · '+fmt(iso(u.d))});});
+ var DLM=null;if(nx){var urg=nx.dl<=3;DLM={t:'Next verified due date: '+nx.r.n+' ('+nx.per+') on '+fmt(nx.t)+(nx.dl===0?', due today.':', in '+nx.dl+' day'+(nx.dl===1?'':'s')+'.'),h:'services.html#compliance-centre',p:urg?'u':'i',meta:'Statutory deadline · '+(CAT[nx.r.c]||nx.r.c)};}
+ var FEED=[],WARN=null,M=[];
+ function build(){var seen={},out=[];function add(m){var k=m.t.toLowerCase().replace(/\W+/g,'');if(seen[k])return;seen[k]=1;out.push(m);}
+  var live=FEED.slice().sort(function(a,b){var o={u:0,i:1,n:2};return o[a.p]-o[b.p];});
+  if(DLM&&DLM.p==='u')add(DLM);live.filter(function(m){return m.p==='u';}).forEach(add);
+  if(WARN)add(WARN);
+  if(DLM&&DLM.p!=='u')add(DLM);live.filter(function(m){return m.p!=='u';}).forEach(add);
+  CURATED.forEach(add);BASE.forEach(add);return out;}
  var bar=el('div','nt-bar');bar.setAttribute('role','region');bar.setAttribute('aria-label','Compliance announcements');var inn=el('div','nt-in');
- var pv=el('button','nt-ar','\u2039'),nx2=el('button','nt-ar','\u203a'),ps=el('button','nt-ar nt-ps','\u275a\u275a'),ic=el('span','nt-ic');pv.type=nx2.type=ps.type='button';
+ var pv=el('button','nt-ar','‹'),nx2=el('button','nt-ar','›'),ps=el('button','nt-ar nt-ps','❚❚'),ic=el('span','nt-ic');pv.type=nx2.type=ps.type='button';
  pv.setAttribute('aria-label','Previous announcement');nx2.setAttribute('aria-label','Next announcement');ps.setAttribute('aria-label','Pause announcements');
  ic.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>';
  var win=el('div','nt-win'),tr=el('div','nt-track');
- M.forEach(function(m){var it=el('div','nt-it'),a=el('a',null,m[0]);a.href=m[1];if(/^https?:/.test(m[1])){a.target='_blank';a.rel='noopener noreferrer';}it.appendChild(a);tr.appendChild(it);});
+ var PL={u:'Urgent',i:'Important',w:'Status'};
+ function paint(){M=build();tr.textContent='';M.forEach(function(m){var it=el('div','nt-it');if(m.p!=='n'){var c=el('span','nt-pr '+m.p,PL[m.p]||'');it.appendChild(c);}
+  var a=el('a',null,m.t);a.href=m.h;if(/^https?:/.test(m.h)){a.target='_blank';a.rel='noopener noreferrer';}it.appendChild(a);if(m.meta)it.appendChild(el('span','nt-meta',m.meta));tr.appendChild(it);});}
+ paint();
  win.appendChild(tr);inn.appendChild(pv);inn.appendChild(ic);inn.appendChild(win);inn.appendChild(ps);inn.appendChild(nx2);bar.appendChild(inn);hd.parentNode.insertBefore(bar,hd.nextSibling);
- var i=0,hov=false,manual=false;function go(n){i=(n+M.length)%M.length;tr.style.transform='translateX(-'+(i*100)+'%)';}
+ var i=0,hov=false,manual=false;function go(n){i=(n+M.length)%M.length;tr.style.transform='translateX(-'+(i*100)+'%)';bar.classList.toggle('urg',!!M[i]&&M[i].p==='u');}
+ go(0);
  pv.addEventListener('click',function(){go(i-1);});nx2.addEventListener('click',function(){go(i+1);});
- ps.addEventListener('click',function(){manual=!manual;ps.textContent=manual?'\u25b6':'\u275a\u275a';ps.setAttribute('aria-label',manual?'Resume announcements':'Pause announcements');});
+ ps.addEventListener('click',function(){manual=!manual;ps.textContent=manual?'▶':'❚❚';ps.setAttribute('aria-label',manual?'Resume announcements':'Pause announcements');});
  bar.addEventListener('mouseenter',function(){hov=true;});bar.addEventListener('mouseleave',function(){hov=false;});bar.addEventListener('focusin',function(){hov=true;});bar.addEventListener('focusout',function(){hov=false;});
- setInterval(function(){if(!hov&&!manual&&!document.hidden)go(i+1);},10000);}
+ setInterval(function(){if(!hov&&!manual&&!document.hidden)go(i+1);},10000);
+ /* ---- Automated official feed (data/ticker-feed.json, written by the scheduled collector). Nothing is shown unless it was read from an official source. ---- */
+ function jget(u){var ac=window.AbortController?new AbortController():null,t=setTimeout(function(){if(ac)ac.abort();},6000);return fetch(u,{cache:'no-cache',signal:ac?ac.signal:undefined}).then(function(r){clearTimeout(t);if(!r.ok)throw 0;return r.json();});}
+ var q='?t='+Math.floor(Date.now()/600000);
+ Promise.all([jget('assets/ticker-feed.json'+q).catch(function(){return null;}),jget('assets/ticker-status.json'+q).catch(function(){return null;})]).then(function(r){
+  var f=r[0],st=r[1],now=Date.now(),sd=function(s){var d=new Date(s);return isNaN(d)?null:d;};
+  var ls=st&&st.last_success?sd(st.last_success):null,age=ls?(now-ls)/3600000:null;
+  FEED=((f&&f.items)||[]).filter(function(x){return x&&x.official&&x.title&&/^https?:\/\//.test(x.link||'')&&(!x.expires||sd(x.expires+'T23:59:59+05:30')>=now);}).slice(0,12).map(function(x){
+   var dd=x.published||x.first_seen,m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(dd||'');
+   return{t:x.title,h:x.link,p:x.priority==='Urgent'?'u':x.priority==='Important'?'i':'n',meta:x.category+' · '+(m?fmt(Date.UTC(+m[1],+m[2]-1,+m[3]))+(x.published?'':' (first seen)'):'')+' · '+(x.authority||x.source)};});
+  if(!st){}else if(!ls)WARN={t:'Live regulatory feed is being connected. Only MADIVA’s verified statutory due dates are shown; no unverified news is displayed.',h:'news.html',p:'w'};
+  else if(age>36)WARN={t:'Live update could not be refreshed. Last successful update: '+fmt(Date.UTC(ls.getUTCFullYear(),ls.getUTCMonth(),ls.getUTCDate()))+'.',h:'news.html',p:'w'};
+  paint();go(0);});}
 /* ---- Bell ---- */
 function store(){try{return JSON.parse(localStorage.getItem('mdv_nt_read')||'[]');}catch(e){return[];}}
 function save(a){try{localStorage.setItem('mdv_nt_read',JSON.stringify(a.slice(-300)));}catch(e){}}
