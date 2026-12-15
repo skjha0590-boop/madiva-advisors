@@ -33,8 +33,8 @@ function render(){
 function card(a){
  var c=el('article','al-c '+(a.pri==='Urgent'?'urg':a.pri==='Important'?'imp':''));c.setAttribute('role',a.pri==='Urgent'?'alert':'region');
  c.appendChild(icon());
- var m=el('div'),h=el('div','al-h');h.appendChild(el('span','al-b',a.pri));h.appendChild(el('span','al-k',a.cat));h.appendChild(el('span','al-t',a.title));m.appendChild(h);
- m.appendChild(el('p','al-s',a.sum));m.appendChild(el('div','al-d','Published '+fmtD(a.date)+(a.exp?' · Valid until '+fmtD(a.exp):'')));
+ var m=el('div','al-m'),h=el('div','al-h');h.appendChild(el('span','al-b',a.pri));h.appendChild(el('span','al-k',a.cat));h.appendChild(el('span','al-t',a.title));m.appendChild(h);
+ var ln1=el('div','al-l'),dtx='Published '+fmtD(a.date)+(a.exp?' · Valid until '+fmtD(a.exp):'');ln1.appendChild(el('span','al-s',a.sum));ln1.appendChild(el('span','al-d',dtx));ln1.title=a.sum+' — '+dtx;m.appendChild(ln1);
  var x=el('div','al-x');if(a.det)x.appendChild(el('p',null,a.det));
  if(okUrl(a.url)){var ln=el('a',null,'Official source →');ln.href=a.url;ln.target='_blank';ln.rel='noopener noreferrer';x.appendChild(ln);}
  else if(a.url){var ln2=el('a',null,'Open related page →');ln2.href=a.url;x.appendChild(ln2);}
