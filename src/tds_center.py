@@ -15,8 +15,8 @@ def build(e):
     tiles = ''.join('<a href="#div-%s"><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg><b>%s</b><span>%s</span></a>' % (k, G.IC[i], e(t), e(s)) for k, t, i, s in [
         ('A', 'TDS Return Compliance', 'doc', 'Quarterly statements and statutory filing'), ('C', 'Tax Credit Reconciliation', 'ret', 'Challan, 26AS and ledger reconciliation'),
         ('C', 'Correction and Default Resolution', 'track', 'Justification reports and correction statements'), ('B', 'TRACES Administration', 'scale', 'Deductor and taxpayer portal resources')])
-    card = ('<div class="cg-card"><div class="hd"><small>MADIVA ARTHNITI ADVISORS LLP</small><h3>%s</h3><p>TRACES Administration &middot; Tax Credit Reconciliation &middot; Return Compliance &middot; Correction Management</p></div>'
-            '<div class="cg-tiles">%s</div><div class="cg-ft"><b>Official TRACES Portal</b> <span class="cg-pill" style="float:right">Government Resource</span><br>Centralised access to TDS/TCS administration and tax credit resources.<br><a href="%s" target="_blank" rel="noopener noreferrer">Access Official TRACES Portal %s</a></div></div>') % (
+    card = ('<div class="cg-card"><div class="hd"><small>MADIVA ARTHNITI ADVISORS LLP</small><h3>%s</h3><p>TRACES Administration &middot; Tax Credit Reconciliation &middot; Return Compliance &middot; Correction Management</p><span class="cg-pill">TDS &amp; TCS Professional Services</span></div>'
+            '<div class="cg-tiles">%s</div><div class="cg-ft"><b>Official TRACES Portal</b><br>Centralised access to TDS/TCS administration and tax credit resources.<br>Official source: <a href="%s" target="_blank" rel="noopener noreferrer">Access Official TRACES Portal %s</a></div></div>') % (
             e('TDS Compliance & Regulatory Intelligence'), tiles, S.TL['traces'], '&#8599;')
     n = sum(len(d[4]) for d in S.TDS_DIVISIONS)
     hero = ('<section class="gc-hero"><div class="wrap cg-hero2"><div><p class="gc-crumb"><a href="index.html">Home</a> / <a href="services.html">Services</a> / TDS and TRACES</p>'

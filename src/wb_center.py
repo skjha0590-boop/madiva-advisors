@@ -34,8 +34,8 @@ def build(e):
     tiles = ''.join('<a href="#div-%s"><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg><b>%s</b><span>%s</span></a>' % (k, G.IC[i], e(t), e(s)) for k, t, i, s in [
         ('A', 'Professional Tax', 'scale', 'Enrolment, deduction, payment and return'), ('B', 'State GST', 'ret', 'SGST compliance and State notifications'),
         ('C', 'Legacy Commercial Taxes', 'book', 'VAT, CST and related legacy matters'), ('D', 'Government Revenue', 'pay', 'GRIPS payments and challans')])
-    card = ('<div class="cg-card"><div class="hd"><small>MADIVA ARTHNITI ADVISORS LLP</small><h3>%s</h3><p>Professional Tax &middot; State GST &middot; Commercial Taxes &middot; Government Revenue</p></div>'
-            '<div class="cg-tiles">%s</div><div class="cg-ft"><b>Official West Bengal Government Resources</b> <span class="cg-pill" style="float:right">Government Resource</span><br>Quick access to State tax and revenue portals.<br><a href="#official">View Official Resources %s</a></div></div>') % (e('West Bengal State Tax Regulatory Intelligence'), tiles, '&#8595;')
+    card = ('<div class="cg-card"><div class="hd"><small>MADIVA ARTHNITI ADVISORS LLP</small><h3>%s</h3><p>Professional Tax &middot; State GST &middot; Commercial Taxes &middot; Government Revenue</p><span class="cg-pill">State Tax Professional Services</span></div>'
+            '<div class="cg-tiles">%s</div><div class="cg-ft"><b>Official West Bengal Government Resources</b><br>Quick access to State tax and revenue portals.<br>Official source: <a href="#official">View Official Resources %s</a></div></div>') % (e('West Bengal State Tax Regulatory Intelligence'), tiles, '&#8595;')
     n = sum(len(d[4]) for d in S.WB_DIVISIONS)
     hero = ('<section class="gc-hero"><div class="wrap cg-hero2"><div><p class="gc-crumb"><a href="index.html">Home</a> / <a href="services.html">Services</a> / West Bengal Taxation</p>'
             '<span class="gc-eye">State taxation</span><h1>%s</h1><p class="gc-sub">%s.</p>'
