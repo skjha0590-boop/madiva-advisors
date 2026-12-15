@@ -14,7 +14,7 @@ document.addEventListener('keydown',function(e){if(!P.classList.contains('open')
 P.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a)close();});
 /* auto-open once, when the Expertise pop-up is closed (or was never shown) */
 if(!ss()&&!location.hash&&!/[?&]nopop=1/.test(location.search)){
- var fired=false;function go(){if(fired||ss())return;fired=true;setTimeout(function(){if(!ss()&&!(E&&E.classList.contains('open'))&&!document.querySelector('.pwa-dlg.show'))open(true);},400);}
+ var fired=false;function go(){if(fired||ss())return;fired=true;setTimeout(function(){if(!ss()&&!(E&&E.classList.contains('open'))&&!document.querySelector('.pwa-dlg.show,.mp.open'))open(true);},400);}
  if(E){var seen=false;new MutationObserver(function(){if(E.classList.contains('open'))seen=true;else if(seen)go();}).observe(E,{attributes:true,attributeFilter:['class']});
   setTimeout(function(){if(!seen&&!E.classList.contains('open'))go();},2200);}else setTimeout(go,1400);}
 })();
