@@ -290,6 +290,8 @@ HOME_ACCESS='<section class="mdv-home-access"><div class="wrap"><div class="mdv-
 HOME_HOW='<section class="sec dark"><div class="wrap"><p class="eyebrow">How we work</p><h2>A method, not a rush</h2><div class="stps">%s</div></div></section>'%steps
 HOME_INS='<section class="sec alt" id="insights"><div class="wrap"><div class="sh"><div><p class="eyebrow dk">Insights</p><h2>Latest from our knowledge centre</h2></div><a class="btn navy" href="insights.html">All insights</a></div><div class="pgrid">%s</div></div></section>'%ins_cards
 body=('<main id="main"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">MADIVA ARTHNITI ADVISORS&trade; LLP: Intelligence in Finance. Excellence in Business.</h1>'
+ '<style>.mdv-tag{background:linear-gradient(135deg,#0A1830,#0E1F3D);border-bottom:2px solid #B8892B;text-align:center;padding:44px 16px}.mdv-tag .t{margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(26px,5vw,50px);line-height:1.2;color:#FFFDF8}.mdv-tag .t em{display:block;font-style:normal;color:#E3CB92}.mdv-tag .k{margin:0 0 12px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#C6A15B;font-weight:700}</style>'
+ '<section class="mdv-tag" aria-label="MADIVA tagline"><p class="k">MADIVA ARTHNITI ADVISORS&trade; LLP</p><p class="t">Intelligence in Finance.<em>Excellence in Business.</em></p></section>'
  '%s</main>')%(HOME_WHY+HOME_INS+HOME_HOW+cta('Book a consultation','Tell us what you need. We will tell you what is involved, in writing.'))
 import re as _re
 HOME_GOV=''.join(_pc(*x) for x in [
