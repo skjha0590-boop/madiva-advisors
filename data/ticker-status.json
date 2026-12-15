@@ -1,1 +1,122 @@
-{"last_attempt":null,"last_success":null,"sources":{},"note":"No successful run yet."}
+{
+ "last_attempt": "2026-12-15T18:02:44+05:30",
+ "last_success": "2026-12-15T18:07:51+05:30",
+ "sources": {
+  "pib": {
+   "name": "PIB - Press Information Bureau",
+   "official": true,
+   "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
+   "ok": false,
+   "read": 0,
+   "relevant": 0,
+   "error": "HTTP 403",
+   "last_ok": null
+  },
+  "gst-portal": {
+   "name": "GST Portal - News and Updates",
+   "official": true,
+   "url": "https://www.gst.gov.in/newsandupdates",
+   "ok": false,
+   "read": 0,
+   "relevant": 0,
+   "error": "HTTP 403",
+   "last_ok": null
+  },
+  "cbic": {
+   "name": "CBIC - What's New",
+   "official": true,
+   "url": "https://www.cbic.gov.in/",
+   "ok": false,
+   "read": 0,
+   "relevant": 0,
+   "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.",
+   "last_ok": null
+  },
+  "cbic-gst": {
+   "name": "CBIC GST - Notifications",
+   "official": true,
+   "url": "https://cbic-gst.gov.in/",
+   "ok": true,
+   "read": 5,
+   "relevant": 5,
+   "error": null,
+   "last_ok": "2026-12-15T18:03:42+05:30"
+  },
+  "incometax": {
+   "name": "Income Tax e-Filing - Latest news",
+   "official": true,
+   "url": "https://www.incometax.gov.in/iec/foportal/latest-news",
+   "ok": false,
+   "read": 0,
+   "relevant": 0,
+   "error": "page read but no recognisable update links found (page may need JavaScript)",
+   "last_ok": null
+  },
+  "incometax-press": {
+   "name": "Income Tax Department - Press releases",
+   "official": true,
+   "url": "https://incometaxindia.gov.in/Pages/communications/press-releases.aspx",
+   "ok": false,
+   "read": 0,
+   "relevant": 0,
+   "error": "HTTP 403",
+   "last_ok": null
+  },
+  "tdscpc": {
+   "name": "TDS-CPC (TRACES) - News",
+   "official": true,
+   "url": "https://www.tdscpc.gov.in/app/login.xhtml",
+   "ok": false,
+   "read": 0,
+   "relevant": 0,
+   "error": "page read but no recognisable update links found (page may need JavaScript)",
+   "last_ok": null
+  },
+  "mca": {
+   "name": "MCA - Latest announcements",
+   "official": true,
+   "url": "https://www.mca.gov.in/content/mca/global/en/home.html",
+   "ok": false,
+   "read": 0,
+   "relevant": 0,
+   "error": "HTTP 403",
+   "last_ok": null
+  },
+  "epfo": {
+   "name": "EPFO - Latest updates",
+   "official": true,
+   "url": "https://www.epfindia.gov.in/site_en/index.php",
+   "ok": false,
+   "read": 0,
+   "relevant": 0,
+   "error": "HTTP 403",
+   "last_ok": null
+  },
+  "esic": {
+   "name": "ESIC - Latest updates",
+   "official": true,
+   "url": "https://www.esic.gov.in/",
+   "ok": false,
+   "read": 0,
+   "relevant": 0,
+   "error": "URLError: <urlopen error timed out>",
+   "last_ok": null
+  },
+  "wb-pt": {
+   "name": "West Bengal Directorate of Commercial Taxes - Notifications",
+   "official": true,
+   "url": "https://www.wbcomtax.gov.in/",
+   "ok": false,
+   "read": 0,
+   "relevant": 0,
+   "error": "URLError: <urlopen error timed out>",
+   "last_ok": null
+  }
+ },
+ "note": "No successful run yet.",
+ "sources_ok": 1,
+ "sources_total": 11,
+ "last_error": null,
+ "new_items": 5,
+ "feed_items": 5
+}
