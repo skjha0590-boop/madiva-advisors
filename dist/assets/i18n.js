@@ -1,7 +1,7 @@
 /* MADIVA i18n engine. One set of pages, separate per-language dictionaries (assets/i18n/<code>.js), no duplicate URLs.
    English is the default and is the source text in the HTML. Only languages whose dictionary is complete are offered. */
 (function(){'use strict';
-var KEY='mdv_lang',V='20261222';
+var KEY='mdv_lang',V='20261223';
 /* ready:true only after the dictionary exists AND coverage has been verified (see i18n test report). */
 var LANGS=[
  {c:'en',n:'English',ready:true},
@@ -64,6 +64,7 @@ function tr1(s){var L=ld(),d=DICT[cur],m;
  return null;}
 function trText(s){var L=ld();if(!L)return null;var k=norm(s);if(k.length<2||!/[A-Za-z]{2}/.test(k))return null;
  var r=tr1(k);if(r!=null)return r;
+ var pm=/^([\/·.,;:]+\s+)(.+)$/.exec(k);if(pm&&pm[2]!==k){var pt=trText(pm[2]);if(pt!=null)return pm[1]+pt;}
  if(k.indexOf(' · ')>0){var ps=k.split(' · '),ch=false,o=ps.map(function(p){var t=trText(p);if(t!=null){ch=true;return t;}return p;});if(ch)return o.join(' · ');}
  var ss=k.split(/(?<=[.!?])\s+/);if(ss.length>1){var c2=false,o2=ss.map(function(p){var t=tr1(p);if(t!=null){c2=true;return t;}return p;});if(c2)return o2.join(' ');}
  return null;}
