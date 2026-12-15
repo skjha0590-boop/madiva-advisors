@@ -3,7 +3,7 @@
 (function(){'use strict';
 if(!/(^|\/)(index\.html)?$/.test(location.pathname))return;
 var URL_='https://mysdjdkgpwudrrrwdgag.supabase.co',KEY='sb_publishable_gYMrkolgWK1ArIL9cNyNFA_w3Nsrao5';
-var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DAY=86400000,PRI={Urgent:0,Important:1,Normal:2},MAXSHOW=(window.innerWidth<=640?1:3);
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DAY=86400000,PRI={Urgent:0,Important:1,Normal:2},MAXSHOW=1;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function fmtD(d){return d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear();}
 function jget(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
