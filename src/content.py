@@ -9,7 +9,7 @@ CFG = dict(
 phone2='8961381535',phone2_disp='+91 89613 81535',email2='skjha0590@gmail.com',
     addr1='3rd Floor, Flat No. 3D, Block 1, BSA Nagar Housing Complex Phase 1, Holding No. 366, Malipara, Santanu Bastralay, Boral',
     city='Kolkata', pin='700154', state='West Bengal',
-    hours='[Office hours - to be confirmed]',
+    hours='9:00 AM - 6:00 PM',
     partner='Sumit Kumar Jha',
 )
 CFG['addr'] = '%s, %s - %s, %s' % (CFG['addr1'], CFG['city'], CFG['pin'], CFG['state'])
