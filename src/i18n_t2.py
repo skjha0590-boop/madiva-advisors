@@ -21,4 +21,8 @@ ROWS2=[
 ("Open","खोलें:","খুলুন:"),
 ("Share","साझा करें","শেয়ার"),
 ("Install","इंस्टॉल करें","ইনস্টল করুন"),
+("Intelligence in Finance. Excellence in Business.","वित्त में बुद्धिमत्ता। व्यवसाय में उत्कृष्टता।","অর্থে বুদ্ধিমত্তা। ব্যবসায় উৎকর্ষ।"),
+("Intelligence in Finance.","वित्त में बुद्धिमत्ता।","অর্থে বুদ্ধিমত্তা।"),
+("Excellence in Business.","व्यवसाय में उत्कृष्टता।","ব্যবসায় উৎকর্ষ।"),
+("MADIVA ARTHNITI ADVISORS™ LLP: Intelligence in Finance. Excellence in Business.","MADIVA ARTHNITI ADVISORS™ LLP: वित्त में बुद्धिमत्ता। व्यवसाय में उत्कृष्टता।","MADIVA ARTHNITI ADVISORS™ LLP: অর্থে বুদ্ধিমত্তা। ব্যবসায় উৎকর্ষ।"),
 ]
