@@ -16,3 +16,12 @@
 2026-12-14 20:18 IST dgft https://www.dgft.gov.in/ HTTPError: HTTP Error 403: Forbidden
 2026-12-14 20:19 IST gem https://gem.gov.in/ URLError: <urlopen error [Errno 111] Connection refused>
 2026-12-14 20:19 IST labour https://labour.gov.in/ HTTPError: HTTP Error 403: Forbidden
+2026-12-16 01:17 IST it-dept https://www.incometaxindia.gov.in/ HTTPError: HTTP Error 403: Forbidden
+2026-12-16 01:17 IST mca https://www.mca.gov.in/ HTTPError: HTTP Error 403: Forbidden
+2026-12-16 01:17 IST llp-mca https://www.mca.gov.in/ HTTPError: HTTP Error 403: Forbidden
+2026-12-16 01:18 IST epfo https://www.epfindia.gov.in/ HTTPError: HTTP Error 403: Forbidden
+2026-12-16 01:18 IST esic https://www.esic.gov.in/ URLError: <urlopen error timed out>
+2026-12-16 01:20 IST pt-wb https://wbprofessionaltax.gov.in/ URLError: <urlopen error [Errno -2] Name or service not known>
+2026-12-16 01:20 IST dgft https://www.dgft.gov.in/ HTTPError: HTTP Error 403: Forbidden
+2026-12-16 01:20 IST gem https://gem.gov.in/ URLError: <urlopen error [Errno 111] Connection refused>
+2026-12-16 01:21 IST labour https://labour.gov.in/ HTTPError: HTTP Error 403: Forbidden
