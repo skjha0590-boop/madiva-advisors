@@ -160,5 +160,14 @@ def build(e):
       '<div><h2 class="gc-h">Return Filing Schedule</h2><p class="gc-lead">The standard statutory schedule at a glance.</p><div class="gc-tw"><table><thead><tr><th>Form</th><th>Purpose</th><th>Standard due date</th></tr></thead><tbody>%s</tbody></table></div>'
       '<p class="gc-note">Extensions and state-wise dates are announced by notification. Check the GST portal before filing. Current dates are in the <a href="services.html#compliance-centre">Compliance Centre</a>.</p></div></div></div></section>'
       '<section class="gc-sec alt"><div class="wrap"><div class="gc-disc"><b>Disclaimer.</b> This page is an index of official resources for general information and is not legal or tax advice. Links were checked on %s and open third-party Government websites that we do not control. Website addresses, content and due dates can change; verify on the official source before relying on them. Never share your GST portal password, OTP or other credentials with anyone, including this website. For advice on your facts, <a href="contact.html#enquiry">send us an enquiry</a>.</div></div></section></div>') % (len(RES), VERIFIED, chips, cards, frame, adv, rows, VERIFIED) + JS
-    out = out.replace('@@ART@@', ART).replace('@@PANEL@@', panel(e))
+    import corporate_center as CC, it_center as I
+    tl = [('#resources','GST Registration and Amendments','user','New registration, amendments and portal access'),('#updates','GST Return Filing and Reconciliation','ret','GSTR forms, schedule and reconciliation resources'),
+          ('#resources','Assessment, Notices and Appeals','scale','Official notices, refunds, appeals and helpdesk'),('#framework','E-Invoicing, E-Way Bill and Administration','truck','Systems, Acts, Rules, notifications and circulars')]
+    tiles = ''.join('<a href="%s"><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg><b>%s</b><span>%s</span></a>' % (h, IC[i], e(t), e(sb)) for h, t, i, sb in tl)
+    card = ('<div class="cg-card"><div class="hd"><small>MADIVA ARTHNITI ADVISORS LLP</small><h3>GST Regulatory Intelligence &amp; Official Resources</h3><p>Registration &middot; Return Filing &middot; Assessment &middot; E-Invoicing &amp; E-Way Bill</p></div>'
+            '<div class="cg-tiles">%s</div><div class="cg-ft"><b>Official GST Common Portal</b> <span class="cg-pill" style="float:right">Government Resource</span><br>Centralised access to registration, returns, payments, notices and e-services on the Government of India GST portal.<br><a href="https://www.gst.gov.in/" target="_blank" rel="noopener noreferrer">Access Official GST Portal &#8599;</a></div></div>') % tiles
+    out = out.replace('<section class="gc-hero">@@ART@@<div class="wrap"><p class="gc-crumb">', '<section class="gc-hero"><div class="wrap cg-hero2"><div><p class="gc-crumb">', 1)
+    out = out.replace('</div></div></div></section>@@PANEL@@', '</div></div></div><div>' + card + '</div></div></section>', 1)
+    out = out.replace('@@ART@@', '').replace('@@PANEL@@', '')
+    out = CC.EXTRA + out
     return out
