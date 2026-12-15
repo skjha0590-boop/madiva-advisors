@@ -287,7 +287,7 @@ HOME_ACCESS='<section class="mdv-home-access"><div class="wrap"><div class="mdv-
 HOME_HOW='<section class="sec dark"><div class="wrap"><p class="eyebrow">How we work</p><h2>A method, not a rush</h2><div class="stps">%s</div></div></section>'%steps
 HOME_INS='<section class="sec alt" id="insights"><div class="wrap"><div class="sh"><div><p class="eyebrow dk">Insights</p><h2>Latest from our knowledge centre</h2></div><a class="btn navy" href="insights.html">All insights</a></div><div class="pgrid">%s</div></div></section>'%ins_cards
 body=('<main id="main"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">MADIVA ARTHNITI ADVISORS&trade; LLP: Strategic Financial Advisory, Regulatory Excellence, Business Growth</h1>'
- '%s</main>')%(HOME_ACCESS+HOME_WHY+HOME_INS+HOME_HOW+cta('Book a consultation','Tell us what you need. We will tell you what is involved, in writing.'))
+ '%s</main>')%(HOME_WHY+HOME_INS+HOME_HOW+cta('Book a consultation','Tell us what you need. We will tell you what is involved, in writing.'))
 import re as _re
 HOME_GOV=''.join(_pc(*x) for x in [
  ('GST Portal Login','Sign in to the GST portal (login required)','https://services.gst.gov.in/services/login','GS'),
@@ -658,6 +658,7 @@ body=hero('Contact Us','Call, message or send an enquiry. We reply during office
  ('<p class="muted">Office hours: %s</p>'%C['hours'] if not C['hours'].startswith('[') else ''),''.join('<option>%s</option>'%l for f,l,k,s in SERVICE_AZ),MAPEMBED,MAP,e(C['addr']))
 import directory
 body=body.replace('<main id="main">','<main id="main">'+directory.build(C,WA,e),1)
+body=body.replace('</main>',HOME_ACCESS+'</main>',1)
 page('contact.html','Contact Us | MADIVA ARTHNITI ADVISORS LLP, Kolkata','Contact MADIVA ARTHNITI ADVISORS LLP, Boral, Kolkata. Call, WhatsApp, email or send an enquiry.','contact.html',body)
 
 # ---------------- CLIENT PORTAL PAGES (Supabase-backed; scripts in assets/admin.js + assets/portal.js) ----------------
