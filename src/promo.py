@@ -28,8 +28,8 @@ def html():
     '<p class="mp-d" id="mp-d">Your professional partner for Income Tax, GST, accounting, statutory compliance and corporate advisory services.</p></div></div>'
     '<div class="mp-bd"><ul class="mp-g4">%s</ul><ul class="mp-g3">%s</ul></div>'
     '<div class="mp-ft"><p>MADIVA &ndash; Your Trusted Partner for Tax, Accounting &amp; Corporate Compliance.</p>'
-    '<div class="mp-ac"><a class="mp-ph" href="tel:+919051234504" aria-label="Call MADIVA on 9051234504"><small>Call MADIVA</small> 9051234504</a><a class="mp-cta" href="services.html">Explore MADIVA Services</a></div></div></div></div>'
-    '<link rel="stylesheet" href="assets/promo.css?v=20261230"><script src="assets/promo.js?v=20261230" defer></script>')%(top,rec)
+    '<div class="mp-ac"><a class="mp-ph" href="tel:+919051234504" aria-label="Call MADIVA on 9051234504"><small>Call MADIVA</small> 9051234504</a><a class="mp-ph mp-wa" href="https://wa.me/919051234504?text=Hello%%20MADIVA%%2C%%20I%%20would%%20like%%20to%%20know%%20about%%20your%%20services." target="_blank" rel="noopener" aria-label="Chat with MADIVA on WhatsApp"><small>WhatsApp</small> Chat now</a><a class="mp-cta" href="services.html">Explore MADIVA Services</a></div></div></div></div>'
+    '<link rel="stylesheet" href="assets/promo.css?v=20261231"><script src="assets/promo.js?v=20261231" defer></script>')%(top,rec)
 CSS=r"""
 .mp{position:fixed;inset:0;z-index:99995;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;background:rgba(3,8,18,.82);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .mp[hidden]{display:none}
@@ -75,6 +75,7 @@ html.mp-lock,html.mp-lock body{overflow:hidden}
 .mp-hd img{box-shadow:0 0 0 4px rgba(198,161,91,.25),0 6px 18px rgba(0,0,0,.4)}
 .mp .mp-ph{display:inline-flex;align-items:center;gap:8px;color:#FFFDF8!important;text-decoration:none;font-weight:700;font-size:14.5px;border:1px solid rgba(198,161,91,.6);border-radius:8px;padding:10px 16px;white-space:nowrap}
 .mp .mp-ph small{color:#E3CB92!important;font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.mp .mp-wa{border-color:rgba(37,211,102,.7)}
 .mp-ph:hover,.mp-ph:focus-visible{background:rgba(198,161,91,.18);outline:none;border-color:#E3CB92}
 .mp-ac{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 @media(max-width:560px){.mp-ac{width:100%}.mp-ph,.mp-cta{flex:1 1 100%;justify-content:center;text-align:center}}
