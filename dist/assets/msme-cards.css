@@ -1,0 +1,17 @@
+/* MSME service cards: premium navy / gold / ivory. Scoped to .pc-ms only. */
+.pc.pc-ms{background:#FFFDF8;border:1px solid #E3CB92;border-radius:14px;box-shadow:0 6px 20px rgba(14,31,61,.10);position:relative;height:100%;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.pc.pc-ms::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#8A6A26,#D9BC84,#B8892B);z-index:2}
+.pc.pc-ms .pc-i{aspect-ratio:16/10;position:relative}
+.pc.pc-ms .pc-i::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,24,48,0) 45%,rgba(10,24,48,.55));pointer-events:none}
+.pc.pc-ms .pc-i img{width:100%;height:100%;object-fit:cover}
+.pc.pc-ms .pc-b{padding:18px 20px 20px}
+.pc.pc-ms .pc-b h3{font:700 .98rem/1.3 Georgia,"Times New Roman",serif;letter-spacing:.05em;text-transform:uppercase;color:#0E1F3D;margin:0 0 8px}
+.pc.pc-ms .pc-b p{color:#4a5366;font-size:.92rem;line-height:1.55;margin:0 0 14px}
+.pc.pc-ms .more{margin-top:auto;display:inline-flex;align-items:center;gap:6px;color:#8A6A26;font:700 .82rem system-ui;letter-spacing:.06em;text-transform:uppercase;border-top:1px solid #EBDDB8;padding-top:12px}
+.pc.pc-ms .more svg{transition:transform .3s}
+.pc.pc-ms:hover,.pc.pc-ms:focus-visible{transform:translateY(-6px);box-shadow:0 16px 34px rgba(14,31,61,.20);border-color:#C6A15B}
+.pc.pc-ms:hover .more svg{transform:translateX(5px)}
+.pc.pc-ms:hover .more{color:#B8892B}
+.pc.pc-ms:focus-visible{outline:2px solid #B8892B;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.pc.pc-ms,.pc.pc-ms .more svg{transition:none}.pc.pc-ms:hover{transform:none}}
+.pc.pc-ms .pc-b h3{min-height:2.6em}.pc.pc-ms .pc-b p{min-height:4.65em}
