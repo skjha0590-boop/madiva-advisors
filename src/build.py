@@ -659,7 +659,6 @@ body=hero('Contact Us','Call, message or send an enquiry. We reply during office
  ('<p class="muted">Office hours: %s</p>'%C['hours'] if not C['hours'].startswith('[') else ''),''.join('<option>%s</option>'%l for f,l,k,s in SERVICE_AZ),MAPEMBED,MAP,e(C['addr']))
 import directory
 body=body.replace('<main id="main">','<main id="main">'+directory.build(C,WA,e),1)
-body=body.replace('</main>',qa()+'</main>',1)+QA_JS
 page('contact.html','Contact Us | MADIVA ARTHNITI ADVISORS LLP, Kolkata','Contact MADIVA ARTHNITI ADVISORS LLP, Boral, Kolkata. Call, WhatsApp, email or send an enquiry.','contact.html',body)
 
 # ---------------- CLIENT PORTAL PAGES (Supabase-backed; scripts in assets/admin.js + assets/portal.js) ----------------

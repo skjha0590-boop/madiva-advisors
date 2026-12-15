@@ -158,7 +158,7 @@ CONFIRM_LIST = [
 
 TEAM = [
  dict(name='Sumit Kumar Jha', role='Designated Partner', exp='Accounts, taxation and financial compliance, about fifteen years',
-  bio="Leads the firm's taxation, GST, accounting, audit-support and corporate compliance practice and is the principal point of contact for most engagements. His career spans audit practice, corporate finance and independent advisory work. He is pursuing Chartered Accountancy studies."),
+  bio="Leads the firm's taxation, GST, accounting, audit-support and corporate compliance practice and is the principal point of contact for most engagements. His career spans audit practice, corporate finance and independent advisory work."),
  dict(name='Khushbu Jha', role='Designated Partner', exp='Compliance and documentation support, about six years',
   bio='Oversees the compliance and documentation side of the practice: complete records for every engagement, every obligation tracked, and timely reminders and follow-up for clients.'),
 ]
