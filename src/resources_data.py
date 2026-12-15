@@ -39,7 +39,6 @@ R=[
  ('WBSEDCL','West Bengal State Electricity Distribution Company','https://www.wbsedcl.in/','west-bengal','state',1,'WE'),
  ('CESC','CESC Limited, Kolkata electricity services','https://www.cesc.co.in/','west-bengal','private',0,'CE'),
  ('EPFO','Provident fund member and employer services','https://www.epfindia.gov.in/','social-security','central',1,'PF'),
- ('EPFO Employer Unified Portal','Unified portal for employers (login required)','https://unifiedportal-emp.epfindia.gov.in/epfo/','social-security','central',1,'EE'),
  ('ESIC',"Employees' State Insurance: employer and insured person services",'https://www.esic.gov.in/','social-security','central',1,'ES'),
  ('Udyam Registration','MSME registration and certificate','https://udyamregistration.gov.in/','central','central',1,'UD'),
  ('MSME','Ministry of Micro, Small and Medium Enterprises','https://msme.gov.in/','central','central',1,'MS'),

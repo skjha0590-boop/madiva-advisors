@@ -650,7 +650,7 @@ _rc=('<main id="main"><section class="rc"><div class="rc-w" id="rc-root"><div cl
  '<p class="sub" id="rc-count" role="status" aria-live="polite" style="margin:0 0 14px;color:#6b7280;font-size:13px"></p>'
  '<div class="rc-lay"><nav class="rc-nav" aria-label="Resource departments"></nav><div class="rc-out"></div></div>'
  '<p class="rc-note">Links open the official websites or platforms in a new tab. Items marked <b>Official Government Portal</b> are government websites; items marked <b>Private Platform</b> are commercial services and are not government portals. A resource shows a Verified date only after an administrator has checked its destination. MADIVA ARTHNITI ADVISORS&trade; LLP is not part of, or endorsed by, any government body or listed organisation; names and logos belong to their owners. No password, OTP or account detail is requested or stored by this website.</p></div></section></main>'
- '<script src="assets/resource-data.js?v=20261223"></script><script src="assets/resource-embed.js?v=20261228"></script><script src="assets/resource-centre.js?v=20261228" defer></script>')
+ '<script src="assets/resource-data.js?v=20261234"></script><script src="assets/resource-embed.js?v=20261228"></script><script src="assets/resource-centre.js?v=20261228" defer></script>')
 page('resource-centre.html','Resource Centre | MADIVA ARTHNITI ADVISORS LLP, Kolkata','MADIVA Resource and Government Portal Centre: official government departments, statutory compliance platforms, professional tools and financial institutions in one searchable directory.','resource-centre.html',hero('MADIVA RESOURCE & GOVERNMENT PORTAL CENTRE','Your centralised gateway to official government departments, statutory compliance platforms, professional tools, financial institutions and essential business resources.','Resource Centre','about')+_rc)
 
 # ---------------- CONTACT ----------------
@@ -845,7 +845,7 @@ open(os.path.join(OUT,'assets','resource-embed.js'),'w').write('window.MDV_EMBED
 open(os.path.join(OUT,'assets','resource-workspace.css'),'w').write(RW_CSS)
 open(os.path.join(OUT,'assets','resource-workspace.js'),'w').write(RW_JS)
 page('resource-workspace.html','Resource Workspace | MADIVA ARTHNITI ADVISORS LLP','Open official government portals and professional resources inside the MADIVA Resource Workspace, with a secure link to the official website.','resource-workspace.html',
- '<link rel="stylesheet" href="assets/resource-workspace.css?v=20261227"><meta name="robots" content="noindex">'+RW_BODY+'<script src="assets/resource-data.js?v=20261223"></script><script src="assets/resource-embed.js?v=20261227"></script><script src="assets/resource-workspace.js?v=20261227"></script>')
+ '<link rel="stylesheet" href="assets/resource-workspace.css?v=20261227"><meta name="robots" content="noindex">'+RW_BODY+'<script src="assets/resource-data.js?v=20261234"></script><script src="assets/resource-embed.js?v=20261227"></script><script src="assets/resource-workspace.js?v=20261227"></script>')
 
 open(os.path.join(OUT,'assets','promo.css'),'w').write(_promo.CSS);open(os.path.join(OUT,'assets','promo.js'),'w').write(_promo.JS)
 open(os.path.join(OUT,'assets','mdv-ui.css'),'w').write(MDV_CSS);open(os.path.join(OUT,'assets','mdv-ui.js'),'w').write(MDV_JS)
