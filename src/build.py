@@ -308,6 +308,32 @@ def msme_hero(fn,body):
     crumb=m.group(2)
     new='<section class="phero"%s><div class="wrap cg-hero2"><div>%s<h1>%s</h1>%s</div><div>%s</div></div></section>'%(m.group(1),crumb,e(h1),m.group(3),card)
     return body[:m.start()]+new+body[m.end():]
+STD_SUB={'What it is':('Overview','book','What the service covers'),'Who is eligible':('Eligibility','user','Who can apply and when'),'Benefits':('Benefits','ret','What you gain'),
+ 'Registration, consultancy and ongoing compliance':('How We Help','track','Support and ongoing compliance'),'Documents usually needed':('Documents Needed','doc','Checklist before you start'),
+ 'Step-by-step procedure':('Procedure','scale','Process from start to finish'),
+ 'What we handle':('What We Handle','book','Scope of the service'),'Business challenges we address':('Challenges We Address','scale','Common problems we resolve'),'Our service approach':('Our Approach','track','How we work'),'Documents usually needed ':('','','')}
+def auto_hero(fn,body):
+    import gst_center as _G
+    m=re.search(r'<section class="phero"([^>]*)><div class="wrap">(.*?)<h1>(.*?)</h1>(<p class="lead">.*?</p>)</div></section>',body,re.S)
+    if not m or 'cg-card' in body: return body
+    h1=m.group(3)
+    hs=re.findall(r'<h2>([^<]+)</h2>',body)
+    pick=[h for h in hs if h in STD_SUB][:4]
+    if len(pick)<4: return body
+    tiles='';labels=[]
+    for i,h2 in enumerate(pick):
+        lab,ic,sub=STD_SUB[h2];labels.append(lab)
+        body=body.replace('<h2>%s</h2>'%h2,'<h2 id="mh-%d">%s</h2>'%(i,h2),1)
+        tiles+='<a href="#mh-%d"><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg><b>%s</b><span>%s</span></a>'%(i,_G.IC[ic],lab,sub)
+    j=body.find('<h2>Official sources</h2>')
+    src=re.findall(r'<a href="(https?://[^"]+)"[^>]*>([^<]*)',body[j:j+2500])[:3] if j>-1 else []
+    ft='<div class="cg-ft"><b>Official Government Resources</b><br>Verified links to the official portals used for this service.' if src else '<div class="cg-ft"><b>Talk to MADIVA</b><br>Office hours Monday to Saturday, 9:00 AM to 6:00 PM. Call 9051234504 or write to info@madiva.in.'
+    if src: ft+='<br>Official source: '+' &middot; '.join('<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>'%(u,n) for u,n in src)
+    ft+='</div>'
+    card=('<div class="cg-card"><div class="hd"><small>MADIVA ARTHNITI ADVISORS LLP</small><h3>%s</h3><p>%s</p><span class="cg-pill">Professional Services</span></div><div class="cg-tiles">%s</div>%s</div>')%(h1,' &bull; '.join(labels),tiles,ft)
+    m=re.search(r'<section class="phero"([^>]*)><div class="wrap">(.*?)<h1>(.*?)</h1>(<p class="lead">.*?</p>)</div></section>',body,re.S)
+    new='<section class="phero"%s><div class="wrap cg-hero2"><div>%s<h1>%s</h1>%s</div><div>%s</div></div></section>'%(m.group(1),m.group(2),h1,m.group(4),card)
+    return body[:m.start()]+new+body[m.end():]
 def pcard(href,key,title,txt,tag=None):
     if href in MSME_CARDS:
         _t,_d=MSME_CARDS[href]
@@ -460,6 +486,7 @@ for fn,p in ALLSVC.items():
         kwm='<meta name="keywords" content="%s">'%e(p['kw'])
         _rb=reg_body(fn,p,side)
         if fn in MSME_HERO: _rb=msme_hero(fn,_rb)
+        else: _rb=auto_hero(fn,_rb)
         if fn in ('xbrl-filing.html',):
             _rb=re.sub(r'<section class="phero" style="--bg:url\([^"]*\)">','<section class="phero" style="background:linear-gradient(135deg,#071122,#0E1F3D 60%,#12284D)">',_rb,count=1)
         if fn=='payroll-professional-tax.html':
@@ -488,6 +515,7 @@ for fn,p in ALLSVC.items():
         body='<main id="main">'+gst_center.build(e)+'</main>'
         write(fn,head(fn,'GST Regulatory Intelligence and Official Resources | MADIVA ARTHNITI ADVISORS LLP','Verified official GST resources: GST common portal, e-invoice, e-way bill, GSTN advisories, notifications and circulars, GST law and helpdesk, with a statutory compliance overview.','')+header(fn)+body+cta()+footer())
         continue
+    body=auto_hero(fn,body)
     write(fn,head(fn,p['title'],p['desc'],'<script type="application/ld+json">%s</script>'%faqld)+header(fn)+body+footer())
 
 # unified Corporate Governance module (replaces three former service pages; old URLs redirect)
