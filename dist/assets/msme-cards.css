@@ -15,3 +15,17 @@
 .pc.pc-ms:focus-visible{outline:2px solid #B8892B;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.pc.pc-ms,.pc.pc-ms .more svg{transition:none}.pc.pc-ms:hover{transform:none}}
 .pc.pc-ms .pc-b h3{min-height:2.6em}.pc.pc-ms .pc-b p{min-height:4.65em}
+
+/* Hero card (same pattern as Corporate Governance page) */
+.cg-card{background:#fff;border:1px solid #E4D9BC;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(10,24,48,.25);color:#0A1830}
+.cg-card .hd{background:#0A1830;padding:20px 22px 18px}.cg-card .hd small{color:#DDB760;font-weight:700;letter-spacing:.06em;font-size:.72rem;text-transform:uppercase}
+.cg-card .hd h3{color:#fff;font-size:1.25rem;margin:8px 0 6px;line-height:1.25}.cg-card .hd p{color:#D8DEE9;font-size:.85rem;margin:0 0 10px}
+.cg-pill{display:inline-block;background:rgba(40,160,90,.18);color:#47C27F;border-radius:999px;padding:3px 12px;font-size:.75rem;font-weight:700}
+.cg-tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;padding:18px 22px;background:#F6F2E8}
+.cg-tiles a{display:block;text-decoration:none;color:#0A1830;padding:6px 0}.cg-tiles svg{width:22px;height:22px;stroke:#B8892B;fill:none;stroke-width:1.6;display:block;margin-bottom:6px}
+.cg-tiles b{display:block;font-size:.95rem}.cg-tiles span{font-size:.8rem;color:#4A5568}
+.cg-ft{padding:14px 22px 18px;background:#F6F2E8;border-top:1px solid #E4D9BC;font-size:.8rem;color:#4A5568}.cg-ft b{color:#0A1830;font-size:.95rem}
+.cg-ft a{color:#0A1830;text-decoration:underline}
+.cg-hero2{display:grid;grid-template-columns:1.2fr .9fr;gap:32px;align-items:center}
+@media(max-width:860px){.cg-hero2{grid-template-columns:1fr}}
+.phero .cg-hero2{align-items:center}.phero .cg-card{text-align:left}.phero .cg-card h3{font-family:Georgia,serif}.phero .cg-ft a{color:#0A1830}
