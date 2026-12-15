@@ -184,7 +184,7 @@ def head(fn,title,desc,extra='',ogimg='assets/og-image.jpg'):
         extra+='<script type="application/ld+json">%s</script>'%json.dumps(_ld)
     extra=ws+extra
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="description" content="%s">%s%s<meta name="theme-color" content="#0E1F3D">'
-     '<script src="assets/maintenance.js"></script><link rel="icon" href="https://madiva.in/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="https://madiva.in/assets/favicon.png"><link rel="icon" type="image/png" sizes="48x48" href="https://madiva.in/assets/favicon-48.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="application-name" content="MADIVA"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MADIVA"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="preconnect" href="https://images.unsplash.com" crossorigin><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/msme-cards.css?v=20261235"><link rel="stylesheet" href="assets/notify.css?v=20261232"><link rel="stylesheet" href="assets/alerts.css?v=20261233"><link rel="stylesheet" href="assets/resource-centre.css?v=20261223"><link rel="stylesheet" href="assets/header.css?v=20261216"><link rel="stylesheet" href="assets/showcase.css?v=20261226"><link rel="stylesheet" href="assets/pwa.css?v=20261224">%s%s</head><body>')%(e(title),e(desc),canon(fn),og,'<script type="application/ld+json">%s</script>'%ld if ld else '',extra)
+     '<script src="assets/maintenance.js"></script><link rel="icon" href="https://madiva.in/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="https://madiva.in/assets/favicon.png"><link rel="icon" type="image/png" sizes="48x48" href="https://madiva.in/assets/favicon-48.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="application-name" content="MADIVA"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MADIVA"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="preconnect" href="https://images.unsplash.com" crossorigin><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/msme-cards.css?v=20261236"><link rel="stylesheet" href="assets/notify.css?v=20261232"><link rel="stylesheet" href="assets/alerts.css?v=20261233"><link rel="stylesheet" href="assets/resource-centre.css?v=20261223"><link rel="stylesheet" href="assets/header.css?v=20261216"><link rel="stylesheet" href="assets/showcase.css?v=20261226"><link rel="stylesheet" href="assets/pwa.css?v=20261224">%s%s</head><body>')%(e(title),e(desc),canon(fn),og,'<script type="application/ld+json">%s</script>'%ld if ld else '',extra)
 import resources_data as _RD
 def links(items,cls=''): return ''.join('<a href="%s">%s</a>'%(a,b) for a,b in items)
 def mega():
@@ -273,6 +273,41 @@ MSME_CARDS={'msme-udyam-registration.html':('MSME REGISTRATION & COMPLIANCE','Ud
  'msme-government-schemes.html':('GOVERNMENT SCHEMES & BUSINESS ADVISORY','Guidance on PMEGP, CGTMSE, GeM, NSIC, TReDS, Udyam Assist and export schemes.'),
  'lei-registration.html':('LEI REGISTRATION & RENEWAL','Issue, renewal and records for the 20-character Legal Entity Identifier that banks and regulators ask for.'),
  'msme-zed-certification.html':('ZED CERTIFICATION & QUALITY EXCELLENCE','Professional guidance on Zero Defect Zero Effect certification and MSME quality improvement.')}
+MSME_HERO={
+ 'msme-udyam-registration.html':('MSME Registration & Compliance','Udyam Registration &bull; Statutory Compliance &bull; Section 43B(h) &bull; Delayed Payment','MSME Professional Services',
+   [('Who is eligible','Udyam Registration','user','Eligibility, documents and registration'),('Section 43B(h): payment to micro and small suppliers','Section 43B(h) Checks','ret','Payment-period review for MSME suppliers'),
+    ('Delayed payment and MSME Samadhaan','Delayed-Payment Advisory','scale','Samadhaan claims and payables review'),('Registration, consultancy and ongoing compliance','Statutory Compliance','doc','Ongoing updates and records')],
+   [('Udyam Registration portal','https://udyamregistration.gov.in/'),('MSME Samadhaan','https://samadhaan.msme.gov.in/')]),
+ 'msme-government-schemes.html':('Government Schemes & Business Advisory','PMEGP &bull; CGTMSE &bull; GeM &bull; NSIC &bull; TReDS &bull; Export Schemes','MSME Professional Services',
+   [('Schemes we advise on','Scheme Advisory','book','PMEGP, CGTMSE, GeM, NSIC and more'),('Who is eligible','Eligibility Assessment','user','Which schemes fit your business'),
+    ('Documents usually needed','Application Support','doc','Documents and applications'),('Registration, consultancy and ongoing compliance','Records and Follow-up','track','Records the scheme will ask for')],
+   [('Ministry of MSME','https://msme.gov.in/'),('GeM','https://gem.gov.in/'),('NSIC','https://www.nsic.co.in/')]),
+ 'msme-zed-certification.html':('ZED Certification & Quality Excellence','Zero Defect Zero Effect &bull; Quality &bull; Energy &bull; Environment','MSME Professional Services',
+   [('What it is','ZED Scheme Overview','book','What the certification rates'),('Who is eligible','Eligibility','user','Manufacturing MSME requirements'),
+    ('Certification cost and support, as stated on the scheme page','Cost and Support','ret','As stated on the scheme page'),('Step-by-step procedure','Assessment and Application','doc','Preparation and application steps')],
+   [('ZED portal','https://zed.msme.gov.in/'),('ZED scheme guidelines (DC-MSME)','https://dcmsme.gov.in/CLCS_TUS_Scheme/ZED_Scheme/Scheme_Guidelines.aspx')]),
+ 'lei-registration.html':('LEI Registration & Renewal','Issue &bull; Renewal &bull; Records &bull; Legal Entity Identifier','Corporate Professional Services',
+   [('What it is','LEI Overview','book','The 20-character identifier'),('Registration and renewal: how it works','Issue and Renewal','track','How registration and renewal work'),
+    ('Documents usually asked for, by entity type','Documents Required','doc','By type of entity'),('When is an LEI required?','When LEI Is Required','scale','Cases where banks and regulators ask')],
+   [('RBI FAQ on LEI','https://rbi.org.in/Scripts/FAQView.aspx?Id=140'),('RBI Master Direction on Unique Identifiers in Financial Markets','https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13343')]),
+}
+def msme_hero(fn,body):
+    import gst_center as _G
+    h1,tags,pill,tl,src=MSME_HERO[fn]
+    tiles=''
+    for i,(h2,t,ic,sub) in enumerate(tl):
+        old='<h2>%s</h2>'%h2
+        assert body.count(old)>=1,(fn,h2)
+        body=body.replace(old,'<h2 id="mh-%d">%s</h2>'%(i,h2),1)
+        tiles+='<a href="#mh-%d"><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg><b>%s</b><span>%s</span></a>'%(i,_G.IC[ic],e(t),e(sub))
+    links=' &middot; '.join('<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>'%(u,e(n)) for n,u in src)
+    card=('<div class="cg-card"><div class="hd"><small>MADIVA ARTHNITI ADVISORS LLP</small><h3>%s</h3><p>%s</p><span class="cg-pill">%s</span></div><div class="cg-tiles">%s</div>'
+          '<div class="cg-ft"><b>Official Government Resources</b><br>Verified links to the official portals used for this service.<br>Official source: %s</div></div>')%(e(h1),tags,e(pill),tiles,links)
+    m=re.search(r'<section class="phero"([^>]*)><div class="wrap">(.*?)<h1>.*?</h1>(<p class="lead">.*?</p>)</div></section>',body,re.S)
+    assert m,fn
+    crumb=m.group(2)
+    new='<section class="phero"%s><div class="wrap cg-hero2"><div>%s<h1>%s</h1>%s</div><div>%s</div></div></section>'%(m.group(1),crumb,e(h1),m.group(3),card)
+    return body[:m.start()]+new+body[m.end():]
 def pcard(href,key,title,txt,tag=None):
     if href in MSME_CARDS:
         _t,_d=MSME_CARDS[href]
@@ -424,6 +459,7 @@ for fn,p in ALLSVC.items():
         svcld=json.dumps({"@context":"https://schema.org","@type":"Service","name":p['h1'],"description":p['desc'],"serviceType":p['nav'],"provider":{"@type":"ProfessionalService","name":"MADIVA ARTHNITI ADVISORS","url":SITE_URL+"/"},"areaServed":"India"})
         kwm='<meta name="keywords" content="%s">'%e(p['kw'])
         _rb=reg_body(fn,p,side)
+        if fn in MSME_HERO: _rb=msme_hero(fn,_rb)
         if fn in ('xbrl-filing.html',):
             _rb=re.sub(r'<section class="phero" style="--bg:url\([^"]*\)">','<section class="phero" style="background:linear-gradient(135deg,#071122,#0E1F3D 60%,#12284D)">',_rb,count=1)
         if fn=='payroll-professional-tax.html':
