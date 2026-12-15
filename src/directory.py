@@ -35,7 +35,7 @@ def build(C,WA,e):
          '<div class="cd-c"><div><small>Phone</small><a href="tel:+91%s">%s</a></div><div><small>WhatsApp</small><a href="%s" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></div></div>'
          '<div class="cd-c"><div><small>Email</small><a href="mailto:%s?subject=%s">%s</a></div><div><small>Operating hours</small>%s</div>'
          '<div><a class="cd-btn" href="#enquiry">Send an enquiry</a></div></div></div>')%(
-         e(t),e(tag),''.join('<li>%s</li>'%e(i) for i in items),C['phone2'],e(C['phone2_disp']),WA,C['email2'],e(svc).replace(' ','%20'),C['email2'],e(hours))
+         e(t),e(tag),''.join('<li>%s</li>'%e(i) for i in items),C['phone'],e(C['phone_disp']),WA,C['email'],e(svc).replace(' ','%20'),C['email'],e(hours))
     return (CSS+'<section class="cd" id="directory"><div class="cd-w"><h2>Official Contact &amp; Client Support Directory</h2>'
      '<p class="cd-sub">%s<br>Website: <a href="https://madiva.in/" style="color:#0A1830">madiva.in</a> &middot; Office: %s</p>'
      '<div class="cd-head"><div>Department / service</div><div>Phone &amp; WhatsApp</div><div>Email &amp; operating hours</div></div>%s'

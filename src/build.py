@@ -108,7 +108,7 @@ def _restructure(fn,body):
     body=re.sub(r'<a class="wa-float".*?</a>','',body,count=1,flags=S)
     body=re.sub(r'<div class="dock">.*?</div>','',body,count=1,flags=S)
     contact=('<div class="mdv-cu" id="mdv-cu"><button type="button" class="mdv-cu-b" id="mdv-cu-b" aria-expanded="false" aria-controls="mdv-cu-p">Contact Us</button>'
-      '<div class="mdv-cu-p" id="mdv-cu-p" role="group" aria-label="Contact MADIVA"><a href="%s" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+91%s">Call MADIVA</a><a href="contact.html#enquiry">Send Enquiry</a></div></div>')%(WA,C['phone2'])
+      '<div class="mdv-cu-p" id="mdv-cu-p" role="group" aria-label="Contact MADIVA"><a href="%s" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+91%s">Call MADIVA</a><a href="contact.html#enquiry">Send Enquiry</a></div></div>')%(WA,C['phone'])
     if fn=='index.html':
         inner=re.sub(r'^<footer class="ft2"[^>]*>|</footer>$','',ftx).strip()
         cons=('<section class="mdv-blk"><h3>Book a consultation</h3><p>Tell us what you need. We will tell you what is involved, in writing.</p><p class="mdv-act"><a class="mdv-btn g" href="%s" target="_blank" rel="noopener">WhatsApp Enquiry</a><a class="mdv-btn" href="tel:+91%s">Customer care: %s</a><a class="mdv-btn" href="contact.html#enquiry">Send Enquiry</a></p></section>'
@@ -647,14 +647,14 @@ page('resource-centre.html','Resource Centre | MADIVA ARTHNITI ADVISORS LLP, Kol
 
 # ---------------- CONTACT ----------------
 box=lambda i,id_,lbl,val,href,ext='': '<a id="%s" href="%s"%s>%s<span><small>%s</small>%s</span></a>'%(id_,href,ext,raw(i),lbl,val)
-body=hero('Contact Us','Call, message or send an enquiry. We reply during office hours.','Contact Us','contact')+('<main id="main"><section class="sec"><div class="wrap two"><div><div class="cbox">%s%s%s%s</div>%s</div>'
+body=hero('Contact Us','Call, message or send an enquiry. We reply during office hours.','Contact Us','contact')+('<main id="main"><section class="sec"><div class="wrap two"><div><div class="cbox">%s%s%s%s%s</div>%s</div>'
  '<form id="enq" class="form" novalidate><span id="enquiry" class="anchor"></span><h2>Send an enquiry</h2><p class="muted">Do not enter PAN, Aadhaar, passwords or bank details here. Your enquiry reaches us by email through a free form service, or opens in WhatsApp for you to send.</p>'
  '<label>Name<input name="name" required maxlength="80" autocomplete="name"></label><label>Mobile<input name="phone" required inputmode="tel" maxlength="15" autocomplete="tel" placeholder="10-digit mobile"></label>'
  '<label>Email (optional)<input name="email" type="email" maxlength="100" autocomplete="email"></label>'
  '<label>Service<select name="service"><option>General enquiry</option>%s</select></label><label>Message<textarea name="message" required rows="4" maxlength="1000"></textarea></label>'
  '<input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn gold" type="submit">Send enquiry</button><p id="fmsg" role="status" class="fmsg"></p></form></div></section>'
  '<section class="sec alt" id="map"><div class="wrap"><h2>Find us</h2><div class="map"><iframe title="Map" src="%s" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div><p><a class="btn navy sm" href="%s" target="_blank" rel="noopener">Open in Google Maps</a></p><p class="muted">%s</p></div></section></main>')%(
- box(PHI,'phone','Corporate Phone',C['phone2_disp'],'tel:+91'+C['phone2']),box(MLI,'email','Corporate Email',C['email2'],'mailto:'+C['email2']),box(WAI,'whatsapp','WhatsApp','Chat on WhatsApp',WA,' target="_blank" rel="noopener"'),box(PIN,'address','Office address',e(C['addr']),MAP,' target="_blank" rel="noopener"'),
+ box(PHI,'phone','Phone',C['phone_disp'],'tel:+91'+C['phone']),box(PHI,'care','Customer Care','+91 90512 34504','tel:+919051234504'),box(WAI,'whatsapp','WhatsApp','Chat on WhatsApp',WA,' target="_blank" rel="noopener"'),box(MLI,'email','Email',C['email'],'mailto:'+C['email']),box(PIN,'address','Office address',e(C['addr']),MAP,' target="_blank" rel="noopener"'),
  ('<p class="muted">Office hours: %s</p>'%C['hours'] if not C['hours'].startswith('[') else ''),''.join('<option>%s</option>'%l for f,l,k,s in SERVICE_AZ),MAPEMBED,MAP,e(C['addr']))
 import directory
 body=body.replace('<main id="main">','<main id="main">'+directory.build(C,WA,e),1)
