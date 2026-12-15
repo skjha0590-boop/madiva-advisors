@@ -1,0 +1,95 @@
+{
+ "_note": "Official sources only. A source that cannot be read is reported as failed in data/ticker-status.json; nothing is invented.",
+ "sources": [
+  {
+   "id": "pib",
+   "name": "PIB - Press Information Bureau",
+   "kind": "rss",
+   "authority": "Press Information Bureau",
+   "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
+   "alt_urls": [
+    "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"
+   ]
+  },
+  {
+   "id": "gst-portal",
+   "name": "GST Portal - News and Updates",
+   "kind": "html",
+   "authority": "GSTN",
+   "url": "https://www.gst.gov.in/newsandupdates",
+   "default_category": "GST"
+  },
+  {
+   "id": "cbic",
+   "name": "CBIC - What's New",
+   "kind": "html",
+   "authority": "CBIC",
+   "url": "https://www.cbic.gov.in/",
+   "default_category": "GST"
+  },
+  {
+   "id": "cbic-gst",
+   "name": "CBIC GST - Notifications",
+   "kind": "html",
+   "authority": "CBIC",
+   "url": "https://cbic-gst.gov.in/",
+   "default_category": "GST"
+  },
+  {
+   "id": "incometax",
+   "name": "Income Tax e-Filing - Latest news",
+   "kind": "html",
+   "authority": "Income Tax Department",
+   "url": "https://www.incometax.gov.in/iec/foportal/latest-news",
+   "default_category": "Income Tax"
+  },
+  {
+   "id": "incometax-press",
+   "name": "Income Tax Department - Press releases",
+   "kind": "html",
+   "authority": "Income Tax Department / CBDT",
+   "url": "https://incometaxindia.gov.in/Pages/communications/press-releases.aspx",
+   "default_category": "Income Tax"
+  },
+  {
+   "id": "tdscpc",
+   "name": "TDS-CPC (TRACES) - News",
+   "kind": "html",
+   "authority": "TDS-CPC / TRACES",
+   "url": "https://www.tdscpc.gov.in/app/login.xhtml",
+   "default_category": "TDS / TCS"
+  },
+  {
+   "id": "mca",
+   "name": "MCA - Latest announcements",
+   "kind": "html",
+   "authority": "Ministry of Corporate Affairs",
+   "url": "https://www.mca.gov.in/content/mca/global/en/home.html",
+   "default_category": "ROC / MCA"
+  },
+  {
+   "id": "epfo",
+   "name": "EPFO - Latest updates",
+   "kind": "html",
+   "authority": "EPFO",
+   "url": "https://www.epfindia.gov.in/site_en/index.php",
+   "default_category": "EPF"
+  },
+  {
+   "id": "esic",
+   "name": "ESIC - Latest updates",
+   "kind": "html",
+   "authority": "ESIC",
+   "url": "https://www.esic.gov.in/",
+   "default_category": "ESI"
+  },
+  {
+   "id": "wb-pt",
+   "name": "West Bengal Directorate of Commercial Taxes - Notifications",
+   "kind": "html",
+   "authority": "Government of West Bengal",
+   "url": "https://www.wbcomtax.gov.in/",
+   "default_category": "West Bengal PT"
+  }
+ ]
+}
