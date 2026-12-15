@@ -119,8 +119,7 @@ def _restructure(fn,body):
         repl=pop+contact
     else:
         slim=('<footer class="mdv-slim" aria-label="Site notices"><div class="wrap"><p>&copy; <span id="yr">2026</span> %s &middot; <a href="legal.html">Legal &amp; Regulatory Disclosures</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="disclaimer.html">Disclaimer</a> &middot; <a href="index.html">Home</a></p><p>This website is not an official government website. Professional disclaimer and full company details are available on the <a href="legal.html">Legal page</a> and the <a href="index.html">homepage</a>.</p></div></footer>')%C['name']
-        acc='' if fn in ('account.html','apps.html') else HOME_ACCESS
-        repl=acc+slim+contact
+        repl=slim+contact
     body=body.replace(ftx,repl,1)
     body=body.replace('</head>','<link rel="stylesheet" href="assets/mdv-ui.css?v=20261226"></head>',1)
     body=body.replace('</body>','<script src="assets/mdv-ui.js?v=20261226" defer></script></body>',1)
