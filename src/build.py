@@ -152,9 +152,12 @@ if(cu&&cb){cb.addEventListener('click',function(e){e.stopPropagation();var o=cu.
 if(!p||!t)return;function st(s){p.classList.remove('open','min');if(s==='open'||s==='big')p.classList.add('open');if(s==='min')p.classList.add('min');p.classList.toggle('big',s==='big');t.style.display=(s==='closed')?'':'none';t.setAttribute('aria-expanded',s!=='closed');if(s==='open'||s==='big'){var b=p.querySelector('.mdv-body');if(b)b.scrollTop=0}}
 t.onclick=function(){st('open')};d.getElementById('mdv-x').onclick=function(){st('closed');t.focus()};d.getElementById('mdv-min').onclick=function(){st(p.classList.contains('min')?'open':'min')};d.getElementById('mdv-max').onclick=function(){st(p.classList.contains('big')?'open':'big')};
 d.addEventListener('keydown',function(e){if(e.key==='Escape'&&(p.classList.contains('open')||p.classList.contains('min'))){st('closed');t.focus()}});st('closed')})();"""
+GA_TAG='<head><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TS4P9LVB"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());</script>'
 def write(fn,body):
     body=_restructure(fn,body)
     body=re.sub(r'https://images\.unsplash\.com/[^"\'\s)<]*',_hd,body)
+    if 'noindex' not in body and fn not in ('404.html','offline.html') and not fn.startswith('google') and 'googletagmanager.com/gtm.js' not in body:
+        body=body.replace('<head>',GA_TAG,1)
     ALLPAGES.append(fn); open(os.path.join(OUT,fn),'w',encoding='utf-8').write(body)
 def canon(fn): return '<link rel="canonical" href="%s/%s">'%(SITE_URL,fn if fn!='index.html' else '') if SITE_URL else ''
 def head(fn,title,desc,extra='',ogimg='assets/og-image.jpg'):
