@@ -171,3 +171,4 @@ def build(e):
     out = out.replace('@@ART@@', '').replace('@@PANEL@@', '')
     out = CC.EXTRA + out
     return out
+# card style aligned with corporate hero card
