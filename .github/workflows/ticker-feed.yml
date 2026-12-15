@@ -1,0 +1,37 @@
+name: Notification ticker feed
+# Collects official GST, Income Tax, TDS/TCS, ROC/MCA, LLP, EPF, ESI and West Bengal PT updates every 3 hours.
+# Always writes data/ticker-status.json so the real state of every source is visible. Never invents items.
+on:
+  schedule:
+    - cron: '20 */3 * * *'
+  workflow_dispatch: {}
+permissions: {contents: write, actions: write, issues: write}
+concurrency: {group: ticker-feed, cancel-in-progress: false}
+jobs:
+  ticker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Collect official updates (one retry after 3 minutes if no source could be read)
+        run: |
+          python tools/ticker/build_ticker.py || { echo "No source readable; retrying in 3 minutes"; sleep 180; python tools/ticker/build_ticker.py; }
+      - name: Save feed and status
+        if: always()
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          git config user.name "madiva-ticker-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/ticker-feed.json data/ticker-status.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "No data change"; else git commit -m "Ticker feed $(date -u +%Y-%m-%dT%H:%MZ)"; git pull --rebase origin main; git push origin HEAD:main; gh workflow run pages.yml --ref main || true; fi
+      - name: Open an issue if the run failed
+        if: failure()
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          T="Ticker feed failed"
+          N=$(gh issue list --state open --search "Ticker feed failed in:title" --json number --jq '.[0].number' 2>/dev/null || true)
+          B="No official source could be read. The website keeps the last good feed and shows its last successful update date. Details: $RUN"
+          if [ -n "$N" ]; then gh issue comment "$N" --body "$B" || true; else gh issue create --title "Ticker feed failed" --body "$B" || true; fi
