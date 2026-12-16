@@ -1,0 +1,29 @@
+# Services ticker shown directly below the homepage hero (homepage only).
+CSS = """
+.svt{position:relative;overflow:hidden;height:44px;display:flex;align-items:center;background:var(--svt-bg,#0E1F3D);color:var(--svt-fg,#F3E6C4);transition:background-color 2.5s ease,color 2.5s ease;border:0;font-family:inherit}
+.svt-track{display:flex;flex:none;width:max-content;animation:svt-move 70s linear infinite;will-change:transform}
+.svt-grp{display:flex;flex:none;align-items:center}
+.svt-i{flex:none;padding:0 18px;font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;line-height:44px}
+.svt-d{flex:none;color:var(--svt-ac,#DDB760);font-size:15px;line-height:44px;transition:color 2.5s ease}
+.svt:before,.svt:after{content:"";position:absolute;top:0;bottom:0;width:48px;z-index:2;pointer-events:none}
+.svt:before{left:0;background:linear-gradient(90deg,var(--svt-bg,#0E1F3D),transparent)}
+.svt:after{right:0;background:linear-gradient(270deg,var(--svt-bg,#0E1F3D),transparent)}
+@keyframes svt-move{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+@media(max-width:820px){.svt{height:40px}.svt-i{font-size:12px;letter-spacing:.16em;padding:0 14px;line-height:40px}.svt-d{line-height:40px}.svt-track{animation-duration:55s}}
+@media(max-width:480px){.svt-i{font-size:11px;letter-spacing:.12em;padding:0 11px}.svt-track{animation-duration:45s}}
+@media(prefers-reduced-motion:reduce){.svt{height:auto;min-height:40px;padding:8px 14px;justify-content:center}.svt-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center}.svt-grp[aria-hidden=true]{display:none}.svt-grp{flex-wrap:wrap;justify-content:center}.svt-i{line-height:1.8;padding:0 10px}.svt-d{line-height:1.8}.svt:before,.svt:after{display:none}.svt,.svt-d{transition:none}}
+"""
+ITEMS = ["INCOME TAX", "GST", "TDS &amp; TCS", "ROC &amp; MCA", "ACCOUNTING", "AUDIT SUPPORT"]
+def _grp(hidden):
+    one = ''.join('<span class="svt-i">%s</span><span class="svt-d" aria-hidden="true">&bull;</span>' % t for t in ITEMS)
+    return '<div class="svt-grp"%s>%s</div>' % (' aria-hidden="true"' if hidden else '', one * 3)
+JS = """(function(){var el=document.getElementById('svt');if(!el)return;
+function hsl(h,s,l){return 'hsl('+h.toFixed(1)+','+s+'%,'+l+'%)'}
+function dayNo(d){var a=new Date(d.getFullYear(),0,0);return Math.floor((d-a)/864e5)}
+function apply(){var d=new Date(),n=dayNo(d),h=(n*137.508)%360,s=el.style;
+s.setProperty('--svt-bg',hsl(h,42,14));s.setProperty('--svt-fg',hsl(h,55,90));s.setProperty('--svt-ac',hsl(h,70,72));el.setAttribute('data-day',n);}
+apply();
+function sched(){var n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,2)-n;setTimeout(function(){apply();sched()},Math.min(t,2147483000))}
+sched();document.addEventListener('visibilitychange',function(){if(!document.hidden)apply()});})();"""
+def build():
+    return ('<div class="svt" id="svt" role="region" aria-label="MADIVA services"><div class="svt-track">%s%s</div></div><style>%s</style><script>%s</script>' % (_grp(False), _grp(True), CSS, JS))
