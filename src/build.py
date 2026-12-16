@@ -1078,3 +1078,45 @@ def _generic_hero():
         h=h[:m.start()]+'<section class="phero"%s><div class="wrap cg-hero2"><div>%s<h1>%s</h1>%s</div><div>%s</div></div></section>'%(m.group(1),m.group(2),m.group(3),m.group(4),card)+h[m.end():]
         open(p,'w',encoding='utf-8').write(h);print('hero',fn)
 _generic_hero()
+
+# ---------------- PREMIUM GLOBAL FOOTER BAR (build/deployment timestamp, IST) ----------------
+def _global_footer_pass():
+    import datetime as _dt, glob as _gl, json as _js
+    IST=_dt.timezone(_dt.timedelta(hours=5,minutes=30))
+    now=_dt.datetime.now(_dt.timezone.utc).astimezone(IST)
+    h12=now.strftime('%I').lstrip('0') or '12'
+    stamp='%s | %s:%s %s IST'%(now.strftime('%d-%m-%Y'),now.strftime('%I'),now.strftime('%M'),now.strftime('%p'))
+    iso=now.strftime('%Y-%m-%dT%H:%M:%S+05:30')
+    css=('<style id="mdv-meta-css">.mdv-meta{background:#0A1830;color:#cfd6e4;border-top:3px solid #B8892B;font-family:Georgia,"Times New Roman",serif;font-size:13.5px;line-height:1.55;margin:0;padding:0}'
+     '.mdv-meta .mm-r1{display:grid;grid-template-columns:1.25fr 1fr 1.25fr;gap:10px 24px;max-width:1240px;margin:0 auto;padding:16px 20px 14px;align-items:center}'
+     '.mdv-meta .mm-r1>p{margin:0}.mdv-meta .mm-c{text-align:center}.mdv-meta .mm-rt{text-align:right}'
+     '.mdv-meta b{color:#E3CB92;font-weight:600;letter-spacing:.02em}.mdv-meta time{color:#FFFDF8;white-space:nowrap}'
+     '.mdv-meta .mm-r2{background:#0E1F3D;border-top:1px solid rgba(184,137,43,.45);padding:10px 20px 74px;text-align:center;font-size:12.5px;color:#b9c3d6}.mdv-meta .mm-r2 p{margin:0 auto;max-width:1240px}'
+     '.mdv-meta a{color:#E3CB92;text-decoration:none;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}.mdv-meta a:hover,.mdv-meta a:focus-visible{color:#FFFDF8;border-bottom-color:#B8892B}'
+     '.mdv-slim{padding-bottom:16px!important}'
+     '.mdv-top{position:fixed;left:14px;bottom:14px;z-index:9980;width:46px;height:46px;border-radius:50%;border:1.5px solid #B8892B;background:linear-gradient(135deg,#0A1830,#12284D);color:#E3CB92;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,background .2s,color .2s,visibility .25s;box-shadow:0 6px 18px rgba(10,24,48,.35);padding:0}'
+     '.mdv-top.on{opacity:1;visibility:visible;transform:none}.mdv-top:hover,.mdv-top:focus-visible{background:#B8892B;color:#0A1830;transform:translateY(-2px)}.mdv-top svg{display:block}'
+     '@media(max-width:820px){.mdv-meta .mm-r1{grid-template-columns:1fr;text-align:center;gap:6px;padding:14px 16px 10px}.mdv-meta .mm-rt{text-align:center}.mdv-meta .mm-r2{padding:10px 16px 74px}}'
+     '@media(prefers-reduced-motion:reduce){.mdv-top,.mdv-meta a{transition:none}}</style>')
+    brand='MADIVA ARTHNITI ADVISORS&trade; LLP'
+    bar=('<footer class="mdv-meta" id="mdv-meta" aria-label="Copyright and website information"><div class="mm-r1">'
+     '<p>&copy; <span id="mdv-yr">%s</span> <b>%s</b>. All Rights Reserved.</p>'
+     '<p class="mm-c">Website Last Updated: <time datetime="%s">%s</time></p>'
+     '<p class="mm-rt">Designed and Developed by <b>%s</b></p></div>'
+     '<div class="mm-r2"><p>Responsive website, best viewed on the current versions of Microsoft Edge, Google Chrome, Mozilla Firefox and Safari on desktop, tablet and mobile.</p></div></footer>'
+     '<button type="button" class="mdv-top" id="mdv-top" aria-label="Back to top" title="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>'
+     '<script>(function(){try{var y=document.getElementById("mdv-yr");if(y)y.textContent=new Date().getFullYear();var b=document.getElementById("mdv-top");if(!b)return;function f(){b.classList.toggle("on",(window.pageYOffset||document.documentElement.scrollTop)>320)}window.addEventListener("scroll",f,{passive:true});f();b.addEventListener("click",function(){var r=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollTo({top:0,behavior:r?"auto":"smooth"})})}catch(e){}})();</script>')%(str(now.year),brand,iso,stamp,brand)
+    n=0
+    for p in _gl.glob(os.path.join(OUT,'**','*.html'),recursive=True):
+        if os.path.basename(p).startswith('google'): continue
+        h=open(p,encoding='utf-8').read()
+        if 'id="mdv-meta"' in h or '</body>' not in h: continue
+        h=re.sub(r'(<footer class="mdv-slim"[^>]*><div class="wrap"><p>)&copy; <span id="yr">2026</span> .*?&middot; (?=<a href="legal.html">)',r'\1',h,count=1,flags=re.S)
+        i=h.rindex('</body>')
+        h=h[:i]+bar+h[i:]
+        j=h.index('</head>') if '</head>' in h else -1
+        if j>=0: h=h[:j]+css+h[j:]
+        open(p,'w',encoding='utf-8').write(h); n+=1
+    open(os.path.join(OUT,'build-info.json'),'w').write(_js.dumps({'last_updated_ist':stamp,'iso':iso,'source':'deployment build'}))
+    print('footer bar',n,'pages',stamp)
+_global_footer_pass()
