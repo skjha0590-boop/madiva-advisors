@@ -61,5 +61,3 @@ html.hc .btn.gold,html.hc .qa-reg{background:#FFD35A;color:#000;border:2px solid
 html.hc .qa-login{border:2px solid #000}
 @media(prefers-reduced-motion:reduce){.qa-i,.qa-b{transition:none}}
 .goog-te-banner-frame,#goog-gt-tt,.goog-te-balloon-frame,.skiptranslate iframe{display:none!important}body{top:0!important}#google_translate_element{display:none}
-.hd .brand b{font-family:"Playfair Display","Cormorant Garamond",Georgia,serif;font-weight:700;font-size:clamp(.98rem,1.6vw,1.4rem);letter-spacing:.03em;line-height:1.1}
-.hd .brand small{font-family:"Playfair Display","Cormorant Garamond",Georgia,serif;font-size:clamp(.6rem,1vw,.82rem);letter-spacing:.22em;font-weight:700;margin-top:2px}
