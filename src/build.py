@@ -440,8 +440,8 @@ body=hero('About Us','One firm. Every compliance. Partner-led.','About Us','abou
  '<p class="muted">Quality and confidentiality: law checked for the period; reconciled before filing; partner maker-checker review; every working documented; data used only for your work; nothing shared without consent. Technology: TallyPrime, Excel with control checks, government portals and digital signatures.</p></div></section>'
  '<section class="sec alt" id="values"><div class="wrap"><h2>Our values</h2><div class="hgrid">%s</div></div></section>'
  '<section class="sec" id="team"><div class="wrap"><h2>Leadership and team</h2><div class="team">%s</div></div></section>'
- '<section class="sec alt" id="why"><div class="wrap"><h2>Why choose MADIVA</h2><div class="prg">%s</div><h3 class="mt">Whom we serve</h3><div class="chips l">%s</div><h3 class="mt">Industries we know</h3><div class="chips l">%s</div><h3 class="mt">GST footprint: eleven states</h3><div class="chips l">%s</div><p class="muted">Figures are approximate. In keeping with our duty of confidentiality, no client is named.</p></div></section>%s</main>')%(
- C['name'],C['name'],ARTHNITI,img('story',720,520,'Office'),C['name'],C['llpin'],e(C['addr']),hcards(MODELS),hcards(VALUES),team,prom,ul(SERVE),ul(INDUSTRIES),ul(STATES),cta())
+ '%s%s</main>')%(
+ C['name'],C['name'],ARTHNITI,img('story',720,520,'Office'),C['name'],C['llpin'],e(C['addr']),hcards(MODELS),hcards(VALUES),team,__import__('whychoose').section(PROMISES,SERVE,INDUSTRIES,STATES),cta())
 page('about.html','About Us | MADIVA ARTHNITI ADVISORS LLP, Kolkata','About MADIVA ARTHNITI ADVISORS LLP: who we are, our approach, values, leadership and why clients choose us. Partner-led tax, GST, accounts and compliance in Kolkata.','about.html',body)
 
 # ---------------- SERVICES INDEX ----------------
