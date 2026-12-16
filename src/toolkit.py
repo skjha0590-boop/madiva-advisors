@@ -534,6 +534,7 @@ GROUPS = [
         ('GST Compliance Calendar', 'master-compliance-calendar.html#dept=GST', 'cal', 'Returns and due dates', ''),
         ('GST Acts &amp; Notifications', 'gst-acts-notifications.html', 'chart', 'Law, forms, sources', '')]),
     ('TDS &amp; TCS', 'tds', 'doc', 'TDS and TCS tools', [
+        ('TDS &amp; TCS Suite', 'tds-tcs-suite.html', 'chart', 'Master, computation, registers, Excel, PDF', ''),
         ('TDS Calculator', 'calc-tds.html', 'calc', 'Section 393 table', ''),
         ('TDS Interest Calculator', 'calc-tds-interest.html', 'clock', 'Late deduction and deposit', ''),
         ('TDS Due Date Calendar', 'master-compliance-calendar.html#dept=TDS', 'cal', 'Returns and payments', ''),
