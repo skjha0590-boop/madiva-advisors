@@ -23,7 +23,7 @@ def html():
     return ('<div class="mp" id="mdv-promo" role="dialog" aria-modal="true" aria-labelledby="mp-h" aria-describedby="mp-d" hidden>'
     '<div class="mp-box" tabindex="-1"><button type="button" class="mp-x" aria-label="Close promotional pop-up">&times;</button>'
     '<div class="mp-hd"><img src="assets/logo.png" alt="MADIVA ARTHNITI ADVISORS LLP official logo" width="84" height="84">'
-    '<div><p class="mp-br">MADIVA ARTHNITI ADVISORS LLP</p><h2 id="mp-h">ONE PLATFORM. COMPLETE TAX &amp; COMPLIANCE SOLUTIONS.</h2>'
+    '<div><p class="mp-br">MADIVA ARTHNITI ADVISORS LLP</p><h2 id="mp-h">INTEGRATED TAX, FINANCE &amp; CORPORATE ADVISORY</h2>'
     '<p class="mp-k">YOUR COMPLIANCE. SIMPLIFIED.</p>'
     '<p class="mp-d" id="mp-d">Your professional partner for Income Tax, GST, accounting, statutory compliance and corporate advisory services.</p></div></div>'
     '<div class="mp-bd"><ul class="mp-g4">%s</ul><ul class="mp-g3">%s</ul></div>'
@@ -42,7 +42,7 @@ CSS=r"""
 .mp-hd{display:flex;gap:20px;align-items:center;padding:26px 64px 20px 28px;border-bottom:1px solid rgba(198,161,91,.45)}
 .mp-hd img{flex:none;border-radius:50%;border:2px solid #C6A15B;background:#fff}
 .mp-br{margin:0 0 6px;color:#C6A15B;font-size:12.5px;letter-spacing:.2em;font-weight:700}
-.mp-hd h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(20px,2.7vw,30px);line-height:1.2;color:#FFFDF8;letter-spacing:.01em}
+.mp-hd h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:10px;line-height:1.4;font-weight:600;color:#FFFDF8;letter-spacing:.16em}
 .mp-k{margin:8px 0 0;color:#E3CB92;font-size:13px;letter-spacing:.16em;font-weight:700}
 .mp-d{margin:6px 0 0;color:#d9dfec;font-size:14.5px;line-height:1.5;max-width:640px}
 .mp-bd{padding:20px 28px 6px}
@@ -98,4 +98,3 @@ document.addEventListener('keydown',function(e){if(P.hidden)return;if(e.key==='E
  if(e.key==='Tab'){var f=foc();if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&(document.activeElement===a||!P.contains(document.activeElement))){e.preventDefault();z.focus();}else if(!e.shiftKey&&(document.activeElement===z||!P.contains(document.activeElement))){e.preventDefault();a.focus();}}});
 if(due()){setTimeout(function(){if(!document.querySelector('.pwa-dlg.show'))open();},500);}
 })();"""
-# rebuild 1797416405
