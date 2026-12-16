@@ -1136,3 +1136,4 @@ def _global_footer_pass():
     open(os.path.join(OUT,'build-info.json'),'w').write(_js.dumps({'last_updated_ist':stamp,'iso':iso,'source':'deployment build'}))
     print('footer bar',n,'pages',stamp)
 _global_footer_pass()
+# deploy retry 5
