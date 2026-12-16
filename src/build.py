@@ -371,7 +371,8 @@ HOME_GROUP='<section class="obg" aria-labelledby="obg-h"><style>.obg{background:
 MOVED_HOME=''
 HOME_ACCESS='<section class="mdv-home-access"><div class="wrap"><div class="mdv-cards"><article class="mdv-card mdv-ha"><h3>MADIVA APP</h3><p>Install, access and share the official MADIVA application.</p><p class="mdv-act"><a class="mdv-btn g" href="apps.html">Install / Share MADIVA App</a></p></article><article class="mdv-card mdv-ha"><h3>MADIVA ACCOUNT</h3><p>Create your secure MADIVA account and access authorised professional services.</p><p class="mdv-act"><a class="mdv-btn g" href="account.html">Login</a><a class="mdv-btn" href="account.html#reg">Create New Account</a></p></article></div></div></section>'
 HOME_HOW='<section class="sec dark"><div class="wrap"><p class="eyebrow">How we work</p><h2>A method, not a rush</h2><div class="stps">%s</div></div></section>'%steps
-HOME_INS='<section class="sec alt" id="insights"><div class="wrap"><div class="sh"><div><p class="eyebrow dk">Insights</p><h2>Latest from our knowledge centre</h2></div><a class="btn navy" href="insights.html">All insights</a></div><div class="pgrid">%s</div></div></section>'%ins_cards
+import knowledge_center as KC
+HOME_INS=KC.home_section(img,ARR,raw,U,PH)
 _NAVI={
 'about':'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
 'services':'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
@@ -573,6 +574,16 @@ chips='<button class="chip on" data-cat="">All</button>'+''.join('<button class=
 body=hero('Insights and Knowledge Centre','Evergreen guides on tax, accounting and compliance, reviewed on the date shown.','Insights','insights')+('<main id="main"><section class="sec"><div class="wrap"><div class="filt"><input id="q" type="search" placeholder="Search insights" aria-label="Search insights"><div class="chips2">%s</div></div><div class="pgrid three" id="arts">%s</div><p id="none" class="muted" hidden>No articles match your search.</p>'
  '<p class="muted">These guides are general information, not professional advice. We do not publish unverified news. Dated notification-based updates are added only after checking the official source.</p></div></section>%s</main>')%(chips,cards,cta())
 page('insights.html','Insights and Knowledge Centre | MADIVA ARTHNITI ADVISORS LLP','Guides on GST, income tax, MCA and ROC, regulatory compliance, accounting and audit, and business finance, from MADIVA ARTHNITI ADVISORS LLP, Kolkata.','insights.html',body)
+# ---- Knowledge Centre: listing + static article pages (published articles only)
+page('knowledge.html','Knowledge Centre: GST, Income Tax, TDS and MCA Updates | MADIVA ARTHNITI ADVISORS LLP','Official updates and explanatory articles on GST, income tax, TDS and TCS, and MCA, ROC and corporate compliance, from MADIVA ARTHNITI ADVISORS LLP, Kolkata.','knowledge.html',KC.listing_body(hero('Knowledge Centre','Updates and explanatory articles on GST, income tax, TDS and TCS, and MCA and ROC compliance.','Knowledge Centre','insights'),cta(),U,PH))
+_kc_rows=KC.fetch_articles()
+os.makedirs(OUT+'/knowledge',exist_ok=True)
+for _a in _kc_rows:
+    _fn='knowledge/%s.html'%_a['slug']
+    _m,_ld=KC.article_page(_a,SITE_URL,U,PH)
+    _h=head(_fn,_a['title']+' | MADIVA ARTHNITI ADVISORS LLP',_a['description'],_ld).replace('<head>','<head><base href="/">',1)
+    write(_fn,_h+header('knowledge.html')+_m+footer())
+print('knowledge: %d article page(s) built'%len(_kc_rows))
 for a in ARTICLES:
     sid,cat,ttl,k,dt,summ,paras=a
     rel=''.join('<li><a href="insight-%s.html">%s</a></li>'%(x[0],x[2]) for x in ARTICLES if x[0]!=sid)[:2000]
@@ -838,7 +849,7 @@ for _fn,_p in _seo.PAGES.items():
     page(_fn,_p['title'],_p['desc'],_fn,_seo.build(_fn,_p,hero,cta,e))
 body=hero('Photo credits','Photographs on this website are free-licence images.','Credits','about')+'<main id="main"><section class="sec"><div class="wrap"><p>Photographs are provided by contributors on <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a> under the Unsplash License, which allows free use. We thank the photographers. The photographs are used for illustration only. They do not show our partners, staff or clients, and no endorsement is implied.</p><p class="muted">Image identifiers used: %d images, each hosted by Unsplash. No photograph or text from any other firm\'s website has been used.</p></div></section></main>'%len(ids)
 page('credits.html','Photo credits | MADIVA ARTHNITI ADVISORS LLP','Photo credits for MADIVA ARTHNITI ADVISORS LLP website.','credits.html',body)
-write('404.html',head('404.html','Page not found | MADIVA ARTHNITI ADVISORS LLP','Page not found')+header('')+hero('Page not found','The page you are looking for does not exist.',None,'about')+'<main id="main"><section class="sec"><div class="wrap"><a class="btn gold" href="index.html">Go to Home</a></div></section></main>'+footer())
+write('404.html',head('404.html','Page not found | MADIVA ARTHNITI ADVISORS LLP','Page not found')+header('')+hero('Page not found','The page you are looking for does not exist.',None,'about')+'<span id="kc-404" hidden></span><link rel="stylesheet" href="assets/knowledge.css?v=1">'+KC.cfg_script(U,PH)+'<main id="main"><section class="sec"><div class="wrap"><a class="btn gold" href="index.html">Go to Home</a></div></section></main><script src="assets/knowledge.js?v=1" defer></script>'+footer())
 open(OUT+'/robots.txt','w').write('User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /client-dashboard.html\nDisallow: /client-login.html\nDisallow: /client-signup.html\n'+('Sitemap: %s/sitemap.xml\n'%SITE_URL if SITE_URL else ''))
 if SITE_URL:
     open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>%s/%s</loc><lastmod>%s</lastmod></url>'%(SITE_URL,'' if f=='index.html' else f,__import__('datetime').date.today().isoformat()) for f in ALLPAGES if f not in('qr.html','404.html','client-dashboard.html','client-login.html','client-signup.html') and 'noindex' not in open(os.path.join(OUT,f),encoding='utf-8').read())+'</urlset>')
