@@ -670,6 +670,7 @@ body+='<script>(function(){var $=function(i){return document.getElementById(i)},
 page('tools.html','Tools and Quick Guides | MADIVA ARTHNITI ADVISORS LLP','Free GST calculator and quick guides to the GST, income tax, TRACES and MCA portals.','tools.html',body.replace('%%','%'))
 __import__('toolkit').build_pages(page,hero,cta,OUT)
 __import__('gstcentre_pages').build_pages(page,hero,cta,OUT)
+__import__('acctpages').build_pages(page,hero,cta,OUT)
 __import__('security').write_headers(OUT)
 
 # ---------------- LEGAL ----------------
@@ -771,6 +772,11 @@ _rc=('<main id="main"><section class="rc"><div class="rc-w" id="rc-root"><div cl
  '<p class="rc-note">Links open the official websites or platforms in a new tab. Items marked <b>Official Government Portal</b> are government websites; items marked <b>Private Platform</b> are commercial services and are not government portals. A resource shows a Verified date only after an administrator has checked its destination. MADIVA ARTHNITI ADVISORS&trade; LLP is not part of, or endorsed by, any government body or listed organisation; names and logos belong to their owners. No password, OTP or account detail is requested or stored by this website.</p></div></section></main>'
  '<script src="assets/resource-data.js?v=20261234"></script><script src="assets/resource-embed.js?v=20261228"></script><script src="assets/resource-centre.js?v=20261228" defer></script>')
 page('resource-centre.html','Resource Centre | MADIVA ARTHNITI ADVISORS LLP, Kolkata','MADIVA Resource and Government Portal Centre: official government departments, statutory compliance platforms, professional tools and financial institutions in one searchable directory.','resource-centre.html',rc_hero(hero('MADIVA RESOURCE & GOVERNMENT PORTAL CENTRE','Your centralised gateway to official government departments, statutory compliance platforms, professional tools, financial institutions and essential business resources.','Resource Centre','about'))+_rc)
+
+# ---------------- COMPANY SEARCH (open data) ----------------
+import company_search as _cs
+_csld='<script type="application/ld+json">%s</script>'%json.dumps({"@context":"https://schema.org","@type":"WebApplication","name":"MADIVA Company Search","url":SITE_URL+"/company-search.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","description":"Search Indian companies by name or CIN using Government open data.","provider":{"@type":"Organization","name":"MADIVA ARTHNITI ADVISORS LLP"}})
+page('company-search.html','Company Search by Name or CIN | MADIVA ARTHNITI ADVISORS LLP, Kolkata','Search Indian companies by name or CIN on MADIVA using Government open data (MCA company master, data.gov.in). Free, no login. West Bengal first.','resource-centre.html',hero('Company Search','Find a company by name or CIN using Government open data, without leaving MADIVA. No login needed.','Company Search','resource')+_cs.build(),_csld)
 
 # ---------------- CONTACT ----------------
 box=lambda i,id_,lbl,val,href,ext='': '<a id="%s" href="%s"%s>%s<span><small>%s</small>%s</span></a>'%(id_,href,ext,raw(i),lbl,val)

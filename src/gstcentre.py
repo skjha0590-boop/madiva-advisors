@@ -166,12 +166,14 @@ CSS = r"""
 #inv-sheet .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
 #inv-sheet .box{border:1px solid #9aa3b5;padding:7px}
 #inv-sheet .box h4{margin:0 0 3px;font-size:11px;color:#8a6a1f;letter-spacing:.1em;text-transform:uppercase}
-#inv-sheet .ft{display:flex;justify-content:space-between;gap:12px;margin-top:10px}
+#inv-sheet .ifoot{display:flex;justify-content:space-between;gap:12px;margin-top:10px}
 #inv-sheet .sig{text-align:right;margin-top:26px}
+#inv-sheet.l2{border:2px solid #B8892B;font-family:Georgia,serif}#inv-sheet.l2 .ih{border-bottom:1px solid #B8892B}#inv-sheet.l2 .it-title{background:#B8892B;color:#0E1F3D}#inv-sheet.l2 th{background:#F3E7C4}
+#inv-sheet.l3{background:#FBF8F0;border:1px solid #d9d2bf}#inv-sheet.l3 .ih{border-bottom:1px solid #0E1F3D}#inv-sheet.l3 .it-title{background:transparent;color:#0E1F3D;border-top:1px solid #0E1F3D;border-bottom:1px solid #0E1F3D}#inv-sheet.l3 th{background:transparent;border-bottom:2px solid #0E1F3D}#inv-sheet.l3 td,#inv-sheet.l3 th{border-left:0;border-right:0}
 @media print{
- body *{visibility:hidden}
- #inv-sheet,#inv-sheet *{visibility:visible}
- #inv-sheet{position:absolute;left:0;top:0;width:100%;border:0;padding:0;overflow:visible}
+ html.gx-printing body>*:not(#gx-prt){display:none!important}
+ #gx-prt{padding-right:3mm;box-sizing:border-box}#gx-prt #inv-sheet{position:static;width:100%;border:0;padding:0;overflow:visible}
+ #gx-prt #inv-sheet{box-sizing:border-box;max-width:100%;font-size:10px}#gx-prt #inv-sheet th,#gx-prt #inv-sheet td{font-size:9.5px;padding:3px 4px;word-break:break-word}#gx-prt #inv-sheet td.n{white-space:normal}#gx-prt #inv-sheet .two,#gx-prt #inv-sheet .ih{max-width:100%}#gx-prt #inv-sheet table{page-break-inside:auto;max-width:100%}#gx-prt #inv-sheet tr,#gx-prt #inv-sheet .two,#gx-prt #inv-sheet .ifoot{page-break-inside:avoid}#gx-prt #inv-sheet thead{display:table-header-group}
  @page{size:A4;margin:12mm}
 }
 """

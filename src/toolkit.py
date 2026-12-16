@@ -530,6 +530,7 @@ GROUPS = [
         ('GST Invoice Generator', 'gst-invoice-generator.html', 'doc', 'Invoice, notes, challan', ''),
         ('GST Calculators', 'gst-calculators.html', 'calc', 'Rules 37, 42, 43 and more', ''),
         ('GST Reconciliation', 'gst-reconciliation-tools.html', 'sync', 'GSTR-1, 2B, ITC, HSN', ''),
+        ('GST Return Workings', 'gst-return-workings.html', 'chart', 'GSTR-1, 3B workings, Excel and PDF', ''),
         ('GST Compliance Calendar', 'master-compliance-calendar.html#dept=GST', 'cal', 'Returns and due dates', ''),
         ('GST Acts &amp; Notifications', 'gst-acts-notifications.html', 'chart', 'Law, forms, sources', '')]),
     ('TDS &amp; TCS', 'tds', 'doc', 'TDS and TCS tools', [
@@ -543,6 +544,8 @@ GROUPS = [
         ('ROC Filing Guide', 'insight-annual-roc-filings.html', 'book', 'Annual filings at a glance', ''),
         ('Director Compliance Guide', 'director-compliance-guide.html', 'user', 'DIN, KYC, disclosures', '')]),
     ('Accounting Tools', 'acc', 'cash', 'Accounting tools', [
+        ('Payroll &amp; HR Tools', 'accounting-tools.html', 'cash', 'Salary slip, rent receipt, F&amp;F, CTC', ''),
+        ('Payroll Compliance', 'payroll-compliance-tools.html', 'user', 'Employees, PF/ESI, salary TDS, Form 16 tracker', ''),
         ('Gratuity Calculator', 'calc-gratuity.html', 'cash', 'Code on Social Security', ''),
         ('Depreciation Calculator', 'calc-depreciation.html', 'chart', 'SLM and WDV schedule', ''),
         ('EMI Calculator', 'calc-emi.html', 'calc', 'Instalment and schedule', ''),

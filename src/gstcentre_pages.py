@@ -177,24 +177,26 @@ $('pn-go').addEventListener('click',function(){var v=$('pn-in').value.trim().toU
 
 # =========================================================================== Invoice generator
 def p_invoice():
-    typ = [('inv', 'Tax Invoice'), ('cn', 'Credit Note'), ('dn', 'Debit Note'), ('dc', 'Delivery Challan')]
+    typ = [('inv', 'Tax Invoice'), ('cn', 'Credit Note'), ('dn', 'Debit Note'), ('dc', 'Delivery Challan'), ('bos', 'Bill of Supply (no tax charged)')]
     its = [('b2b', 'B2B: registered recipient'), ('b2c', 'B2C: unregistered person (URP)'), ('exp_pay', 'Export with payment of IGST'),
            ('exp_lut', 'Export under LUT without payment of tax'), ('sez_pay', 'SEZ supply with payment of IGST'), ('sez_lut', 'SEZ supply under LUT without payment of tax')]
     inner = ('<div class="gx-wrap"><div class="gx-card"><h2>Invoice details</h2><div class="gx-row">'
              + F('iv-doc', 'Document', 'select', '', '', typ) + F('iv-type', 'Supply type', 'select', '', '', its) +
              F('iv-no', 'Document number', 'text', '', 'Unique per financial year. Maximum 16 characters, letters, digits, / and -', ph='e.g. MA/26-27/001') +
              F('iv-date', 'Date', 'date') + F('iv-rcm', 'Tax payable on reverse charge', 'select', '', '', YES_NO) +
-             F('iv-ref', 'Original invoice number (credit / debit note)', 'text') + F('iv-refd', 'Original invoice date', 'date') + '</div><div id="iv-fy" class="gx-n"></div></div>'
+             F('iv-ref', 'Original invoice number (credit / debit note)', 'text') + F('iv-refd', 'Original invoice date', 'date') + F('iv-due', 'Due date (optional)', 'date') + F('iv-irn', 'E-invoice IRN (if generated on the IRP)', 'text', '', 'Enter only the IRN issued by the e-invoice portal. This tool does not generate IRN.') + F('iv-ack', 'Ack. number and date (optional)', 'text') + '<div class="gx-f"><label for="iv-lay">Print layout</label><select id="iv-lay"><option value="l1">Layout 1: Navy classic</option><option value="l2">Layout 2: Gold ledger</option><option value="l3">Layout 3: Minimal ivory</option></select></div>' + '</div><div id="iv-fy" class="gx-n"></div></div>'
              '<div class="gx-two"><div class="gx-card"><h2>Supplier</h2><div class="gx-btns"><select id="su-pick" aria-label="Saved suppliers" style="padding:8px;border:1px solid #C6A15B;border-radius:8px"></select>'
              '<button class="gx-b ghost sm" id="su-save" type="button">Save supplier</button></div><div class="gx-row">'
-             + F('su-name', 'Legal / trade name', 'text') + F('su-gstin', 'GSTIN', 'text') + F('su-pan', 'PAN (optional)', 'text') + '</div>'
+             + F('su-name', 'Legal / trade name', 'text') + F('su-gstin', 'GSTIN', 'text') + F('su-pan', 'PAN (optional)', 'text') + '</div>' + '<div class="gx-btns"><button class="gx-b ghost sm" id="su-ver" type="button">Verify GSTIN</button><span id="su-vs" class="gx-pill" aria-live="polite"></span></div><div id="su-vd" class="gx-n" hidden></div>'
              + F('su-addr', 'Address', 'area') + '<div class="gx-row"><div class="gx-f"><label for="su-st">State</label><select id="su-st"></select></div>' + F('su-ph', 'Phone / email (optional)', 'text') + '</div>'
              '<div class="gx-row">' + F('su-bank', 'Bank details for payment (optional)', 'area', '', 'Account details are printed on the invoice only. They are not stored.') + '</div></div>'
              '<div class="gx-card"><h2>Customer</h2><div class="gx-btns"><select id="cu-pick" aria-label="Saved customers" style="padding:8px;border:1px solid #C6A15B;border-radius:8px"></select>'
              '<button class="gx-b ghost sm" id="cu-save" type="button">Save customer</button></div><div class="gx-row">'
-             + F('cu-name', 'Name', 'text') + F('cu-gstin', 'GSTIN (not needed for B2C / export)', 'text') + '</div>'
+             + F('cu-name', 'Name', 'text') + F('cu-gstin', 'GSTIN (not needed for B2C / export)', 'text') + '</div>' + '<div class="gx-btns"><button class="gx-b ghost sm" id="cu-ver" type="button">Verify GSTIN</button><span id="cu-vs" class="gx-pill" aria-live="polite"></span></div><div id="cu-vd" class="gx-n" hidden></div>'
              + F('cu-addr', 'Billing address', 'area') + '<div class="gx-row"><div class="gx-f"><label for="cu-st">Customer state</label><select id="cu-st"></select></div>'
              '<div class="gx-f"><label for="iv-pos">Place of supply</label><select id="iv-pos"></select><small>Decides CGST + SGST or IGST</small></div></div></div></div>'
+             '<div class="gx-card"><h2>Ship to / delivery</h2><label class="gx-f" style="flex-direction:row;gap:8px;align-items:center"><input type="checkbox" id="sh-same" checked> Same as billing address</label><div id="sh-box" hidden><div class="gx-row">'
+             + F('sh-name', 'Shipping name', 'text') + F('sh-gstin', 'Shipping GSTIN (optional)', 'text') + '</div>' + F('sh-addr', 'Delivery address', 'area') + '<div class="gx-row"><div class="gx-f"><label for="sh-st">Delivery state</label><select id="sh-st"></select></div></div></div></div>'
              '<div class="gx-card"><h2>Items</h2><div class="gx-btns"><button class="gx-b ghost sm" id="it-add" type="button">Add item</button>'
              '<label class="gx-b ghost sm" style="cursor:pointer">Import items (CSV)<input id="it-file" type="file" accept=".csv,text/csv" hidden></label>'
              '<button class="gx-b ghost sm" id="it-tpl" type="button">Download CSV format</button></div>'
@@ -207,8 +209,8 @@ def p_invoice():
              '<div class="gx-card"><h2>Preview</h2><div id="inv-sheet"></div></div></div>')
     js = r"""
 (function(){var $=GX.$,SUP='gx_sup',CUS='gx_cus',REG='gx_invreg';
-var DN={inv:'TAX INVOICE',cn:'CREDIT NOTE',dn:'DEBIT NOTE',dc:'DELIVERY CHALLAN'};
-$('su-st').innerHTML=GX.stOpts('19');$('cu-st').innerHTML=GX.stOpts('');
+var DN={inv:'TAX INVOICE',cn:'CREDIT NOTE',dn:'DEBIT NOTE',dc:'DELIVERY CHALLAN',bos:'BILL OF SUPPLY'};
+$('su-st').innerHTML=GX.stOpts('19');$('cu-st').innerHTML=GX.stOpts('');$('sh-st').innerHTML=GX.stOpts('');$('sh-same').addEventListener('change',function(){$('sh-box').hidden=this.checked;refresh()});
 $('iv-pos').innerHTML=GX.stOpts('')+'<option value="96">96 - Outside India (export)</option>';
 $('iv-date').value=new Date().toISOString().slice(0,10);
 function items(){return [].slice.call(document.querySelectorAll('#it-tab tbody tr')).map(function(tr){var g=function(c){return tr.querySelector('.'+c).value};return {d:g('d'),h:g('h'),q:GX.n(g('q')),u:g('u'),r:GX.n(g('r')),dis:GX.n(g('dis')),gst:GX.n(g('gst')),cess:GX.n(g('cess')),tr:tr}})}
@@ -218,7 +220,7 @@ function addRow(v){v=v||{};var tr=document.createElement('tr');
 function fy(){return GX.fy($('iv-date').value)}
 function calc(){var doc=$('iv-doc').value,ty=$('iv-type').value,sst=$('su-st').value,pos=ty.indexOf('exp')===0?'96':$('iv-pos').value,rcm=$('iv-rcm').value==='yes';
  var zero=(ty==='exp_lut'||ty==='sez_lut'),inter=(ty.indexOf('exp')===0||ty.indexOf('sez')===0)||(sst&&pos&&sst!==pos);
- var L=[],T={tx:0,c:0,s:0,i:0,cs:0},hasTax=doc!=='dc';
+ var L=[],T={tx:0,c:0,s:0,i:0,cs:0},hasTax=(doc!=='dc'&&doc!=='bos');
  items().forEach(function(it){var tx=GX.r2(Math.max(0,it.q*it.r-it.dis)),c=0,s=0,i=0,cs=0;
   if(hasTax&&!zero){var g=GX.r2(tx*it.gst/100);if(inter)i=g;else{c=GX.r2(g/2);s=GX.r2(g/2)}cs=GX.r2(tx*it.cess/100)}
   it.tr.querySelector('.tx').textContent=GX.num2(tx);
@@ -238,6 +240,9 @@ function validate(c){var e=[],ty=c.ty,g=function(i){return $(i).value.trim()};
  if(!$('su-st').value)e.push('Supplier state is required.');
  if(!g('iv-no'))e.push('Document number is required.');else{if(g('iv-no').length>16)e.push('Document number cannot exceed 16 characters (rule 46).');if(!/^[A-Za-z0-9\/-]+$/.test(g('iv-no')))e.push('Document number may contain only letters, digits, / and -.')}
  if(!$('iv-date').value)e.push('Date is required.');
+ if(!$('sh-same').checked){if(!g('sh-name'))e.push('Shipping name is required, or tick Same as billing address.');if(!g('sh-addr'))e.push('Delivery address is required.');if(g('sh-gstin')){var xg=GX.gstinCheck(g('sh-gstin'));if(!xg.ok)e.push('Shipping GSTIN: '+xg.errors[0])}}
+ if($('iv-due').value&&$('iv-date').value&&$('iv-due').value<$('iv-date').value)e.push('Due date cannot be earlier than the invoice date.');
+ if(g('iv-irn')&&!/^[0-9a-fA-F]{64}$/.test(g('iv-irn')))e.push('IRN must be 64 hexadecimal characters as issued by the e-invoice portal.');
  if((c.doc==='cn'||c.doc==='dn')&&(!g('iv-ref')||!$('iv-refd').value))e.push('Credit and debit notes must refer to the original invoice number and date.');
  if(!c.L.length)e.push('Add at least one item.');
  c.L.forEach(function(l,n){var p='Item '+(n+1)+': ';if(!l.d)e.push(p+'description is required.');if(!l.h)e.push(p+'HSN / SAC is required.');else if(!/^\d{4,8}$/.test(l.h))e.push(p+'HSN / SAC should be 4 to 8 digits.');if(!(l.q>0))e.push(p+'quantity must be above zero.');if(!(l.r>=0))e.push(p+'rate is invalid.');if(l.dis>l.q*l.r)e.push(p+'discount exceeds item value.');if(c.hasTax&&!(c.zero)&&(l.gst<0||l.gst>100))e.push(p+'GST rate is invalid.')});
@@ -247,11 +252,12 @@ function reg(){return GX.store(REG)||[]}
 function dup(){return reg().some(function(r){return r.k===key()})}
 function sheet(c){var d=$('iv-date').value.split('-').reverse().join('-'),rd=$('iv-refd').value.split('-').reverse().join('-'),ty=c.ty,v=function(i){return GX.esc($(i).value.trim())};
  var posN=$('iv-pos').value==='96'?'Outside India (export)':($('iv-pos').value?$('iv-pos').value+' - '+GX.esc(GX.stName($('iv-pos').value)):'');
- var h='<div class="ih"><div><h1>'+(v('su-name')||'Supplier name')+'</h1><div>'+v('su-addr').replace(/\n/g,'<br>')+'</div><div>GSTIN: <b>'+v('su-gstin').toUpperCase()+'</b>'+($('su-pan').value?' &nbsp; PAN: '+v('su-pan').toUpperCase():'')+'</div><div>State: '+GX.esc($('su-st').value+' - '+GX.stName($('su-st').value))+'</div>'+($('su-ph').value?'<div>'+v('su-ph')+'</div>':'')+'</div><div style="text-align:right"><div><b>No.:</b> '+v('iv-no')+'</div><div><b>Date:</b> '+d+'</div><div><b>FY:</b> '+fy()+'</div>'+((c.doc==='cn'||c.doc==='dn')?'<div><b>Against invoice:</b> '+v('iv-ref')+' dt. '+rd+'</div>':'')+'</div></div>';
+ var h='<div class="ih"><div><h1>'+(v('su-name')||'Supplier name')+'</h1><div>'+v('su-addr').replace(/\n/g,'<br>')+'</div><div>GSTIN: <b>'+v('su-gstin').toUpperCase()+'</b>'+($('su-pan').value?' &nbsp; PAN: '+v('su-pan').toUpperCase():'')+'</div><div>State: '+GX.esc($('su-st').value+' - '+GX.stName($('su-st').value))+'</div>'+($('su-ph').value?'<div>'+v('su-ph')+'</div>':'')+'</div><div style="text-align:right"><div><b>No.:</b> '+v('iv-no')+'</div><div><b>Date:</b> '+d+'</div><div><b>FY:</b> '+fy()+'</div>'+($('iv-due').value?'<div><b>Due date:</b> '+$('iv-due').value.split('-').reverse().join('-')+'</div>':'')+((c.doc==='cn'||c.doc==='dn')?'<div><b>Against invoice:</b> '+v('iv-ref')+' dt. '+rd+'</div>':'')+'</div></div>';
  h+='<div class="it-title">'+DN[c.doc]+'</div>';
  var tl={b2b:'B2B supply',b2c:'B2C supply to unregistered person',exp_pay:'Export with payment of IGST',exp_lut:'Export under LUT without payment of tax',sez_pay:'Supply to SEZ with payment of IGST',sez_lut:'Supply to SEZ under LUT without payment of tax'}[ty];
  h+='<div style="margin-bottom:6px"><b>Supply type:</b> '+tl+' &nbsp; | &nbsp; <b>Reverse charge:</b> '+(c.rcm?'Yes':'No')+' &nbsp; | &nbsp; <b>Place of supply:</b> '+posN+'</div>';
- h+='<div class="two"><div class="box"><h4>Bill to</h4><b>'+(v('cu-name')||'Customer')+'</b><br>'+v('cu-addr').replace(/\n/g,'<br>')+'<br>'+(ty==='b2c'?'Unregistered person':'GSTIN: '+v('cu-gstin').toUpperCase())+'<br>State: '+GX.esc($('cu-st').value?$('cu-st').value+' - '+GX.stName($('cu-st').value):'')+'</div><div class="box"><h4>Ship to / delivery</h4>Same as billing address</div></div>';
+ h+='<div class="two"><div class="box"><h4>Bill to</h4><b>'+(v('cu-name')||'Customer')+'</b><br>'+v('cu-addr').replace(/\n/g,'<br>')+'<br>'+(ty==='b2c'?'Unregistered person':'GSTIN: '+v('cu-gstin').toUpperCase())+'<br>State: '+GX.esc($('cu-st').value?$('cu-st').value+' - '+GX.stName($('cu-st').value):'')+'</div><div class="box"><h4>Ship to / delivery</h4>'+($('sh-same').checked?'Same as billing address':'<b>'+v('sh-name')+'</b><br>'+v('sh-addr').replace(/\n/g,'<br>')+(v('sh-gstin')?'<br>GSTIN: '+v('sh-gstin').toUpperCase():'')+($('sh-st').value?'<br>State: '+GX.esc($('sh-st').value+' - '+GX.stName($('sh-st').value)):''))+'</div></div>';
+ if($('iv-irn').value.trim())h+='<div style="margin-bottom:6px"><b>IRN:</b> <span style="word-break:break-all">'+v('iv-irn')+'</span>'+($('iv-ack').value.trim()?' &nbsp; <b>Ack:</b> '+v('iv-ack'):'')+'</div>';
  var cols=c.hasTax?(c.inter?'IGST':'CGST'):'';
  h+='<table><thead><tr><th>#</th><th>Description</th><th>HSN/SAC</th><th>Qty</th><th>Unit</th><th>Rate</th><th>Disc.</th><th>Taxable</th>'+(c.hasTax?(c.inter?'<th>IGST %</th><th>IGST</th>':'<th>CGST %</th><th>CGST</th><th>SGST %</th><th>SGST</th>'):'')+(c.hasTax&&c.T.cs>0?'<th>Cess</th>':'')+'</tr></thead><tbody>';
  c.L.forEach(function(l,n){var p=c.zero?0:l.gst;h+='<tr><td>'+(n+1)+'</td><td>'+GX.esc(l.d)+'</td><td>'+GX.esc(l.h)+'</td><td class="n">'+l.q+'</td><td>'+GX.esc(l.u)+'</td><td class="n">'+GX.num2(l.r)+'</td><td class="n">'+GX.num2(l.dis)+'</td><td class="n">'+GX.num2(l.tx)+'</td>'+(c.hasTax?(c.inter?'<td class="n">'+p+'</td><td class="n">'+GX.num2(l.i)+'</td>':'<td class="n">'+p/2+'</td><td class="n">'+GX.num2(l.c)+'</td><td class="n">'+p/2+'</td><td class="n">'+GX.num2(l.s)+'</td>'):'')+(c.hasTax&&c.T.cs>0?'<td class="n">'+GX.num2(l.cs)+'</td>':'')+'</tr>'});
@@ -259,15 +265,16 @@ function sheet(c){var d=$('iv-date').value.split('-').reverse().join('-'),rd=$('
  h+='<table style="margin-top:8px;width:55%;margin-left:45%"><tbody><tr><td>Taxable value</td><td class="n">'+GX.num2(c.T.tx)+'</td></tr>';
  if(c.hasTax){if(c.inter)h+='<tr><td>IGST</td><td class="n">'+GX.num2(c.T.i)+'</td></tr>';else h+='<tr><td>CGST</td><td class="n">'+GX.num2(c.T.c)+'</td></tr><tr><td>SGST / UTGST</td><td class="n">'+GX.num2(c.T.s)+'</td></tr>';if(c.T.cs>0)h+='<tr><td>Cess</td><td class="n">'+GX.num2(c.T.cs)+'</td></tr>';
   if(c.rcm)h+='<tr><td colspan="2">Tax payable on reverse charge: '+GX.inr(c.tax)+' (not included in total)</td></tr>'}
- h+='<tr><td>Round off</td><td class="n">'+(c.rnd>=0?'':'-')+GX.num2(Math.abs(c.rnd))+'</td></tr><tr><th>'+(c.doc==='dc'?'Total value':'Total')+'</th><th class="n">'+GX.num2(c.tot)+'</th></tr></tbody></table>';
+ h+='<tr><td>Round off</td><td class="n">'+(c.rnd>=0?'':'-')+GX.num2(Math.abs(c.rnd))+'</td></tr><tr><th>'+((c.doc==='dc'||c.doc==='bos')?'Total value':'Total')+'</th><th class="n">'+GX.num2(c.tot)+'</th></tr></tbody></table>';
  h+='<div style="margin-top:6px"><b>Amount in words:</b> '+GX.esc(GX.words(c.tot))+'</div>';
  if(c.zero)h+='<div style="margin-top:4px">Supply under Letter of Undertaking (LUT) without payment of integrated tax.</div>';
+ if(c.doc==='bos')h+='<div style="margin-top:4px">Bill of supply: no tax is charged or collected on this document. Use only where the supplier is a composition taxpayer or the supply is wholly exempt.</div>';
  if(c.doc==='dc')h+='<div style="margin-top:4px">Delivery challan for movement of goods. This is not a tax invoice.</div>';
  if($('su-bank').value.trim())h+='<div style="margin-top:6px"><b>Bank details:</b><br>'+v('su-bank').replace(/\n/g,'<br>')+'</div>';
  if($('iv-note').value.trim())h+='<div style="margin-top:6px"><b>Notes:</b><br>'+v('iv-note').replace(/\n/g,'<br>')+'</div>';
- h+='<div class="ft"><div>This is a computer generated document. Check e-invoice (IRN) applicability before issue.</div><div class="sig">For '+(v('su-name')||'Supplier')+'<br><br><br>Authorised signatory</div></div>';
+ h+='<div class="ifoot"><div>This is a computer generated document. Check e-invoice (IRN) applicability before issue.</div><div class="sig">For '+(v('su-name')||'Supplier')+'<br><br><br>Authorised signatory</div></div>';
  return h}
-function refresh(){var c=calc(),e=validate(c);$('inv-sheet').innerHTML=sheet(c);
+function refresh(){var c=calc(),e=validate(c);$('inv-sheet').innerHTML=sheet(c);$('inv-sheet').className=$('iv-lay').value;
  var w=[];if(c.ty==='b2c'&&c.doc==='inv'&&c.tot>0&&false)w.push('');
  $('iv-fy').innerHTML='Financial year of this document: <b>'+(fy()||'-')+'</b>'+(dup()?' <span class="gx-pill bad">This number is already in your register for this FY</span>':'');
  $('iv-err').innerHTML=e.length?'<div class="gx-n bad"><b>Please correct before printing or saving:</b><br>'+e.map(GX.esc).join('<br>')+'</div>':'<div class="gx-n ok">All required checks passed.</div>';
@@ -279,6 +286,28 @@ $('su-save').addEventListener('click',function(){saveM(SUP,'su')});$('cu-save').
 $('su-pick').addEventListener('change',function(){loadM(SUP,'su',this.value)});$('cu-pick').addEventListener('change',function(){loadM(CUS,'cu',this.value)});
 $('it-add').addEventListener('click',function(){addRow();refresh()});
 document.querySelector('#it-tab').addEventListener('click',function(e){if(e.target.classList.contains('rm')){e.target.closest('tr').remove();refresh()}});
+
+var GAPI='https://mysdjdkgpwudrrrwdgag.supabase.co/functions/v1/gstin-lookup',VL={su:null,cu:null};
+var VLAB={verified_active:['Verified - Active','ok'],verified_cancelled:['Verified - Cancelled','bad'],verified_suspended:['Verified - Suspended','bad'],api_unavailable:['API Unavailable - not verified','bad'],not_found:['GSTIN Not Found','bad'],verification_pending:['Verification Pending','bad'],invalid_format:['Invalid GSTIN format','bad']};
+function setSel(id,code){var e=$(id);if(e&&code){e.value=code}}
+function addrLine(a){if(!a)return '';if(a.full&&!a.street&&!a.building)return a.full;return [a.building,a.floor,a.building_name,a.street,a.locality,a.city,a.district,a.state,a.pincode].filter(Boolean).join(', ')}
+function showVD(p,r){var d=r.data||{},rows=[['Legal name',d.legal_name],['Trade name',d.trade_name],['Constitution',d.constitution],['Registration date',d.registration_date],['Taxpayer type',d.taxpayer_type],['Status',d.reg_status_raw||d.reg_status],['Cancellation date',d.cancellation_date],['Jurisdiction',d.jurisdiction],['Principal place of business',addrLine(d.principal_address)],['PIN code',d.principal_address&&d.principal_address.pincode],['State',d.state_code?d.state_code+' - '+d.state:''],['Additional places',(d.additional_places||[]).map(addrLine).join(' | ')]].filter(function(x){return x[1]});
+ var b=$(p+'-vd');if(!rows.length){b.hidden=true;b.innerHTML='';return}
+ b.hidden=false;b.innerHTML='<b>Details returned by the GST data provider</b><br>'+rows.map(function(x){return GX.esc(x[0])+': '+GX.esc(x[1])}).join('<br>')+'<br><small>Fetched '+GX.esc(r.fetched_at||'')+'. Source: '+GX.esc(r.source||'')+'.</small>'}
+function verify(p){var g=($(p+'-gstin').value||'').trim().toUpperCase(),st=$(p+'-vs'),btn=$(p+'-ver');VL[p]=null;$(p+'-vd').hidden=true;
+ var f=GX.gstinCheck(g);if(!f.ok){st.className='gx-pill bad';st.textContent=(VLAB.invalid_format||[])[0]+': '+f.errors[0];return}
+ btn.disabled=true;st.className='gx-pill';st.textContent='Checking...';
+ fetch(GAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({gstin:g})}).then(function(r){return r.json()}).then(function(r){
+  var l=VLAB[r.status]||['Verification Pending','bad'];st.className='gx-pill '+l[1];st.textContent=l[0]+(r.message&&r.status!=='verified_active'?' - '+r.message:'');
+  if(r.status.indexOf('verified_')===0&&r.gstin===g&&r.data&&r.data.gstin===g){VL[p]=r;var d=r.data,pa=d.principal_address;
+   $(p+'-name').value=d.trade_name||d.legal_name||$(p+'-name').value;if(pa){$(p+'-addr').value=addrLine(pa)}setSel(p+'-st',d.state_code);if(p==='su'&&d.pan)$('su-pan').value=d.pan;
+   if(p==='cu'&&$('iv-type').value!=='b2c'){$('iv-pos').value=d.state_code;$('iv-pos').dataset.auto='1'}
+   showVD(p,r);if(r.status!=='verified_active')st.textContent+=' - do not raise a tax invoice without checking this status.'}
+  refresh()}).catch(function(){st.className='gx-pill bad';st.textContent='API Unavailable - not verified. The GSTIN format is valid only.';refresh()}).then(function(){btn.disabled=false})}
+$('su-ver').addEventListener('click',function(){verify('su')});$('cu-ver').addEventListener('click',function(){verify('cu')});
+['su','cu'].forEach(function(p){$(p+'-gstin').addEventListener('input',function(){VL[p]=null;$(p+'-vs').textContent='';$(p+'-vs').className='gx-pill';$(p+'-vd').hidden=true})});
+var __ph=null,__pw=null;window.addEventListener('beforeprint',function(){var el=$('inv-sheet');if(!el)return;__ph=document.createComment('inv');el.parentNode.insertBefore(__ph,el);__pw=document.createElement('div');__pw.id='gx-prt';document.body.appendChild(__pw);__pw.appendChild(el);document.documentElement.classList.add('gx-printing')});
+window.addEventListener('afterprint',function(){var el=$('inv-sheet');if(__ph&&el){__ph.parentNode.insertBefore(el,__ph);__ph.remove()}if(__pw)__pw.remove();__ph=__pw=null;document.documentElement.classList.remove('gx-printing')});
 document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('.gx-wrap'))refresh()});document.addEventListener('change',function(e){if(e.target.closest&&e.target.closest('.gx-wrap'))refresh()});
 $('cu-st').addEventListener('change',function(){if(!$('iv-pos').value||$('iv-pos').dataset.auto!=='0'){$('iv-pos').value=this.value;$('iv-pos').dataset.auto='1'}refresh()});
 $('iv-pos').addEventListener('change',function(){this.dataset.auto='0'});
@@ -538,6 +567,63 @@ $('v-csv').addEventListener('click',function(){var d=[['Subject','Source URL','N
             'GST Acts and Notifications', inner, js, basis)
 
 
+# =========================================================================== GST return workings (GSTR-1 / GSTR-3B / reconciliation / reports)
+WORK_CSS = """
+#gw-tabs,#ma-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}#gw-tabs button,#ma-tabs button{background:#fff;border:1px solid #C6A15B;color:#0A1830;border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600;cursor:pointer}#gw-tabs button.on,#ma-tabs button.on{background:#0E1F3D;color:#E3CB92;border-color:#0E1F3D}
+.gw-mf{display:block;font-size:12px;font-weight:600;color:#0A1830}.gw-mf select{display:block;width:100%;margin-top:3px;padding:6px;border:1px solid #C6A15B;border-radius:6px;font-size:13px}
+#i-map{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:10px 0}.g3,.gw-in{width:100%;padding:6px;border:1px solid #C6A15B;border-radius:6px;font-size:13px;box-sizing:border-box}
+tr.tot td{font-weight:700;background:#F5EFD9}.gx-t td.n,.gx-t th.n{text-align:right}.ok{color:#17653a;font-weight:600}.err{color:#a1202e;font-weight:600}.gw-box{border:1px dashed #C6A15B;border-radius:10px;padding:12px;margin:12px 0}.gw-box h3{margin:0 0 8px}
+"""
+
+
+def p_workings():
+    fpsel = '<div class="gx-f"><label for="s-fp">Return period</label><select id="s-fp"></select></div>'
+    inp = lambda i, l, t='number', h='': '<div class="gx-f"><label for="' + i + '">' + l + '</label><input id="' + i + '" type="' + t + '" step="any" class="s-cfg" autocomplete="off">' + ('<small>' + h + '</small>' if h else '') + '</div>'
+    inner = (
+        '<div class="gx-wrap"><div class="gx-card"><h2>GST Return Workings</h2>'
+        '<p class="gx-n ok">Working papers only. Your files are read and computed in this browser and are stored only in this browser, separately for each client. Nothing is uploaded, nothing is filed and nothing is sent to the GST Portal: filing, signing and payment are always done by you on the official portal.</p>'
+        '<div id="gw-msg" class="gx-n"></div><div id="gw-lock" class="gx-n"></div>'
+        '<div id="gw-tabs"><button type="button" data-t="t-setup">1 Setup</button><button type="button" data-t="t-import">2 Import</button><button type="button" data-t="t-g1">3 GSTR-1</button><button type="button" data-t="t-3b">4 GSTR-3B</button><button type="button" data-t="t-rec">5 Reconciliation</button><button type="button" data-t="t-rep">6 Reports &amp; approval</button></div>'
+        # ---- setup
+        '<div id="t-setup"><div class="gw-box"><h3>Client</h3><div class="gx-row"><div class="gx-f"><label for="c-sel">Client</label><select id="c-sel"></select></div>' + fpsel + '</div>'
+        '<div class="gx-row"><div class="gx-f"><label for="c-name">New client name</label><input id="c-name" autocomplete="off"></div><div class="gx-f"><label for="c-gstin">GSTIN</label><input id="c-gstin" maxlength="15" autocomplete="off" placeholder="15 characters"></div></div>'
+        '<div class="gx-btns"><button class="gx-b" id="c-add" type="button">Add client</button><button class="gx-b ghost gw-need" id="c-del" type="button" hidden>Remove client data from this browser</button></div></div>'
+        '<div class="gw-box gw-need" hidden><h3>Settings for this client and period</h3><div class="gx-row">' + inp('s-preparer', 'Prepared by (name)', 'text') + inp('s-b2cl', 'B2C Large threshold (&#8377;)', 'number', 'Enter as per the current notification. Default 1,00,000: verify.') + inp('s-hsnDigits', 'HSN digits required', 'number', 'As per your turnover and rule 46 / notification.') + inp('s-tol', 'Match tolerance (&#8377;)', 'number', 'Differences up to this amount are treated as within tolerance and disclosed.') + '</div>'
+        '<div class="gx-row">' + inp('s-perDayC', 'Late fee per day: CGST (&#8377;)', 'number', 'Enter from the current notification: not built in.') + inp('s-perDayS', 'Late fee per day: SGST (&#8377;)') + inp('s-nilC', 'Nil-return late fee per day: CGST') + inp('s-nilS', 'Nil-return late fee per day: SGST') + inp('s-capC', 'Cap CGST (&#8377;, optional)') + inp('s-capS', 'Cap SGST (&#8377;, optional)') + inp('s-intRate', 'Interest rate % p.a.', 'number', 'Enter from s.50 / current rules: verify.') + '</div></div>'
+        '<div class="gw-box gw-need" hidden><h3>Rate master (effective-dated, user-maintained)</h3><p class="gx-n">No GST rate is built into this tool. Enter each rate you rely on with its effective-from date, the notification number and the date you verified it on the official source. GSTR-1 flags any line whose rate is not in this master for the invoice date.</p>'
+        '<div class="gx-row"><div class="gx-f"><label for="m-rate">Rate %</label><input id="m-rate" type="number" step="any"></div><div class="gx-f"><label for="m-from">Effective from</label><input id="m-from" type="date"></div><div class="gx-f"><label for="m-to">Effective to (blank = open)</label><input id="m-to" type="date"></div><div class="gx-f"><label for="m-hsn">HSN/SAC prefix (blank = all)</label><input id="m-hsn"></div><div class="gx-f"><label for="m-not">Notification no.</label><input id="m-not"></div><div class="gx-f"><label for="m-ver">Verified on</label><input id="m-ver" type="date"></div></div>'
+        '<div class="gx-btns"><button class="gx-b" id="m-add" type="button">Add rate</button></div><div class="gx-tw"><table class="gx-t"><thead><tr><th>Rate</th><th>From</th><th>To</th><th>HSN</th><th>Notification</th><th>Verified on</th><th></th></tr></thead><tbody id="m-body"></tbody></table></div></div></div>'
+        # ---- import
+        '<div id="t-import" hidden><div class="gw-need" hidden><div class="gx-row"><div class="gx-f"><label for="i-kind">What are you importing?</label><select id="i-kind"></select></div><div class="gx-f"><label for="i-file">File (CSV, XLSX, XLS, JSON, PDF)</label><input id="i-file" type="file" accept=".csv,.xlsx,.xls,.json,.pdf"></div></div>'
+        '<p class="gx-n">Excel/CSV: choose the sheet and header row, then check the column mapping. GSTR-2B / GSTR-1 portal JSON needs no mapping. PDF: text-based PDFs only; extraction is best-effort and always shown for your confirmation. Rows with problems are kept and flagged, never dropped.</p>'
+        '<div id="i-pv" hidden><div class="gw-box"><div class="gx-row"><div class="gx-f"><label for="i-sheet">Sheet</label><select id="i-sheet"></select></div><div class="gx-f"><label for="i-hdr">Header row number</label><input id="i-hdr" type="number" min="1" class="gw-in"></div></div><div id="i-mapbox"><b>Column mapping</b><div id="i-map"></div></div><p id="i-sum" class="gx-n"></p><div class="gx-tw"><table class="gx-t" id="i-prev"></table></div><div class="gx-btns"><button class="gx-b" id="i-conf" type="button">Confirm import</button><button class="gx-b ghost" id="i-cancel" type="button">Cancel</button></div></div></div>'
+        '<div class="gx-btns"><button class="gx-b ghost" id="i-sample" type="button">Load built-in TEST DATA</button></div>'
+        '<h3>Imported for this client and period</h3><div class="gx-tw"><table class="gx-t"><thead><tr><th>Dataset</th><th>File</th><th class="n">Rows</th><th>Imported</th><th></th></tr></thead><tbody id="i-done"></tbody></table></div><h3>Filed returns read (tie-out)</h3><div id="i-filed"></div></div></div>'
+        # ---- GSTR-1
+        '<div id="t-g1" hidden><div class="gw-need" hidden><div class="gx-btns"><button class="gx-b" id="g1-json" type="button">Download GSTR-1 JSON (working file)</button></div><div id="g1-out"></div><h3>Exceptions</h3><div class="gx-f" style="max-width:220px"><label for="g1-flt">Show</label><select id="g1-flt"><option value="all">All</option><option value="error">Errors</option><option value="warn">Warnings</option></select></div><div class="gx-tw"><table class="gx-t"><thead><tr><th>Source row</th><th>Doc no.</th><th>Severity</th><th>Code</th><th>Issue</th></tr></thead><tbody id="g1-ex"></tbody></table></div><p class="gx-n" id="g1-more"></p></div></div>'
+        # ---- 3B
+        '<div id="t-3b" hidden><div class="gw-need" hidden><p class="gx-n">Outward tax comes from GSTR-1 workings; ITC defaults to the purchase register (rows marked ITC = N excluded). Override any figure below. All amounts in rupees.</p><div class="gw-box"><h3>Inputs</h3><div class="gx-tw"><table class="gx-t" id="b-grid"></table></div>'
+        '<h4>Reverse charge (inward) supplies: tax is payable in cash only</h4><div class="gx-row"><div class="gx-f"><label for="b-rrate">Rate %</label><input id="b-rrate" type="number" step="any" class="gw-in"></div><div class="gx-f"><label for="b-rtx">Taxable value</label><input id="b-rtx" type="number" step="any" class="gw-in"></div><div class="gx-f"><label for="b-rint">Supply</label><select id="b-rint"><option value="0">Intra-state (CGST+SGST)</option><option value="1">Inter-state (IGST)</option></select></div><div class="gx-f"><label for="b-ritc">ITC on it</label><select id="b-ritc"><option value="1">Eligible</option><option value="0">Not eligible</option></select></div></div><div class="gx-btns"><button class="gx-b ghost" id="b-addrcm" type="button">Add RCM entry</button></div><div class="gx-tw"><table class="gx-t"><thead><tr><th>Rate</th><th class="n">Taxable</th><th class="n">IGST</th><th class="n">CGST</th><th class="n">SGST</th><th>ITC</th><th></th></tr></thead><tbody id="b-rcm"></tbody></table></div>'
+        '<h4>Late fee and interest</h4><div class="gx-row"><div class="gx-f"><label for="b-due">Due date</label><input id="b-due" type="date" class="gw-in"></div><div class="gx-f"><label for="b-filed">Filing date</label><input id="b-filed" type="date" class="gw-in"></div><div class="gx-f"><label for="b-payDate">Tax payment date</label><input id="b-payDate" type="date" class="gw-in"></div><div class="gx-f"><label><input id="b-nil" type="checkbox"> Nil return</label></div></div><div class="gx-btns"><button class="gx-b ghost" id="b-lf" type="button">Compute late fee</button><button class="gx-b ghost" id="b-int" type="button">Compute interest</button><button class="gx-b" id="b-recalc" type="button">Recompute working</button></div></div>'
+        '<div class="gw-box"><h3>Rule 42 (common credit reversal) calculator</h3><div class="gx-tw"><table class="gx-t"><thead><tr><th></th><th>IGST</th><th>CGST</th><th>SGST</th><th>Cess</th></tr></thead><tbody>' + ''.join('<tr><td>' + l + '</td>' + ''.join('<td><input class="gw-in" id="r42-' + k + '-' + h + '" type="number" step="any"></td>' for h in ('i', 'c', 's', 'cs')) + '</tr>' for k, l in (('t', 'T: total ITC'), ('1', 'T1: exclusively non-business'), ('2', 'T2: exclusively exempt'), ('3', 'T3: s.17(5) blocked'), ('4', 'T4: exclusively taxable/zero-rated'))) + '</tbody></table></div><div class="gx-row"><div class="gx-f"><label for="r42-e">E: exempt turnover</label><input id="r42-e" type="number" step="any" class="gw-in"></div><div class="gx-f"><label for="r42-f">F: total turnover</label><input id="r42-f" type="number" step="any" class="gw-in"></div></div><div class="gx-btns"><button class="gx-b ghost" id="r42-go" type="button">Calculate</button><button class="gx-b ghost" id="r42-apply" type="button">Use reversal in 4(B)</button></div><div id="r42-out" class="gx-n"></div></div>'
+        '<div id="b-out"></div></div></div>'
+        # ---- reconciliation
+        '<div id="t-rec" hidden><div class="gw-need" hidden><div class="gx-f" style="max-width:260px"><label for="rc-flt">Show status</label><select id="rc-flt"><option value="all">All</option><option>Exact match</option><option>Partial match</option><option>Mismatch</option><option>Missing in Books</option><option>Missing in GST data</option><option>Duplicate record</option></select></div><div id="rc-out"></div></div></div>'
+        # ---- reports
+        '<div id="t-rep" hidden><div class="gw-need" hidden><div class="gw-box"><h3>Reports</h3><div class="gx-btns"><button class="gx-b" id="rp-xlsx" type="button">Excel working papers (13 sheets)</button><button class="gx-b" id="rp-pdf" type="button">PDF summary report</button><button class="gx-b ghost" id="rp-json" type="button">GSTR-1 JSON (working)</button></div><p class="gx-n">Reports are labelled DRAFT until approved. They are working papers, not returns.</p></div>'
+        '<div class="gw-box"><h3>Review approval</h3><p id="rp-state"></p><div class="gx-row"><div class="gx-f"><label for="rp-name">Approver (type full name)</label><input id="rp-name" class="gw-in" autocomplete="off"></div><div class="gx-f"><label><input id="rp-tick" type="checkbox"> I have reviewed these workings. I understand that nothing has been filed and that filing is done separately on the GST Portal.</label></div></div><div class="gx-btns"><button class="gx-b" id="rp-approve" type="button">Approve and lock</button><button class="gx-b ghost" id="rp-unlock" type="button">Unlock (reason required)</button></div></div>'
+        '<h3>Audit log (this client and period)</h3><div class="gx-tw"><table class="gx-t"><thead><tr><th>Time</th><th>User</th><th>Action</th><th>Detail</th></tr></thead><tbody id="rp-log"></tbody></table></div></div></div>'
+        '</div></div>')
+    js = ('(function(){var s=["engine.js","importers.js","reports.js","ui.js"],i=0;function n(){if(i>=s.length)return;var e=document.createElement("script");e.src="assets/gstwork/"+s[i++]+"?v=" + (document.currentScript?"":"") ;e.onload=n;document.body.appendChild(e)}n()})();')
+    basis = ['Statutes and rules: CGST Act, 2017 (ss. 16, 17, 37, 39, 49, 50) and CGST Rules, 2017 (rules 42, 43, 59, 61, 88A). Return formats follow the GSTR-1 / GSTR-3B tables published on the GST Portal.',
+             'Rates, thresholds, late-fee amounts and interest rates are NOT built in. Enter them from the current notification; the tool records the notification number and verification date and flags any line outside the rate master.',
+             'Computations are working papers prepared from the data you import. They are not a filed return, are not accepted by the GST Portal until you validate and upload them yourself, and need professional review before reliance. Set-off order and rule 42/43 formulae should be verified against the current text.',
+             'Data stays in this browser. Per-client separation, approval lock and audit log are browser-side controls: they are not a substitute for server-side access control, encryption or backup.']
+    return ('gst-return-workings.html', 'GST Return Workings: GSTR-1, GSTR-3B, Reconciliation | MADIVA ARTHNITI ADVISORS LLP',
+            'Import sales and purchase registers, prepare GSTR-1 and GSTR-3B workings, reconcile with GSTR-2B and download Excel and PDF working papers. Runs in your browser.',
+            'GST Return Workings', 'Import registers, compute GSTR-1 and GSTR-3B workings, reconcile with GSTR-2B and download Excel and PDF working papers. Nothing is filed.', 'GST Return Workings', inner, js, basis)
+
+
 # =========================================================================== hub
 def p_hub():
     items = [('gst-hsn-search.html', 'HSN / SAC Search', 'Chapters, SAC headings and the official code search'), ('gst-rate-finder.html', 'GST Rate Finder', 'Rate by invoice date from verified records'),
@@ -546,6 +632,7 @@ def p_hub():
              ('gst-invoice-generator.html', 'GST Invoice Generator', 'Invoice, credit note, debit note, delivery challan'),
              ('gst-calculators.html', 'GST Calculators', 'Inclusive, reverse, rules 37, 42, 43, composition and more'),
              ('gst-reconciliation-tools.html', 'GST Reconciliation', 'GSTR-1, 2B, ITC, HSN summary, vendor check'),
+             ('gst-return-workings.html', 'GST Return Workings', 'Import registers, GSTR-1 / GSTR-3B workings, reconciliation, Excel and PDF reports'),
              ('master-compliance-calendar.html#dept=GST', 'GST Compliance Calendar', 'Tracked GST due dates'),
              ('gst-acts-notifications.html', 'GST Acts and Notifications', 'Acts, rules, forms, sources and verification register'),
              ('gst-reconciliation-services.html', 'ITC reconciliation service', 'Professional GSTR-2B and books reconciliation'),
@@ -556,12 +643,19 @@ def p_hub():
             'GST Utility Centre', 'GST search, calculation, invoicing and reconciliation tools, with official sources linked wherever a fact must be verified.', 'GST Utility Centre', inner, '', None)
 
 
-PAGES = [p_hub, p_hsn, p_rate, p_gstin, p_pan, p_invoice, p_calc, p_recon, p_acts]
+PAGES = [p_hub, p_hsn, p_rate, p_gstin, p_pan, p_invoice, p_calc, p_recon, p_workings, p_acts]
 
 
 def build_pages(page, hero, cta, OUT):
     os.makedirs(os.path.join(OUT, 'assets'), exist_ok=True)
-    open(os.path.join(OUT, 'assets', 'gstcentre.css'), 'w', encoding='utf-8').write(G.CSS)
+    open(os.path.join(OUT, 'assets', 'gstcentre.css'), 'w', encoding='utf-8').write(G.CSS + WORK_CSS)
+    import shutil
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gstwork')
+    os.makedirs(os.path.join(OUT, 'assets', 'gstwork'), exist_ok=True); os.makedirs(os.path.join(OUT, 'assets', 'vendor'), exist_ok=True)
+    for f in ('engine.js', 'importers.js', 'reports.js', 'ui.js'):
+        shutil.copy(os.path.join(here, f), os.path.join(OUT, 'assets', 'gstwork', f))
+    for f in os.listdir(os.path.join(here, 'vendor')):
+        shutil.copy(os.path.join(here, 'vendor', f), os.path.join(OUT, 'assets', 'vendor', f))
     open(os.path.join(OUT, 'assets', 'gstcentre.js'), 'w', encoding='utf-8').write(G.lib_js())
     for fn in PAGES:
         f, title, desc, h1, intro, crumb, inner, js, basis = fn()
