@@ -1123,6 +1123,7 @@ def _global_footer_pass():
         if os.path.basename(p).startswith('google'): continue
         h=open(p,encoding='utf-8').read()
         if '</body>' not in h: continue
+        if os.path.basename(p)!='contact.html': h=re.sub(r'<div class="cx-strip".*?</div>','',h,flags=re.S)
         h=re.sub(r'<style id="mdv-meta-css">.*?</style>','',h,flags=re.S)
         h=re.sub(r'<footer class="mdv-meta" id="mdv-meta".*?<button type="button" class="mdv-top".*?</button><script>.*?</script>','',h,flags=re.S)
         h=re.sub(r'(<footer class="mdv-slim"[^>]*><div class="wrap"><p>)&copy; <span id="yr">2026</span> .*?&middot; (?=<a href="legal.html">)',r'\1',h,count=1,flags=re.S)
