@@ -818,6 +818,39 @@ write('404.html',head('404.html','Page not found | MADIVA ARTHNITI ADVISORS LLP'
 open(OUT+'/robots.txt','w').write('User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /client-dashboard.html\nDisallow: /client-login.html\nDisallow: /client-signup.html\n'+('Sitemap: %s/sitemap.xml\n'%SITE_URL if SITE_URL else ''))
 if SITE_URL:
     open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>%s/%s</loc><lastmod>%s</lastmod></url>'%(SITE_URL,'' if f=='index.html' else f,__import__('datetime').date.today().isoformat()) for f in ALLPAGES if f not in('qr.html','404.html','client-dashboard.html','client-login.html','client-signup.html') and 'noindex' not in open(os.path.join(OUT,f),encoding='utf-8').read())+'</urlset>')
+
+# ---- premium hero card for site pages (post-process written files)
+def _site_hero(fn,pill,title,sub,tiles,ft):
+    import gst_center as _G
+    p=os.path.join(OUT,fn);h=open(p,encoding='utf-8').read()
+    if 'cg-card' in h: return
+    tl=''
+    for i,(kind,target,lab,desc,ic) in enumerate(tiles):
+        if kind in('h2','h3'):
+            old='<%s>%s</%s>'%(kind,target,kind)
+            if old in h: h=h.replace(old,'<%s id="sh-%d">%s</%s>'%(kind,i,target,kind),1); href='#sh-%d'%i
+            else:
+                import re as _r
+                m=_r.search(r'<%s id="([^"]+)">%s</%s>'%(kind,_r.escape(target),kind),h)
+                assert m,(fn,target); href='#'+m.group(1)
+        else: href=target
+        tl+='<a href="%s"><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg><b>%s</b><span>%s</span></a>'%(href,_G.IC[ic],lab,desc)
+    card='<div class="cg-card"><div class="hd"><small>MADIVA ARTHNITI ADVISORS LLP</small><h3>%s</h3><p>%s</p><span class="cg-pill">%s</span></div><div class="cg-tiles">%s</div><div class="cg-ft">%s</div></div>'%(title,sub,pill,tl,ft)
+    m=re.search(r'<section class="phero"([^>]*)><div class="wrap">(.*?)<h1>(.*?)</h1>(<p class="lead">.*?</p>)</div></section>',h,re.S)
+    assert m,fn
+    h=h[:m.start()]+'<section class="phero"%s><div class="wrap cg-hero2"><div>%s<h1>%s</h1>%s</div><div>%s</div></div></section>'%(m.group(1),m.group(2),m.group(3),m.group(4),card)+h[m.end():]
+    open(p,'w',encoding='utf-8').write(h)
+_TALK='<b>Talk to MADIVA</b><br>Office hours Monday to Saturday, 9:00 AM to 6:00 PM. Call 9051234504 or write to info@madiva.in.'
+_site_hero('about.html','Corporate Overview','About MADIVA ARTHNITI ADVISORS','Who We Are &bull; Our Approach &bull; Our Values &bull; Leadership',
+ [('h2','Who we are','Who We Are','Our firm and our work','book'),('h2','Our approach','Our Approach','How we handle every matter','track'),('h2','Our values','Our Values','What we stand for','scale'),('h2','Leadership and team','Leadership & Team','The people behind MADIVA','user')],_TALK)
+_site_hero('master-compliance-calendar.html','Compliance Centre','Statutory Compliance Calendar','Due Dates &bull; Applicability Guide &bull; GST &bull; Income Tax',
+ [('a','#cc-app','Due Dates','Statutory dates by month','track'),('a','#cc-guide','Applicability Guide','Who must comply and when','book'),('a','gst-consultancy.html','GST Services','Returns, reconciliation, notices','scale'),('a','income-tax.html','Income Tax','Returns, TDS and assessments','doc')],
+ '<b>Verify before filing</b><br>Confirm any extension or change on the official portal before filing.<br>Need help? Call 9051234504 or write to info@madiva.in.')
+_site_hero('news.html','Regulatory Centre','Tax Updates & Notifications','Daily Updates &bull; Verification &bull; Official Sources',
+ [('a','#cc-updates','Daily Updates','GST, income tax, MCA, labour','track'),('h3','Changes awaiting official verification','Awaiting Verification','Items not yet confirmed','scale'),('h3','How this section is updated','How It Is Updated','Sources and method','book'),('a','master-compliance-calendar.html','Compliance Calendar','Verified statutory due dates','doc')],
+ '<b>Official sources only</b><br>Each update carries its official source link and verification status.')
+_site_hero('contact.html','Client Support','Contact MADIVA ARTHNITI ADVISORS','Directory &bull; Enquiry &bull; Location',
+ [('h2','Official Contact &amp; Client Support Directory','Contact Directory','Phone, email and WhatsApp','user'),('h2','Send an enquiry','Send an Enquiry','Write to us online','doc'),('h2','Find us','Find Us','Our Kolkata office','book'),('a','tel:9051234504','Call Us','9051234504','track')],_TALK)
 v=['BEGIN:VCARD','VERSION:3.0','FN:%s'%C['name'],'ORG:%s'%C['name'],'TEL;TYPE=WORK,VOICE:+91%s'%C['phone'],'EMAIL;TYPE=WORK:%s'%C['email'],'ADR;TYPE=WORK:;;%s;%s;%s;%s;India'%(C['addr1'].replace(',',r'\,'),C['city'],C['state'],C['pin']),'END:VCARD']
 open(OUT+'/madiva-contact.vcf','w').write('\r\n'.join(v)+'\r\n')
 if SITE_URL:
@@ -933,3 +966,5 @@ open(os.path.join(OUT,'assets','mdv-ui.css'),'w').write(MDV_CSS);open(os.path.jo
 print('built',len(ALLPAGES),'pages')
 # rebuild4 1797250621
 # rebuild285
+_site_hero('apps.html','MADIVA App','MADIVA App','Install &bull; Share &bull; Scan to Install',
+ [('h2','Install MADIVA App','Install','Android, iPhone and Windows','doc'),('h2','Share MADIVA App','Share','Send the app to others','user'),('h2','Scan to install','Scan to Install','Use the QR code','book'),('a','contact.html','Contact Us','Help with installation','track')],_TALK)
