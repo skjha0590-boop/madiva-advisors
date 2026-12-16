@@ -334,6 +334,15 @@ def auto_hero(fn,body):
     m=re.search(r'<section class="phero"([^>]*)><div class="wrap">(.*?)<h1>(.*?)</h1>(<p class="lead">.*?</p>)</div></section>',body,re.S)
     new='<section class="phero"%s><div class="wrap cg-hero2"><div>%s<h1>%s</h1>%s</div><div>%s</div></div></section>'%(m.group(1),m.group(2),h1,m.group(4),card)
     return body[:m.start()]+new+body[m.end():]
+def rc_hero(h):
+    import gst_center as _G
+    T=[('taxation','Taxation & Revenue','scale','GST, Income Tax, TDS portals'),('corporate','Corporate Affairs','book','MCA and regulatory gateways'),('social-security','Labour & Social Security','user','EPFO, ESIC and labour resources'),('banking','Banking & Finance','track','Banks and financial institutions')]
+    tiles=''.join('<a href="#dept-%s"><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg><b>%s</b><span>%s</span></a>'%(k,_G.IC[ic],t.replace('&','&amp;'),sub) for k,t,ic,sub in T)
+    ft='<div class="cg-ft"><b>Official Government Resources</b><br>Links open the official websites in a new tab.<br>Official source: <a href="https://services.gst.gov.in/services/login" target="_blank" rel="noopener noreferrer">GST Portal</a> &middot; <a href="https://www.incometax.gov.in/iec/foportal/" target="_blank" rel="noopener noreferrer">Income Tax e-Filing</a> &middot; <a href="https://www.mca.gov.in/content/mca/global/en/home.html" target="_blank" rel="noopener noreferrer">MCA</a></div>'
+    card='<div class="cg-card"><div class="hd"><small>MADIVA ARTHNITI ADVISORS LLP</small><h3>Resource &amp; Government Portal Centre</h3><p>Taxation &bull; Corporate Affairs &bull; Labour &bull; Banking</p><span class="cg-pill">Official Resources</span></div><div class="cg-tiles">%s</div>%s</div>'%(tiles,ft)
+    m=re.search(r'<section class="phero"([^>]*)><div class="wrap">(.*?)<h1>(.*?)</h1>(<p class="lead">.*?</p>)</div></section>',h,re.S)
+    assert m
+    return h[:m.start()]+'<section class="phero"%s><div class="wrap cg-hero2"><div>%s<h1>%s</h1>%s</div><div>%s</div></div></section>'%(m.group(1),m.group(2),m.group(3),m.group(4),card)+h[m.end():]
 def pcard(href,key,title,txt,tag=None):
     if href in MSME_CARDS:
         _t,_d=MSME_CARDS[href]
@@ -723,7 +732,7 @@ _rc=('<main id="main"><section class="rc"><div class="rc-w" id="rc-root"><div cl
  '<div class="rc-lay"><nav class="rc-nav" aria-label="Resource departments"></nav><div class="rc-out"></div></div>'
  '<p class="rc-note">Links open the official websites or platforms in a new tab. Items marked <b>Official Government Portal</b> are government websites; items marked <b>Private Platform</b> are commercial services and are not government portals. A resource shows a Verified date only after an administrator has checked its destination. MADIVA ARTHNITI ADVISORS&trade; LLP is not part of, or endorsed by, any government body or listed organisation; names and logos belong to their owners. No password, OTP or account detail is requested or stored by this website.</p></div></section></main>'
  '<script src="assets/resource-data.js?v=20261234"></script><script src="assets/resource-embed.js?v=20261228"></script><script src="assets/resource-centre.js?v=20261228" defer></script>')
-page('resource-centre.html','Resource Centre | MADIVA ARTHNITI ADVISORS LLP, Kolkata','MADIVA Resource and Government Portal Centre: official government departments, statutory compliance platforms, professional tools and financial institutions in one searchable directory.','resource-centre.html',hero('MADIVA RESOURCE & GOVERNMENT PORTAL CENTRE','Your centralised gateway to official government departments, statutory compliance platforms, professional tools, financial institutions and essential business resources.','Resource Centre','about')+_rc)
+page('resource-centre.html','Resource Centre | MADIVA ARTHNITI ADVISORS LLP, Kolkata','MADIVA Resource and Government Portal Centre: official government departments, statutory compliance platforms, professional tools and financial institutions in one searchable directory.','resource-centre.html',rc_hero(hero('MADIVA RESOURCE & GOVERNMENT PORTAL CENTRE','Your centralised gateway to official government departments, statutory compliance platforms, professional tools, financial institutions and essential business resources.','Resource Centre','about'))+_rc)
 
 # ---------------- CONTACT ----------------
 box=lambda i,id_,lbl,val,href,ext='': '<a id="%s" href="%s"%s>%s<span><small>%s</small>%s</span></a>'%(id_,href,ext,raw(i),lbl,val)
