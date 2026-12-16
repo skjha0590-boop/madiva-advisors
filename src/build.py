@@ -121,8 +121,8 @@ def _restructure(fn,body):
         slim=('<footer class="mdv-slim" aria-label="Site notices"><div class="wrap"><p>&copy; <span id="yr">2026</span> %s &middot; <a href="legal.html">Legal &amp; Regulatory Disclosures</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="disclaimer.html">Disclaimer</a> &middot; <a href="index.html">Home</a></p><p>This website is not an official government website. Professional disclaimer and full company details are available on the <a href="legal.html">Legal page</a> and the <a href="index.html">homepage</a>.</p></div></footer>')%C['name']
         repl=slim+contact
     body=body.replace(ftx,repl,1)
-    body=body.replace('</head>','<link rel="stylesheet" href="assets/mdv-ui.css?v=20261301"></head>',1)
-    body=body.replace('</body>','<script src="assets/mdv-ui.js?v=20261301" defer></script></body>',1)
+    body=body.replace('</head>','<link rel="stylesheet" href="assets/mdv-ui.css?v=20261302"></head>',1)
+    body=body.replace('</body>','<script src="assets/mdv-ui.js?v=20261302" defer></script></body>',1)
     return body
 MDV_CSS=""".mdv-cu{position:fixed;right:14px;bottom:14px;z-index:9990;font-family:inherit}.mdv-cu-b{background:#0A1830;color:#E3CB92;border:1.5px solid #B8892B;border-radius:999px;padding:10px 18px;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 6px 18px rgba(10,24,48,.35)}
 .mdv-cu-p{display:none;position:absolute;right:0;bottom:48px;min-width:180px;background:#0A1830;border:1.5px solid #B8892B;border-radius:12px;padding:6px;box-shadow:0 10px 28px rgba(10,24,48,.4)}.mdv-cu.on .mdv-cu-p{display:block}
@@ -909,7 +909,7 @@ RW_CSS=r"""
 .rw-btn.g{background:#B8892B;color:#0A1830}.rw-btn:hover{box-shadow:0 2px 8px rgba(10,24,48,.2)}
 .rw-note{font-size:12.5px;color:#444;padding:8px 20px;background:#fff;border:1px solid #E3CB92;border-top:0}
 .rw-view{position:relative;border:1px solid #E3CB92;border-top:0;border-radius:0 0 14px 14px;background:#f6f4ee;min-height:60vh;overflow:hidden}
-.rw-view iframe{display:block;width:100%;height:72vh;min-height:480px;border:0;background:#fff}
+.rw-view iframe{display:block;border:0;background:#fff}
 .rw-load{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:rgba(255,253,248,.95);color:#0A1830;font-weight:600;z-index:2}
 .rw-load[hidden],.rw-fb[hidden],.rw-view iframe[hidden]{display:none}
 .rw-spin{width:44px;height:44px;border:4px solid #E3CB92;border-top-color:#0A1830;border-radius:50%;animation:rws 1s linear infinite}@keyframes rws{to{transform:rotate(360deg)}}
@@ -918,15 +918,17 @@ RW_CSS=r"""
 .rw-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .rw-btn.big{background:linear-gradient(135deg,#E3CB92,#B8892B);color:#0A1830;font-size:15px;padding:12px 20px;margin-left:auto;box-shadow:0 2px 10px rgba(184,137,43,.4)}
 .rw-sp{flex:1}
+.rw-zm{display:inline-flex;align-items:center;border:1.5px solid #B8892B;border-radius:8px;background:#fff;overflow:hidden}.rw-zm button{border:0;background:#fff;font:700 15px inherit;font-family:inherit;padding:9px 11px;cursor:pointer;color:#0A1830}.rw-zm button:hover{background:#F6F2E8}.rw-zm span{min-width:48px;text-align:center;font-size:13px;font-weight:600}
+.rw-view{--z:1;--h:72vh}.rw-view iframe{width:calc(100%/var(--z));height:calc(var(--h)/var(--z));transform:scale(var(--z));transform-origin:0 0}
 .rw-st{font-size:12.5px;padding:8px 20px;background:#F6F2E8;border:1px solid #E3CB92;border-top:0;color:#0A1830;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .rw-st i{width:9px;height:9px;border-radius:50%;background:#B8892B;display:inline-block}.rw-st.ok i{background:#1b7a3d}.rw-st.no i{background:#a33}
 .rw-msg{font-size:13px;padding:10px 20px;background:#FFF7E0;border:1px solid #E3CB92;border-top:0;color:#4a3a10}.rw-msg[hidden]{display:none}
 #rw-main:fullscreen{background:#fff;overflow:auto;display:flex;flex-direction:column;padding:0}
-#rw-main:fullscreen .rw-view{flex:1;border-radius:0;min-height:0}#rw-main:fullscreen .rw-view iframe{height:100%;min-height:0}
+#rw-main:fullscreen .rw-view{flex:1;border-radius:0;min-height:0}#rw-main:fullscreen .rw-view{--h:calc(100vh - 150px)}
 #rw-main:fullscreen .rw-top{border-radius:0;padding:8px 16px}#rw-main:fullscreen .rw-note{display:none}
 .rw-full #rw-main{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;flex-direction:column;overflow:auto}
-.rw-full .rw-view{flex:1;border-radius:0}.rw-full .rw-view iframe{height:100%}.rw-full .rw-note{display:none}
-@media(max-width:700px){.rw-btn.big{margin-left:0;flex:1 1 100%;text-align:center}.rw-top{padding:14px}.rw-id h1{font-size:1.2rem}.rw-view iframe{height:68vh;min-height:420px}.rw-btn{flex:1 1 44%;text-align:center}}
+.rw-full .rw-view{flex:1;border-radius:0}.rw-full .rw-view{--h:calc(100vh - 150px)}.rw-full .rw-note{display:none}
+@media(max-width:700px){.rw-btn.big{margin-left:0;flex:1 1 100%;text-align:center}.rw-top{padding:14px}.rw-id h1{font-size:1.2rem}.rw-view{--h:68vh}.rw-btn{flex:1 1 44%;text-align:center}}
 """
 RW_JS=r"""(function(){'use strict';
 var D=window.MDV_RES||{departments:[],resources:[]},EM=window.MDV_EMBED||{};
@@ -962,9 +964,11 @@ function loadFrame(){
  ['rw-refresh','rw-home','rw-print'].forEach(function(i){$(i).disabled=false});
  f.onload=function(){clearTimeout(tm);$('rw-load').hidden=true;
   if(mode==='b'||mode==='f'){mode=''}else{pos++;mx=pos}
-  navBtns();stat('ok','Embedded view is showing the official website. Some functions (sign-in cookies, DSC, downloads, printing) may be restricted by the website or your browser.')};
+  navBtns();stat('ok','Embedded view loaded. If the page looks blank or a function (sign-in, DSC, download, print) does not work, the official website restricts it \u2014 use Open Official Portal.')};
  tm=setTimeout(function(){$('rw-load').hidden=true;setText('rw-hint','Not displaying? The website may block embedding. Use Open Official Portal.')},9000);
  f.src=cur.url}
+var Z=[.5,.67,.8,.9,1,1.1,1.25,1.5,1.75,2],zi=4;
+function setZ(d){zi=Math.max(0,Math.min(Z.length-1,zi+d));$('rw-view').style.setProperty('--z',Z[zi]);setText('rw-zv',Math.round(Z[zi]*100)+'%')}
 function doBack(){if(pos>1){mode='b';pos--;history.back()}}
 function doFwd(){if(pos<mx){mode='f';pos++;history.forward()}}
 function doRefresh(){var f=$('rw-frame');
@@ -987,7 +991,7 @@ function show(r){cur=r;
  setText('rw-fbname',r.name);
  var o=$('rw-open'),o2=$('rw-open2');[o,o2].forEach(function(a){a.href=r.url;a.target='_blank';a.rel='noopener noreferrer'});
  if(!r.gov)setText('rw-own','This is a private commercial platform and is not a government portal.');
- $('rw-refresh').onclick=doRefresh;$('rw-home').onclick=loadFrame;$('rw-back').onclick=doBack;$('rw-fwd').onclick=doFwd;$('rw-print').onclick=doPrint;$('rw-full').onclick=doFull;
+ $('rw-refresh').onclick=doRefresh;$('rw-home').onclick=loadFrame;$('rw-back').onclick=doBack;$('rw-zi').onclick=function(){setZ(1)};$('rw-zo').onclick=function(){setZ(-1)};$('rw-zv').onclick=function(){zi=4;setZ(0)};$('rw-fwd').onclick=doFwd;$('rw-print').onclick=doPrint;$('rw-full').onclick=doFull;
  try{var c=JSON.parse(localStorage.getItem('mdv_rc_clicks')||'{}');c[r.url]=(c[r.url]||0)+1;localStorage.setItem('mdv_rc_clicks',JSON.stringify(c))}catch(e){}
  loadFrame()}
 var r0=find(D.resources||[]);
@@ -1003,7 +1007,7 @@ RW_BODY=('<main id="main"><section class="rw" id="rw-root"><div class="rw-w">'
  '<div id="rw-main"><div class="rw-top"><img src="assets/logo.png" alt="MADIVA ARTHNITI ADVISORS logo" width="56" height="56"><div class="rw-id"><h1 id="rw-name">Loading&hellip;</h1>'
  '<div class="rw-meta"><span class="rw-tag" id="rw-dept"></span><span class="rw-tag" id="rw-cat"></span></div>'
  '<p class="rw-src">Official source: <b id="rw-host"></b> &middot; <span id="rw-url"></span></p></div></div>'
- '<div class="rw-bar" role="toolbar" aria-label="Workspace controls"><a class="rw-btn" href="resource-centre.html">&larr; Resource Centre</a><button type="button" class="rw-btn" id="rw-back" disabled title="Previous page in the embedded view">&#9664; Back</button><button type="button" class="rw-btn" id="rw-fwd" disabled title="Next page in the embedded view">Forward &#9654;</button><button type="button" class="rw-btn" id="rw-refresh">Refresh</button><button type="button" class="rw-btn" id="rw-home">Reload start page</button><button type="button" class="rw-btn" id="rw-full">Full screen</button><button type="button" class="rw-btn" id="rw-print">Print</button><a class="rw-btn big" id="rw-open" href="#">Open Official Portal &#8599;</a></div>'
+ '<div class="rw-bar" role="toolbar" aria-label="Workspace controls"><a class="rw-btn" href="resource-centre.html">&larr; Resource Centre</a><button type="button" class="rw-btn" id="rw-back" disabled title="Previous page in the embedded view">&#9664; Back</button><button type="button" class="rw-btn" id="rw-fwd" disabled title="Next page in the embedded view">Forward &#9654;</button><button type="button" class="rw-btn" id="rw-refresh">Refresh</button><button type="button" class="rw-btn" id="rw-home">Reload start page</button><span class="rw-zm" role="group" aria-label="Page zoom"><button type="button" id="rw-zo" aria-label="Zoom out">&minus;</button><span id="rw-zv" title="Reset zoom">100%</span><button type="button" id="rw-zi" aria-label="Zoom in">+</button></span><button type="button" class="rw-btn" id="rw-full">Full screen</button><button type="button" class="rw-btn" id="rw-print">Print</button><a class="rw-btn big" id="rw-open" href="#">Open Official Portal &#8599;</a></div>'
  '<div class="rw-st" id="rw-st" role="status"><i></i><span id="rw-sttxt">Checking whether the official website allows display inside MADIVA&hellip;</span></div>'
  '<div class="rw-msg" id="rw-msg" role="status" hidden></div>'
  '<p class="rw-note">You are viewing an external website inside the MADIVA workspace. It is owned and operated by its own organisation, not by MADIVA. <span id="rw-own"></span> You may sign in, enter OTP and solve CAPTCHA directly on the official page shown here, where the website allows it. MADIVA cannot see or store your password, OTP, cookies or DSC PIN, and does not bypass any security control of the website. If sign-in, a download or DSC does not work in this view, use <b>Open Official Portal</b>. <span id="rw-hint"></span></p>'
@@ -1018,7 +1022,7 @@ open(os.path.join(OUT,'assets','resource-embed.js'),'w').write('window.MDV_EMBED
 open(os.path.join(OUT,'assets','resource-workspace.css'),'w').write(RW_CSS)
 open(os.path.join(OUT,'assets','resource-workspace.js'),'w').write(RW_JS)
 page('resource-workspace.html','Resource Workspace | MADIVA ARTHNITI ADVISORS LLP','Open official government portals and professional resources inside the MADIVA Resource Workspace, with a secure link to the official website.','resource-workspace.html',
- '<link rel="stylesheet" href="assets/resource-workspace.css?v=20261301"><meta name="robots" content="noindex">'+RW_BODY+'<script src="assets/resource-data.js?v=20261234"></script><script src="assets/resource-embed.js?v=20261301"></script><script src="assets/resource-workspace.js?v=20261301"></script>')
+ '<link rel="stylesheet" href="assets/resource-workspace.css?v=20261302"><meta name="robots" content="noindex">'+RW_BODY+'<script src="assets/resource-data.js?v=20261234"></script><script src="assets/resource-embed.js?v=20261302"></script><script src="assets/resource-workspace.js?v=20261302"></script>')
 
 open(os.path.join(OUT,'assets','promo.css'),'w').write(_promo.CSS);open(os.path.join(OUT,'assets','promo.js'),'w').write(_promo.JS)
 open(os.path.join(OUT,'assets','mdv-ui.css'),'w').write(MDV_CSS);open(os.path.join(OUT,'assets','mdv-ui.js'),'w').write(MDV_JS)
