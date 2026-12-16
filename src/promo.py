@@ -42,7 +42,7 @@ CSS=r"""
 .mp-hd{display:flex;gap:20px;align-items:center;padding:26px 64px 20px 28px;border-bottom:1px solid rgba(198,161,91,.45)}
 .mp-hd img{flex:none;border-radius:50%;border:2px solid #C6A15B;background:#fff}
 .mp-br{margin:0 0 6px;color:#C6A15B;font-size:12.5px;letter-spacing:.2em;font-weight:700}
-.mp-hd h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:55px;line-height:1.12;font-weight:600;color:#FFFDF8;letter-spacing:.03em}
+.mp-hd h2{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:20px;line-height:1.25;font-weight:600;color:#FFFDF8;letter-spacing:.08em}
 .mp-k{margin:8px 0 0;color:#E3CB92;font-size:13px;letter-spacing:.16em;font-weight:700}
 .mp-d{margin:6px 0 0;color:#d9dfec;font-size:14.5px;line-height:1.5;max-width:640px}
 .mp-bd{padding:20px 28px 6px}
@@ -82,7 +82,6 @@ html.mp-lock,html.mp-lock body{overflow:hidden}
 @media(prefers-reduced-motion:reduce){#mdv-promo,.mp-c{transition:none}#mdv-promo.closing .mp-box{animation:none}}
 
 @media(max-width:900px){#mdv-promo .mp-g4{grid-template-columns:repeat(2,1fr)}#mdv-promo .mp-g3{grid-template-columns:1fr}}
-@media(max-width:900px){.mp-hd h2{font-size:clamp(22px,6vw,40px)}}
 @media(max-width:560px){#mdv-promo{padding:10px}.mp-box{max-height:calc(100dvh - 20px)}.mp-hd{flex-direction:column;align-items:flex-start;gap:12px;padding:18px 56px 14px 16px}.mp-hd img{width:60px;height:60px}.mp-bd{padding:14px 16px 4px}#mdv-promo .mp-g4{grid-template-columns:1fr}.mp-ft{padding:14px 16px 18px}.mp-cta{width:100%;text-align:center;box-sizing:border-box}}
 @media print{#mdv-promo{display:none}}
 """
