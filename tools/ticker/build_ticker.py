@@ -156,6 +156,11 @@ def main():
         it['expires'] = exp.isoformat()
         keep.append(it)
     keep = keep[:MAX_ITEMS]
+    # notification history: every item ever shown is retained (de-duplicated by id) after it expires from the active ticker
+    hist = {h['id']: h for h in load(FEED, {}).get('history', []) if isinstance(h, dict) and h.get('id')}
+    for it in sorted(by_id.values(), key=lambda x: (x.get('published') or x['first_seen']), reverse=True):
+        hist.setdefault(it['id'], {k: it.get(k) for k in ('id', 'title', 'category', 'priority', 'published', 'first_seen', 'source', 'authority', 'link', 'official')})
+    history = sorted(hist.values(), key=lambda h: (h.get('published') or h.get('first_seen') or ''), reverse=True)[:300]
 
     st = load(STATUS, {})
     st.update({'last_attempt': fn.ist_str(started), 'sources': per, 'sources_ok': ok_count, 'sources_total': len(cfg)})
@@ -166,7 +171,7 @@ def main():
         st['new_items'] = new
         st['feed_items'] = len(keep)
         with open(FEED, 'w', encoding='utf-8') as f:
-            json.dump({'generated': fn.ist_str(started), 'items': keep}, f, ensure_ascii=False, separators=(',', ':'))
+            json.dump({'generated': fn.ist_str(started), 'items': keep, 'history': history}, f, ensure_ascii=False, separators=(',', ':'))
     else:
         st['last_error'] = 'No official source could be read in this run; the previous feed is kept.'
         if not os.path.exists(FEED):
