@@ -13,7 +13,7 @@ CSS = """
 @media(max-width:480px){.svt-i{font-size:11px;letter-spacing:.22em;padding:0 12px}.svt-track{animation-duration:45s}}
 @media(prefers-reduced-motion:reduce){.svt{height:auto;min-height:40px;padding:8px 14px;justify-content:center}.svt-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center}.svt-grp[aria-hidden=true]{display:none}.svt-grp{flex-wrap:wrap;justify-content:center}.svt-i{line-height:1.8;padding:0 10px}.svt-d{line-height:1.8}.svt:before,.svt:after{display:none}.svt,.svt-d{transition:none}}
 """
-ITEMS = ["INCOME TAX", "GST", "TDS &amp; TCS", "ROC &amp; MCA", "ACCOUNTING", "AUDIT SUPPORT"]
+ITEMS = ["TAXATION", "FINANCIAL STRATEGY", "REGULATORY AFFAIRS", "CORPORATE GOVERNANCE", "ASSURANCE"]
 def _grp(hidden):
     one = ''.join('<span class="svt-i">%s</span><span class="svt-d" aria-hidden="true">&bull;</span>' % t for t in ITEMS)
     return '<div class="svt-grp"%s>%s</div>' % (' aria-hidden="true"' if hidden else '', one * 3)
