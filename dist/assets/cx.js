@@ -1,7 +1,7 @@
 /* MADIVA Client Experience Centre - public logic. Uses only the public key; all checks are enforced in the database functions. */
 (function(){'use strict';
 var U='https://mysdjdkgpwudrrrwdgag.supabase.co',K='sb_publishable_gYMrkolgWK1ArIL9cNyNFA_w3Nsrao5',T0=Date.now();
-function rpc(n,b){return fetch(U+'/rest/v1/rpc/'+n,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(function(r){return r.text().then(function(t){var j;try{j=t?JSON.parse(t):null}catch(e){j=null}return{ok:r.ok,body:j}})}).catch(function(){return{ok:false,body:{message:'Network error. Please try again.'}}})}
+function rpc(n,b){return fetch(U+'/rest/v1/rpc/'+n,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(function(r){return r.text().then(function(t){var j;try{j=t?JSON.parse(t):null}catch(e){j=null}return{ok:r.ok&&!(j&&j.ok===false),body:j}})}).catch(function(){return{ok:false,body:{message:'Network error. Please try again.'}}})}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function $(i){return document.getElementById(i)}
 function msg(el,t,ok){el.className='msg '+(ok?'ok':'er');el.textContent=t}
