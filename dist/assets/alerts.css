@@ -18,3 +18,4 @@
 .al-pm{display:none;gap:8px;flex-wrap:wrap;align-items:center}.al-pm.on{display:flex}
 @media(max-width:760px){.al-c{grid-template-columns:auto minmax(0,1fr);row-gap:4px;padding:6px 8px}.al-a{grid-column:1/-1;justify-content:flex-end;flex-wrap:wrap}.al-a button{flex:0 1 auto}.al-h{flex-wrap:wrap}.al-t{flex:1 1 100%}.al-d{display:none}.al-c.open .al-d{display:inline}}
 @media(prefers-reduced-motion:no-preference){.al-c{animation:alin .3s ease-out}@keyframes alin{from{opacity:0;transform:translateY(-4px)}}}
+.al-f .al-pm.on{margin-left:auto}.al-f>span:first-child button{margin-left:6px;text-decoration:none;border:1px solid rgba(227,203,146,.5);border-radius:4px;padding:0 7px;font-size:.72rem}
