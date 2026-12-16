@@ -40,6 +40,15 @@ jobs:
         run: python -c "import json;d=json.load(open('data/news-db.json'));s=json.load(open('data/news-status.json'));assert isinstance(d,list);print('items',len(d),'last_success',s.get('last_success'))"
       - name: Build with the real site address (no manual editing needed)
         run: SITE_URL="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}" python src/build.py
+      - uses: actions/setup-node@v4
+        with: {node-version: '20'}
+      - name: Minify JavaScript and CSS (falls back to the unminified build if minification fails)
+        run: |
+          SITEURL="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
+          npm install --no-save --no-audit --no-fund terser clean-css-cli --prefix /tmp/mn
+          MINIFY_BIN=/tmp/mn/node_modules/.bin bash tools/minify.sh dist || { echo "Minify failed - rebuilding unminified"; SITE_URL="$SITEURL" python src/build.py; }
+      - name: Guard - no source, development or secret files may be published
+        run: python tools/guard_dist.py dist
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: {path: dist}
