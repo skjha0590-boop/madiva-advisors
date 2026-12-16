@@ -43,3 +43,6 @@ Tax slabs and rates were not in the notification and are not published on the si
 
 - The first scheduled GitHub monitor run is 14 Dec 2026 06:00 IST; its result has not yet been checked.
 - The daily database job has not run yet, so no real scheduler execution is claimed.
+
+## Security hardening (16 Dec 2026)
+See `docs/SECURITY.md`. Files added/changed: `src/assets_src/protect.js`, `dist/assets/config.js` (PROTECT block), `src/security.py` (new), `src/build.py` (referrer meta + `_headers`), `tools/guard_dist.py` (new), `tools/minify.sh`, `.github/workflows/pages.yml` (minify + guard steps), `.claude/agents/web-security-engineer.md`, docs. Backup taken before changes. Cloudflare Pages migration is prepared as a plan only; no DNS, MX or hosting change has been made.
