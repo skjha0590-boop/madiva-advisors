@@ -1092,8 +1092,8 @@ def _global_footer_pass():
      '.mdv-meta .mm-r1>p{margin:0;font-size:8px;white-space:nowrap}.mdv-meta .mm-c{text-align:center}.mdv-meta .mm-rt{text-align:right}'
      '.mdv-meta b{color:#DDB760;font-weight:600}.mdv-meta time{color:#FFFDF8}'
      '.mdv-slim{padding-bottom:16px!important}'
-     '.mdv-top{position:fixed;left:14px;bottom:14px;z-index:9980;width:46px;height:46px;border-radius:50%;border:1.5px solid #B8892B;background:linear-gradient(135deg,#0A1830,#12284D);color:#E3CB92;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,background .2s,color .2s,visibility .25s;box-shadow:0 6px 18px rgba(10,24,48,.35);padding:0}'
-     '.mdv-top.on{opacity:1;visibility:visible;transform:none}.mdv-top:hover,.mdv-top:focus-visible{background:#B8892B;color:#0A1830;transform:translateY(-2px)}.mdv-top svg{display:block}'
+     '.mdv-top{position:fixed;left:14px;bottom:14px;z-index:9980;width:52px;height:52px;border-radius:50%;border:0;background:#D9D9D9;color:#0A1830;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font:600 13px/1 Arial,Helvetica,sans-serif;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,background .2s,visibility .25s;box-shadow:0 2px 8px rgba(0,0,0,.35);padding:0}'
+     '.mdv-top.on{opacity:1;visibility:visible;transform:none}.mdv-top:hover,.mdv-top:focus-visible{background:#EDEDED;transform:translateY(-2px)}.mdv-top:focus-visible{outline:2px solid #B8892B;outline-offset:2px}.mdv-top svg{display:block;margin-bottom:1px}.mdv-top span{display:block}'
      '@media(max-width:760px){.mdv-meta .mm-r1{grid-template-columns:1fr;justify-items:center;text-align:center;gap:3px;padding:10px 12px 62px}.mdv-meta .mm-c,.mdv-meta .mm-rt{text-align:center}}'
      '@media(prefers-reduced-motion:reduce){.mdv-top{transition:none}}</style>')
     brand='MADIVA ARTHNITI ADVISORS&trade; LLP'
@@ -1101,7 +1101,7 @@ def _global_footer_pass():
      '<p>&copy; <span id="mdv-yr">%s</span> %s. All Rights Reserved.</p>'
      '<p class="mm-c">Website Last Updated: <time datetime="%s">%s</time></p>'
      '<p class="mm-rt">Designed &amp; Developed by <b>MADIVA &amp; JHA</b></p></div></footer>'
-     '<button type="button" class="mdv-top" id="mdv-top" aria-label="Back to top" title="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>'
+     '<button type="button" class="mdv-top" id="mdv-top" aria-label="Back to top" title="Back to top"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l6-6 6 6"/></svg><span>Top</span></button>'
      '<script>(function(){try{var y=document.getElementById("mdv-yr");if(y)y.textContent=new Date().getFullYear();var b=document.getElementById("mdv-top");if(!b)return;function f(){b.classList.toggle("on",(window.pageYOffset||document.documentElement.scrollTop)>320)}window.addEventListener("scroll",f,{passive:true});f();b.addEventListener("click",function(){var r=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollTo({top:0,behavior:r?"auto":"smooth"})})}catch(e){}})();</script>')%(str(now.year),brand,iso,stamp)
     n=0
     for p in _gl.glob(os.path.join(OUT,'**','*.html'),recursive=True):
