@@ -31,8 +31,8 @@ def html():
     '<div class="mp-ac"><a class="mp-ph" href="tel:+919051234504" aria-label="Call MADIVA on 9051234504"><small>Call MADIVA</small> 9051234504</a><a class="mp-ph mp-wa" href="https://wa.me/919051234504?text=Hello%%20MADIVA%%2C%%20I%%20would%%20like%%20to%%20know%%20about%%20your%%20services." target="_blank" rel="noopener" aria-label="Chat with MADIVA on WhatsApp"><small>WhatsApp</small> Chat now</a><a class="mp-cta" href="services.html">Explore MADIVA Services</a></div></div></div></div>'
     '<link rel="stylesheet" href="assets/promo.css?v=20261231"><script src="assets/promo.js?v=20261231" defer></script>')%(top,rec)
 CSS=r"""
-.mp{position:fixed;inset:0;z-index:99995;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;background:rgba(3,8,18,.82);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-.mp[hidden]{display:none}
+#mdv-promo{position:fixed;inset:0;z-index:99995;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;background:rgba(3,8,18,.82);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#mdv-promo[hidden]{display:none}
 .mp-box{position:relative;width:100%;max-width:1040px;max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);overflow:auto;background:linear-gradient(160deg,#0A1830,#0E1F3D 60%,#12284D);color:#FFFDF8;border:1.5px solid #B8892B;border-radius:14px;box-shadow:0 0 0 4px rgba(184,137,43,.18),0 30px 80px rgba(0,0,0,.6);outline:0;animation:mpin .5s cubic-bezier(.2,.8,.2,1) both}
 @keyframes mpin{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.mp-box{animation:none}}
@@ -46,9 +46,9 @@ CSS=r"""
 .mp-k{margin:8px 0 0;color:#E3CB92;font-size:13px;letter-spacing:.16em;font-weight:700}
 .mp-d{margin:6px 0 0;color:#d9dfec;font-size:14.5px;line-height:1.5;max-width:640px}
 .mp-bd{padding:20px 28px 6px}
-.mp ul{list-style:none;margin:0;padding:0}
+#mdv-promo ul{list-style:none;margin:0;padding:0}
 .mp-g4,.mp-g3{display:grid;gap:14px}
-.mp .mp-g4{grid-template-columns:repeat(4,1fr);margin-bottom:14px}
+#mdv-promo .mp-g4{grid-template-columns:repeat(4,1fr);margin-bottom:14px}
 .mp-g3{grid-template-columns:repeat(3,1fr)}
 .mp-c{display:flex;gap:12px;align-items:flex-start;padding:14px;background:rgba(255,253,248,.05);border:1px solid rgba(198,161,91,.5);border-radius:10px}
 .mp-c>svg{flex:none;color:#C6A15B;margin-top:2px}
@@ -61,9 +61,9 @@ CSS=r"""
 .mp-cta{display:inline-block;background:linear-gradient(180deg,#D4AE62,#B8892B);color:#0A1830;font-weight:700;font-size:14.5px;text-decoration:none;padding:11px 22px;border-radius:8px;white-space:nowrap}
 .mp-cta:hover{background:#E3CB92}
 html.mp-lock,html.mp-lock body{overflow:hidden}
-.mp{transition:opacity .28s ease}
-.mp.closing{opacity:0}
-.mp.closing .mp-box{animation:mpout .28s ease forwards}
+#mdv-promo{transition:opacity .28s ease}
+#mdv-promo.closing{opacity:0}
+#mdv-promo.closing .mp-box{animation:mpout .28s ease forwards}
 @keyframes mpout{to{opacity:0;transform:translateY(12px) scale(.97)}}
 .mp-box{background:radial-gradient(120% 80% at 100% 0%,rgba(198,161,91,.16),transparent 55%),radial-gradient(90% 70% at 0% 100%,rgba(198,161,91,.10),transparent 60%),linear-gradient(160deg,#0A1830,#0E1F3D 60%,#12284D)!important;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 1px rgba(227,203,146,.18)!important}
 .mp-x{background:linear-gradient(180deg,#E3CB92,#B8892B)!important;color:#0A1830!important;border-color:#F1DEA6!important;box-shadow:0 2px 10px rgba(0,0,0,.4)}
@@ -73,17 +73,17 @@ html.mp-lock,html.mp-lock body{overflow:hidden}
 .mp-c h3{color:#F1DEA6}
 .mp-hd h2{text-shadow:0 2px 12px rgba(0,0,0,.35)}
 .mp-hd img{box-shadow:0 0 0 4px rgba(198,161,91,.25),0 6px 18px rgba(0,0,0,.4)}
-.mp .mp-ph{display:inline-flex;align-items:center;gap:8px;color:#FFFDF8!important;text-decoration:none;font-weight:700;font-size:14.5px;border:1px solid rgba(198,161,91,.6);border-radius:8px;padding:10px 16px;white-space:nowrap}
-.mp .mp-ph small{color:#E3CB92!important;font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
-.mp .mp-wa{border-color:rgba(37,211,102,.7)}
+#mdv-promo .mp-ph{display:inline-flex;align-items:center;gap:8px;color:#FFFDF8!important;text-decoration:none;font-weight:700;font-size:14.5px;border:1px solid rgba(198,161,91,.6);border-radius:8px;padding:10px 16px;white-space:nowrap}
+#mdv-promo .mp-ph small{color:#E3CB92!important;font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+#mdv-promo .mp-wa{border-color:rgba(37,211,102,.7)}
 .mp-ph:hover,.mp-ph:focus-visible{background:rgba(198,161,91,.18);outline:none;border-color:#E3CB92}
 .mp-ac{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 @media(max-width:560px){.mp-ac{width:100%}.mp-ph,.mp-cta{flex:1 1 100%;justify-content:center;text-align:center}}
-@media(prefers-reduced-motion:reduce){.mp,.mp-c{transition:none}.mp.closing .mp-box{animation:none}}
+@media(prefers-reduced-motion:reduce){#mdv-promo,.mp-c{transition:none}#mdv-promo.closing .mp-box{animation:none}}
 
-@media(max-width:900px){.mp .mp-g4{grid-template-columns:repeat(2,1fr)}.mp .mp-g3{grid-template-columns:1fr}}
-@media(max-width:560px){.mp{padding:10px}.mp-box{max-height:calc(100dvh - 20px)}.mp-hd{flex-direction:column;align-items:flex-start;gap:12px;padding:18px 56px 14px 16px}.mp-hd img{width:60px;height:60px}.mp-bd{padding:14px 16px 4px}.mp .mp-g4{grid-template-columns:1fr}.mp-ft{padding:14px 16px 18px}.mp-cta{width:100%;text-align:center;box-sizing:border-box}}
-@media print{.mp{display:none}}
+@media(max-width:900px){#mdv-promo .mp-g4{grid-template-columns:repeat(2,1fr)}#mdv-promo .mp-g3{grid-template-columns:1fr}}
+@media(max-width:560px){#mdv-promo{padding:10px}.mp-box{max-height:calc(100dvh - 20px)}.mp-hd{flex-direction:column;align-items:flex-start;gap:12px;padding:18px 56px 14px 16px}.mp-hd img{width:60px;height:60px}.mp-bd{padding:14px 16px 4px}#mdv-promo .mp-g4{grid-template-columns:1fr}.mp-ft{padding:14px 16px 18px}.mp-cta{width:100%;text-align:center;box-sizing:border-box}}
+@media print{#mdv-promo{display:none}}
 """
 JS=r"""(function(){'use strict';var P=document.getElementById('mdv-promo');if(!P)return;var X=P.querySelector('.mp-x'),last=null,busy=false;
 function due(){if(/[?&]promo=1/.test(location.search))return true;if(/[?&]nopop=1/.test(location.search))return false;if(/type=recovery/.test(location.hash))return false;return true;}
