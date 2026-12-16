@@ -970,3 +970,34 @@ print('built',len(ALLPAGES),'pages')
 # rebuild285
 _site_hero('apps.html','MADIVA App','MADIVA App','Install &bull; Share &bull; Scan to Install',
  [('h2','Install MADIVA App','Install','Android, iPhone and Windows','doc'),('h2','Share MADIVA App','Share','Send the app to others','user'),('h2','Scan to install','Scan to Install','Use the QR code','book'),('a','contact.html','Contact Us','Help with installation','track')],_TALK)
+
+# ---- generic premium hero card for remaining plain-hero pages
+def _generic_hero():
+    import gst_center as _G, html as _H
+    skip={'404.html','account.html','client-dashboard.html','client-login.html','client-portal.html','client-signup.html','company-search.html','credits.html','disclaimer.html','privacy.html','terms.html','profile.html','qr.html','offline.html','legal.html','information-security.html'}
+    ics=['book','scale','doc','track','user','ret']
+    for fn in sorted(os.listdir(OUT)):
+        if not fn.endswith('.html') or fn in skip or fn.startswith('google'): continue
+        p=os.path.join(OUT,fn);h=open(p,encoding='utf-8').read()
+        if 'cg-card' in h: continue
+        m=re.search(r'<section class="phero"([^>]*)><div class="wrap">(.*?)<h1>(.*?)</h1>(<p class="lead">.*?</p>)</div></section>',h,re.S)
+        if not m: continue
+        title=m.group(3);rest=h[m.end():]
+        hs=[]
+        for t in re.findall(r'<h2>([^<]{3,60})</h2>',rest):
+            if t not in hs and 'Official sources' not in t: hs.append(t)
+        hs=hs[:4]
+        tiles=''
+        for i,t in enumerate(hs):
+            h=h.replace('<h2>%s</h2>'%t,'<h2 id="gh-%d">%s</h2>'%(i,t),1)
+            tiles+='<a href="#gh-%d"><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg><b>%s</b><span>Go to section</span></a>'%(i,_G.IC[ics[i]],t)
+        for lab,href,ic,sub in [('All Services','services.html','book','Full service directory'),('Compliance Calendar','master-compliance-calendar.html','track','Verified due dates'),('Resource Centre','resource-centre.html','scale','Official portals'),('Contact Us','contact.html','user','Talk to our team')]:
+            if tiles.count('<a ')>=4: break
+            tiles+='<a href="%s"><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg><b>%s</b><span>%s</span></a>'%(href,_G.IC[ic],lab,sub)
+        pill='Knowledge Centre' if fn.startswith('insight') or fn in('insights.html','legal-library.html','tools.html','state-tax-guide.html') else 'Professional Services'
+        sub=re.sub(r'<[^>]+>','',m.group(4)).strip()
+        card='<div class="cg-card"><div class="hd"><small>MADIVA ARTHNITI ADVISORS LLP</small><h3>%s</h3><p>%s</p><span class="cg-pill">%s</span></div><div class="cg-tiles">%s</div><div class="cg-ft"><b>Talk to MADIVA</b><br>Office hours Monday to Saturday, 9:00 AM to 6:00 PM. Call 9051234504 or write to info@madiva.in.</div></div>'%(title,sub,pill,tiles)
+        m=re.search(r'<section class="phero"([^>]*)><div class="wrap">(.*?)<h1>(.*?)</h1>(<p class="lead">.*?</p>)</div></section>',h,re.S)
+        h=h[:m.start()]+'<section class="phero"%s><div class="wrap cg-hero2"><div>%s<h1>%s</h1>%s</div><div>%s</div></div></section>'%(m.group(1),m.group(2),m.group(3),m.group(4),card)+h[m.end():]
+        open(p,'w',encoding='utf-8').write(h);print('hero',fn)
+_generic_hero()
