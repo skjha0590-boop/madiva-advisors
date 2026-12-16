@@ -1089,19 +1089,21 @@ def _global_footer_pass():
     stamp='%s | %s:%s %s IST'%(now.strftime('%d-%m-%Y'),now.strftime('%I'),now.strftime('%M'),now.strftime('%p'))
     iso=now.strftime('%Y-%m-%dT%H:%M:%S+05:30')
     css=('<style id="mdv-meta-css">.mdv-meta{background:#0A1830;color:#F6F2E8;border-top:3px solid #B8892B;font-family:Georgia,"Times New Roman",serif;font-size:10px;line-height:1.5;letter-spacing:.03em;margin:0;padding:0}'
-     '.mdv-meta .mm-r1{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px 24px;max-width:1240px;margin:0 auto;padding:12px 20px 80px}'
+     '.mdv-meta .mm-r1{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px 24px;max-width:1240px;margin:0 auto;padding:12px 20px 10px}'
+     '.mdv-meta .mm-r2{background:#0E1F3D;border-top:1px solid rgba(184,137,43,.45);padding:9px 20px 80px;text-align:center;font-size:10px;line-height:1.5;color:#E8ECF5;letter-spacing:.03em}.mdv-meta .mm-r2 p{margin:0 auto;max-width:1240px}'
      '.mdv-meta .mm-r1>p{margin:0;font-size:10px;white-space:nowrap}.mdv-meta .mm-c{text-align:center}.mdv-meta .mm-rt{text-align:right}'
      '.mdv-meta b{color:#DDB760;font-weight:600}.mdv-meta time{color:#FFFDF8}'
      '.mdv-slim{padding-bottom:16px!important}'
      '.mdv-top{position:fixed;right:14px;bottom:14px;z-index:9980;width:52px;height:52px;border-radius:50%;border:0;background:#D9D9D9;color:#0A1830;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font:600 13px/1 Arial,Helvetica,sans-serif;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,background .2s,visibility .25s;box-shadow:0 2px 8px rgba(0,0,0,.35);padding:0}'
      '.mdv-top.on{opacity:1;visibility:visible;transform:none}.mdv-top:hover,.mdv-top:focus-visible{background:#EDEDED;transform:translateY(-2px)}.mdv-top:focus-visible{outline:2px solid #B8892B;outline-offset:2px}.mdv-top svg{display:block;margin-bottom:1px}.mdv-top span{display:block}'
-     '@media(max-width:980px){.mdv-meta .mm-r1{grid-template-columns:1fr;justify-items:center;text-align:center;gap:3px;padding:10px 12px 80px}.mdv-meta .mm-c,.mdv-meta .mm-rt{text-align:center}}'
+     '@media(max-width:980px){.mdv-meta .mm-r1{grid-template-columns:1fr;justify-items:center;text-align:center;gap:3px;padding:10px 12px 8px}.mdv-meta .mm-r2{padding:8px 12px 80px}.mdv-meta .mm-c,.mdv-meta .mm-rt{text-align:center}}'
      '@media(prefers-reduced-motion:reduce){.mdv-top{transition:none}}</style>')
     brand='MADIVA ARTHNITI ADVISORS&trade; LLP'
     bar=('<footer class="mdv-meta" id="mdv-meta" aria-label="Copyright and website information"><div class="mm-r1">'
      '<p>&copy; <span id="mdv-yr">%s</span> %s. All Rights Reserved.</p>'
      '<p class="mm-c">Website Last Updated: <time datetime="%s">%s</time></p>'
-     '<p class="mm-rt">Designed &amp; Developed by <b>MADIVA &amp; JHA</b></p></div></footer>'
+     '<p class="mm-rt">Designed &amp; Developed by <b>MADIVA &amp; JHA</b></p></div>'
+     '<div class="mm-r2"><p>Responsive website, best viewed on the current versions of Microsoft Edge, Google Chrome, Mozilla Firefox and Safari on desktop, tablet and mobile.</p></div></footer>'
      '<button type="button" class="mdv-top" id="mdv-top" aria-label="Back to top" title="Back to top"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l6-6 6 6"/></svg><span>Top</span></button>'
      '<script>(function(){try{var y=document.getElementById("mdv-yr");if(y)y.textContent=new Date().getFullYear();var b=document.getElementById("mdv-top");if(!b)return;function f(){b.classList.toggle("on",(window.pageYOffset||document.documentElement.scrollTop)>320)}window.addEventListener("scroll",f,{passive:true});f();b.addEventListener("click",function(){var r=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollTo({top:0,behavior:r?"auto":"smooth"})})}catch(e){}})();</script>')%(str(now.year),brand,iso,stamp)
     n=0
