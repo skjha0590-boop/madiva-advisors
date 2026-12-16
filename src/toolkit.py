@@ -518,6 +518,7 @@ IC = {
 GROUPS = [
     ('Income Tax', 'it', 'calc', 'Tax calculators', [
         ('Income Tax Calculator', '#tc-panel', 'calc', 'Slabs, rebate and cess, both regimes', 'tc'),
+        ('Normal &amp; Advance Tax Suite', 'tax-suite.html', 'chart', 'Computation, advance tax, Excel, PDF', ''),
         ('Old vs New Tax Regime', '#tc-panel', 'scale', 'Compare both regimes side by side', 'tc'),
         ('HRA Calculator', 'calc-hra.html', 'home', 'Rule 279 exemption', ''),
         ('Capital Gains Calculator', 'calc-capital-gains.html', 'chart', 'Sections 197 and 198', ''),

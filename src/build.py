@@ -672,6 +672,7 @@ __import__('toolkit').build_pages(page,hero,cta,OUT)
 __import__('gstcentre_pages').build_pages(page,hero,cta,OUT)
 __import__('acctpages').build_pages(page,hero,cta,OUT)
 __import__('tdspages').build_pages(page,hero,cta,OUT)
+__import__('taxpages').build_pages(page,hero,cta,OUT)
 __import__('security').write_headers(OUT)
 
 # ---------------- LEGAL ----------------
