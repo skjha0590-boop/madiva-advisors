@@ -522,12 +522,16 @@ GROUPS = [
         ('HRA Calculator', 'calc-hra.html', 'home', 'Rule 279 exemption', ''),
         ('Capital Gains Calculator', 'calc-capital-gains.html', 'chart', 'Sections 197 and 198', ''),
         ('Advance Tax Calculator', 'calc-advance-tax.html', 'cal', 'Instalments and interest', '')]),
-    ('GST Tools', 'gst', 'pct', 'GST tools', [
-        ('GST Calculator', 'tools.html#g-amt', 'calc', 'Tax on or inside an amount', ''),
-        ('ITC Reconciliation', 'gst-reconciliation-services.html', 'sync', 'GSTR-2B and books', ''),
-        ('GST Late Fee Calculator', 'calc-gst-late-fee.html', 'clock', 'GSTR-1 and GSTR-3B', ''),
-        ('GST Interest Calculator', 'calc-gst-interest.html', 'pct', 'Section 50 interest', ''),
-        ('GST Registration Guide', 'insight-gst-registration-documents.html', 'doc', 'Documents to keep ready', '')]),
+    ('GST Tools', 'gst', 'pct', 'GST Utility Centre', [
+        ('HSN / SAC Search', 'gst-hsn-search.html', 'doc', 'Chapters, headings, official search', ''),
+        ('GST Rate Finder', 'gst-rate-finder.html', 'pct', 'Rate by invoice date', ''),
+        ('GSTIN Verification', 'gstin-verification.html', 'scale', 'Format, checksum, official status', ''),
+        ('PAN-Based GSTIN Search', 'pan-gstin-search.html', 'tool', 'Find GSTINs for a PAN officially', ''),
+        ('GST Invoice Generator', 'gst-invoice-generator.html', 'doc', 'Invoice, notes, challan', ''),
+        ('GST Calculators', 'gst-calculators.html', 'calc', 'Rules 37, 42, 43 and more', ''),
+        ('GST Reconciliation', 'gst-reconciliation-tools.html', 'sync', 'GSTR-1, 2B, ITC, HSN', ''),
+        ('GST Compliance Calendar', 'master-compliance-calendar.html#dept=GST', 'cal', 'Returns and due dates', ''),
+        ('GST Acts &amp; Notifications', 'gst-acts-notifications.html', 'chart', 'Law, forms, sources', '')]),
     ('TDS &amp; TCS', 'tds', 'doc', 'TDS and TCS tools', [
         ('TDS Calculator', 'calc-tds.html', 'calc', 'Section 393 table', ''),
         ('TDS Interest Calculator', 'calc-tds-interest.html', 'clock', 'Late deduction and deposit', ''),
@@ -633,4 +637,3 @@ def build_pages(page, hero, cta, OUT):
     page('director-compliance-guide.html', 'Director Compliance Guide | MADIVA ARTHNITI ADVISORS LLP',
          'Continuing compliance obligations of a company director or LLP designated partner in India, with the provisions and forms involved.',
          'director-compliance-guide.html', director_body(hero, cta), HEAD)
-# deploy retry 4
