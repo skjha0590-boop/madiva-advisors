@@ -109,6 +109,7 @@ def _restructure(fn,body):
     body=re.sub(r'<div class="dock">.*?</div>','',body,count=1,flags=S)
     contact=('<div class="mdv-cu" id="mdv-cu"><button type="button" class="mdv-cu-b" id="mdv-cu-b" aria-expanded="false" aria-controls="mdv-cu-p">Contact Us</button>'
       '<div class="mdv-cu-p" id="mdv-cu-p" role="group" aria-label="Contact MADIVA"><a href="%s" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+91%s">Call MADIVA</a><a href="contact.html#enquiry">Send Enquiry</a></div></div>')%(WA,C['phone'])
+    contact=''  # floating Contact Us button removed; Contact Us page linked from header and footer
     if fn=='index.html':
         inner=re.sub(r'^<footer class="ft2"[^>]*>|</footer>$','',ftx).strip()
         cons=('<section class="mdv-blk"><h3>Book a consultation</h3><p>Tell us what you need. We will tell you what is involved, in writing.</p><p class="mdv-act"><a class="mdv-btn g" href="%s" target="_blank" rel="noopener">WhatsApp Enquiry</a><a class="mdv-btn" href="tel:+91%s">Customer care: %s</a><a class="mdv-btn" href="contact.html#enquiry">Send Enquiry</a></p></section>'
@@ -118,7 +119,7 @@ def _restructure(fn,body):
              '<div class="mdv-body">'+cons+'<div class="ft2 mdv-ft">'+inner+'</div></div></div>')
         repl=pop+contact
     else:
-        slim=('<footer class="mdv-slim" aria-label="Site notices"><div class="wrap"><p>&copy; <span id="yr">2026</span> %s &middot; <a href="legal.html">Legal &amp; Regulatory Disclosures</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="disclaimer.html">Disclaimer</a> &middot; <a href="index.html">Home</a></p><p>This website is not an official government website. Professional disclaimer and full company details are available on the <a href="legal.html">Legal page</a> and the <a href="index.html">homepage</a>.</p></div></footer>')%C['name']
+        slim=('<footer class="mdv-slim" aria-label="Site notices"><div class="wrap"><p>&copy; <span id="yr">2026</span> %s &middot; <a href="legal.html">Legal &amp; Regulatory Disclosures</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="disclaimer.html">Disclaimer</a> &middot; <a href="contact.html">Contact Us</a> &middot; <a href="index.html">Home</a></p><p>This website is not an official government website. Professional disclaimer and full company details are available on the <a href="legal.html">Legal page</a> and the <a href="index.html">homepage</a>.</p></div></footer>')%C['name']
         repl=slim+contact
     body=body.replace(ftx,repl,1)
     body=body.replace('</head>','<link rel="stylesheet" href="assets/mdv-ui.css?v=20261302"></head>',1)
@@ -1087,14 +1088,14 @@ def _global_footer_pass():
     h12=now.strftime('%I').lstrip('0') or '12'
     stamp='%s | %s:%s %s IST'%(now.strftime('%d-%m-%Y'),now.strftime('%I'),now.strftime('%M'),now.strftime('%p'))
     iso=now.strftime('%Y-%m-%dT%H:%M:%S+05:30')
-    css=('<style id="mdv-meta-css">.mdv-meta{background:#0A1830;color:#F6F2E8;border-top:3px solid #B8892B;font-family:Georgia,"Times New Roman",serif;font-size:8px;line-height:1.5;letter-spacing:.03em;margin:0;padding:0}'
-     '.mdv-meta .mm-r1{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px 24px;max-width:1240px;margin:0 auto;padding:12px 20px 62px}'
-     '.mdv-meta .mm-r1>p{margin:0;font-size:8px;white-space:nowrap}.mdv-meta .mm-c{text-align:center}.mdv-meta .mm-rt{text-align:right}'
+    css=('<style id="mdv-meta-css">.mdv-meta{background:#0A1830;color:#F6F2E8;border-top:3px solid #B8892B;font-family:Georgia,"Times New Roman",serif;font-size:10px;line-height:1.5;letter-spacing:.03em;margin:0;padding:0}'
+     '.mdv-meta .mm-r1{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px 24px;max-width:1240px;margin:0 auto;padding:12px 20px 80px}'
+     '.mdv-meta .mm-r1>p{margin:0;font-size:10px;white-space:nowrap}.mdv-meta .mm-c{text-align:center}.mdv-meta .mm-rt{text-align:right}'
      '.mdv-meta b{color:#DDB760;font-weight:600}.mdv-meta time{color:#FFFDF8}'
      '.mdv-slim{padding-bottom:16px!important}'
-     '.mdv-top{position:fixed;left:14px;bottom:14px;z-index:9980;width:52px;height:52px;border-radius:50%;border:0;background:#D9D9D9;color:#0A1830;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font:600 13px/1 Arial,Helvetica,sans-serif;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,background .2s,visibility .25s;box-shadow:0 2px 8px rgba(0,0,0,.35);padding:0}'
+     '.mdv-top{position:fixed;right:14px;bottom:14px;z-index:9980;width:52px;height:52px;border-radius:50%;border:0;background:#D9D9D9;color:#0A1830;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font:600 13px/1 Arial,Helvetica,sans-serif;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,background .2s,visibility .25s;box-shadow:0 2px 8px rgba(0,0,0,.35);padding:0}'
      '.mdv-top.on{opacity:1;visibility:visible;transform:none}.mdv-top:hover,.mdv-top:focus-visible{background:#EDEDED;transform:translateY(-2px)}.mdv-top:focus-visible{outline:2px solid #B8892B;outline-offset:2px}.mdv-top svg{display:block;margin-bottom:1px}.mdv-top span{display:block}'
-     '@media(max-width:760px){.mdv-meta .mm-r1{grid-template-columns:1fr;justify-items:center;text-align:center;gap:3px;padding:10px 12px 62px}.mdv-meta .mm-c,.mdv-meta .mm-rt{text-align:center}}'
+     '@media(max-width:980px){.mdv-meta .mm-r1{grid-template-columns:1fr;justify-items:center;text-align:center;gap:3px;padding:10px 12px 80px}.mdv-meta .mm-c,.mdv-meta .mm-rt{text-align:center}}'
      '@media(prefers-reduced-motion:reduce){.mdv-top{transition:none}}</style>')
     brand='MADIVA ARTHNITI ADVISORS&trade; LLP'
     bar=('<footer class="mdv-meta" id="mdv-meta" aria-label="Copyright and website information"><div class="mm-r1">'
