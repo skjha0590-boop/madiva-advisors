@@ -23,6 +23,8 @@ function dayNo(d){var a=new Date(d.getFullYear(),0,0);return Math.floor((d-a)/86
 function apply(){var d=new Date(),n=dayNo(d),h=(n*137.508)%360,s=el.style;
 s.setProperty('--svt-bg',hsl(h,42,14));s.setProperty('--svt-ac',hsl(h,62,68));el.setAttribute('data-day',n);}
 apply();
+function dir(){var c=window.MDV_TICKER,t=el.querySelector('.svt-track');if(t)t.style.animationDirection=(c&&c.dir==='ltr')?'reverse':'normal';}
+dir();document.addEventListener('DOMContentLoaded',dir);window.addEventListener('load',dir);
 function sched(){var n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,2)-n;setTimeout(function(){apply();sched()},Math.min(t,2147483000))}
 sched();document.addEventListener('visibilitychange',function(){if(!document.hidden)apply()});})();"""
 def build():
