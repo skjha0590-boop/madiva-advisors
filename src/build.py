@@ -1104,7 +1104,7 @@ def _global_footer_pass():
     css=('<style id="mdv-meta-css">.mdv-meta{background:#0A1830;color:#F6F2E8;border-top:3px solid #B8892B;font-family:Georgia,"Times New Roman",serif;font-size:10px;line-height:1.5;letter-spacing:.03em;margin:0;padding:0}'
      '.mdv-meta .mm-r1{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px 24px;max-width:1240px;margin:0 auto;padding:12px 20px 10px}'
      '.mdv-meta .mm-r2{background:#0E1F3D;border-top:1px solid rgba(184,137,43,.45);padding:9px 20px 80px;text-align:center;font-size:10px;line-height:1.5;color:#E8ECF5;letter-spacing:.03em}.mdv-meta .mm-r2 p{margin:0 auto;max-width:1240px}'
-     '.mdv-meta .mm-r1>p{margin:0;font-size:10px;white-space:nowrap}.mdv-meta .mm-c{text-align:center}.mdv-meta .mm-rt{text-align:right}'
+     '.mdv-meta .mm-r1>p{margin:0;font-size:10px;white-space:nowrap}.mdv-meta .mm-c{text-align:center}.mdv-meta .mm-r1>p.mm-c{font-size:8px;letter-spacing:.02em;opacity:.9}.mdv-meta .mm-c time{font-size:8px}.mdv-meta .mm-rt{text-align:right}'
      '.mdv-meta b{color:#DDB760;font-weight:600}.mdv-meta time{color:#FFFDF8}'
      '.mdv-slim{padding-bottom:16px!important}'
      '.mdv-top{position:fixed;right:14px;bottom:14px;z-index:9980;width:52px;height:52px;border-radius:50%;border:0;background:#D9D9D9;color:#0A1830;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font:600 13px/1 Arial,Helvetica,sans-serif;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,background .2s,visibility .25s;box-shadow:0 2px 8px rgba(0,0,0,.35);padding:0}'
