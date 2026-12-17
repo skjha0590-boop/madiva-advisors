@@ -512,7 +512,7 @@ def reg_body(fn,p,side):
 for fn,p in ALLSVC.items():
     if fn in SCFG.OLD_FILES:
         _dst,_nm=SCFG.REDIRECT_TO.get(fn,(SCFG.FILE,SCFG.NAME))
-        open(os.path.join(OUT,fn),'w',encoding='utf-8').write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="%s/%s"><meta http-equiv="refresh" content="0; url=%s"><script>location.replace(%s)</script></head><body><p>This page has moved to <a href="%s">%s</a>.</p></body></html>'%(e(_nm),SITE_URL,_dst,_dst,json.dumps(_dst),_dst,e(_nm)))
+        open(os.path.join(OUT,fn),'w',encoding='utf-8').write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title><link rel="canonical" href="%s/%s"><meta http-equiv="refresh" content="0; url=%s"><script>location.replace(%s)</script></head><body><p>This page has moved to <a href="%s">%s</a>.</p></body></html>'%(e(_nm),SITE_URL,_dst.split('#')[0],_dst,json.dumps(_dst),_dst,e(_nm)))
         continue
     if 'handles' not in p:
         side=''.join('<li><a href="%s"%s>%s</a></li>'%(f,' class="on"' if f==fn else '',l) for f,l,k,s in SERVICE_AZ)
@@ -861,9 +861,7 @@ for _fn,_p in _seo.PAGES.items():
 body=hero('Photo credits','Photographs on this website are free-licence images.','Credits','about')+'<main id="main"><section class="sec"><div class="wrap"><p>Photographs are provided by contributors on <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a> under the Unsplash License, which allows free use. We thank the photographers. The photographs are used for illustration only. They do not show our partners, staff or clients, and no endorsement is implied.</p><p class="muted">Image identifiers used: %d images, each hosted by Unsplash. No photograph or text from any other firm\'s website has been used.</p></div></section></main>'%len(ids)
 page('credits.html','Photo credits | MADIVA ARTHNITI ADVISORS LLP','Photo credits for MADIVA ARTHNITI ADVISORS LLP website.','credits.html',body)
 write('404.html',head('404.html','Page not found | MADIVA ARTHNITI ADVISORS LLP','Page not found')+header('')+hero('Page not found','The page you are looking for does not exist.',None,'about')+'<span id="kc-404" hidden></span><link rel="stylesheet" href="assets/knowledge.css?v=1">'+KC.cfg_script(U,PH)+'<main id="main"><section class="sec"><div class="wrap"><a class="btn gold" href="index.html">Go to Home</a></div></section></main><script src="assets/knowledge.js?v=1" defer></script>'+footer())
-open(OUT+'/robots.txt','w').write('User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /client-dashboard.html\nDisallow: /client-login.html\nDisallow: /client-signup.html\n'+('Sitemap: %s/sitemap.xml\n'%SITE_URL if SITE_URL else ''))
-if SITE_URL:
-    open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>%s/%s</loc><lastmod>%s</lastmod></url>'%(SITE_URL,'' if f=='index.html' else f,__import__('datetime').date.today().isoformat()) for f in ALLPAGES if f not in('qr.html','404.html','client-dashboard.html','client-login.html','client-signup.html') and 'noindex' not in open(os.path.join(OUT,f),encoding='utf-8').read())+'</urlset>')
+# robots.txt and sitemap.xml are generated at the very end of the build by seo_config.finalize()
 
 # ---- premium hero card for site pages (post-process written files)
 def _site_hero(fn,pill,title,sub,tiles,ft):
@@ -1146,3 +1144,6 @@ def _global_footer_pass():
     open(os.path.join(OUT,'build-info.json'),'w').write(_js.dumps({'last_updated_ist':stamp,'iso':iso,'source':'deployment build'}))
     print('footer bar',n,'pages',stamp)
 _global_footer_pass()
+import seo_config as _SEO
+_seo_problems,_seo_warns=_SEO.finalize(OUT,SITE_URL)
+if _seo_problems and os.environ.get('SEO_STRICT','1')=='1': raise SystemExit('SEO check failed: '+'; '.join(_seo_problems))
