@@ -181,3 +181,4 @@ ARTHNITI=('Arthniti is a Sanskrit and Hindi word formed from Artha, meaning weal
 TAGLINE='Intelligence in Finance. Excellence in Business.'
 
 CONFIRM_LIST+=['Whether Udyam number, trade licence number, PAN and DPINs (printed in the PDF profile) may appear on the website: currently NOT shown','Website statistics are taken from the firm\'s Corporate Profile PDF (round figures)']
+# role titles shown on About page: revision 2
