@@ -1,9 +1,13 @@
 # -*- coding: utf-8 -*-
+# Central brand configuration (single source for brand names used in titles, header, legal notices)
+BRAND = dict(brand='MADIVA ARTHNITI ADVISORS\u2122', short='MADIVA', legal='MADIVA ARTHNITI ADVISORS LLP',
+             tm_class='35', tm_status='Not yet registered. Application for registration in Class 35 is being pursued.',
+             tm_appno='', tm_regno='')
 # All public copy. Anything marked [CONFIRM] in CONFIRM_LIST must be approved by the firm before going live.
 CFG = dict(
     name='MADIVA ARTHNITI ADVISORS LLP', short='MADIVA', former='',
     tag='Tax, compliance and accounting advisors, Kolkata',
-    llpin='ACE-8422', gstin='',
+    llpin='ACE-8422', gstin='19AAUFJ0829Q1ZE',
     phone='9051234504', phone_disp='+91 90512 34504', wa='919051234504',
     email='info@madiva.in',
 
