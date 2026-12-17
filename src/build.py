@@ -217,8 +217,8 @@ def header(cur):
      '<button type="button" class="hc-b" id="hdhc" aria-pressed="false" aria-label="High contrast mode">&#9680; Contrast</button>'
      '<a class="tb-c" href="tel:+919051234504">Call Us</a><a class="tb-c" href="'+WA+'" target="_blank" rel="noopener">WhatsApp</a><a href="apps.html" class="tb-c" style="font-weight:700;color:#F1DEA6">Install MADIVA App</a><a href="account.html" class="tb-c">Account: Login / Register</a><a href="admin/login.html" rel="nofollow" class="stf">Staff &amp; Admin Login</a></span></div></div>')
     qa=('<div class="qa"><a class="qa-i" href="tel:+91%s" aria-label="Call us on +91 90512 34504" title="Call us">%s</a><a class="qa-i qa-wa" href="%s" target="_blank" rel="noopener" aria-label="WhatsApp enquiry" title="WhatsApp enquiry">%s</a>'
-     '<a class="qa-b qa-login" href="client-login.html">Client Login</a><a class="qa-b qa-reg" href="client-signup.html">Client Registration</a></div>')%('%s',CALL,'%s','%s')
-    drawer=('<li class="qa-m"><a href="apps.html">MADIVA App</a><a href="account.html">Account: Login / Register</a><a href="client-login.html">Client Login</a><a href="client-signup.html">Client Registration</a><a href="tel:+91%s">Call Us</a><a href="%s" target="_blank" rel="noopener">WhatsApp Enquiry</a></li>')
+     '</div>')%('%s',CALL,'%s','%s')
+    drawer=('<li class="qa-m"><a href="apps.html">MADIVA App</a><a href="account.html">Account: Login / Register</a><a href="tel:+91%s">Call Us</a><a href="%s" target="_blank" rel="noopener">WhatsApp Enquiry</a></li>')
     return (top+'<header class="hd"><div class="wrap hd-in"><a class="brand" href="index.html" aria-label="MADIVA ARTHNITI ADVISORS LLP - Home"><img src="assets/logo.png" alt="MADIVA ARTHNITI ADVISORS LLP logo" width="54" height="54"><span><b>MADIVA ARTHNITI</b><small>ADVISORS&trade; LLP</small></span></a>'
      '<nav id="nav" aria-label="Main"><ul>'+items+drawer%('9051234504',WA)+'</ul></nav>'+qa%('9051234504',WA,raw(WAI,16))+
      '<button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button></div></header>')
