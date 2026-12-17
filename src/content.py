@@ -161,9 +161,9 @@ CONFIRM_LIST = [
  'Google Search Console and Analytics IDs (not added)']
 
 TEAM = [
- dict(name='Sumit Kumar Jha', role='Designated Partner', exp='Accounts, taxation and financial compliance, about fifteen years',
+ dict(name='Sumit Kumar Jha', role='Founder | Designated Partner', exp='Accounts, taxation and financial compliance, about fifteen years',
   bio="Leads the firm's taxation, GST, accounting, audit-support and corporate compliance practice and is the principal point of contact for most engagements. His career spans audit practice, corporate finance and independent advisory work."),
- dict(name='Khushbu Jha', role='Designated Partner', exp='Compliance and documentation support, about six years',
+ dict(name='Khushbu Jha', role='Co-Founder | Designated Partner', exp='Compliance and documentation support, about six years',
   bio='Oversees the compliance and documentation side of the practice: complete records for every engagement, every obligation tracked, and timely reminders and follow-up for clients.'),
 ]
 STATS=[('1000+','Income tax clients','Individuals, firms, companies, HUFs'),('150','GST registrations','Across eleven states'),('100+','TDS & TCS deductors','Quarterly compliance'),
