@@ -635,7 +635,7 @@ def build_pages(page, hero, cta, OUT):
     os.makedirs(os.path.join(OUT, 'assets'), exist_ok=True)
     open(os.path.join(OUT, 'assets', 'toolkit.css'), 'w', encoding='utf-8').write(CSS)
     open(os.path.join(OUT, 'assets', 'toolkit.js'), 'w', encoding='utf-8').write(LIB)
-    for fn in (p_hra, p_cg, p_adv, p_late, p_gint, p_tds, p_tdsint, p_grat, p_dep, p_emi, p_sal):
+    for fn in (p_hra, p_cg, p_adv, p_late, p_gint, p_tds, p_tdsint, p_grat, p_emi, p_sal):
         f, title, desc, h1, intro, crumb, form, b, js = fn()
         body = calc_body(hero, cta, h1, intro, crumb, form, b, js)
         page(f, title, desc, f, body, HEAD)
