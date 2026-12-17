@@ -1,7 +1,7 @@
 /* MADIVA service worker. Caches ONLY public static site files.
    Never caches: other origins (Supabase API, Google, etc.), non-GET requests,
    /admin/, client portal pages, responses marked private/no-store, or requests carrying credentials headers. */
-var VER='v20261228-1';
+var VER='v20261230-1';
 var STATIC='madiva-static-'+VER, PAGES='madiva-pages-'+VER;
 var PRECACHE=['/offline.html','/assets/logo.png','/assets/favicon.png','/assets/icons/icon-192.png','/assets/style.css','/assets/header.css','/assets/pwa.css'];
 var PRIVATE=[/^\/admin(\/|$)/,/^\/client-(login|signup|dashboard|portal)(\.html)?$/,/^\/qr(\.html)?$/,/^\/assets\/(admin|ca-admin|alert-admin|resource-admin|app-release-admin|portal)\.js$/];
