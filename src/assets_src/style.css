@@ -175,3 +175,9 @@ details{border:1px solid var(--line);border-radius:10px;margin:10px 0;background
 }
 @media(max-width:520px){.topbar .tb-in,.hd .hd-in{width:calc(100% - 28px)}.hd .hd-in{min-height:64px}.hd .brand img{width:42px;height:42px}.hd .brand b{font-size:.84rem;letter-spacing:.05em}.hd .brand small{font-size:.56rem;letter-spacing:.22em}}
 @media(max-width:350px){.hd .brand b{font-size:.76rem}.hd .brand small{letter-spacing:.14em}}
+
+/* premium social icon row */
+.ft2 .ft2-soc{gap:14px;margin:18px 0 0}
+.ft2 .ft-ic{width:44px;height:44px;border:1.5px solid #D6B36A;border-radius:50%;color:#D6B36A;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.14),rgba(255,255,255,.02) 60%);box-shadow:0 0 0 4px rgba(214,179,106,.10),0 6px 16px rgba(0,0,0,.28);transition:transform .25s ease,box-shadow .25s ease,background .25s ease,color .25s ease}
+.ft2 .ft-ic svg{width:20px;height:20px}
+.ft2 .ft-ic:hover,.ft2 .ft-ic:focus-visible{background:linear-gradient(135deg,#F1D58F,#D6B36A 55%,#B8913F);color:#0B1933;transform:translateY(-3px);box-shadow:0 0 0 5px rgba(214,179,106,.22),0 10px 22px rgba(0,0,0,.35);outline:none}
