@@ -1183,3 +1183,19 @@ for _f in _g.glob(_o.path.join(OUT,'**','*'),recursive=True):
 # ---------------- PUBLIC SITE SEARCH (home page search bar) ----------------
 import sitesearch as _ss
 print('site search: indexed', _ss.run(OUT, '20261229'), 'entries')
+
+# ---- Home page: LinkedIn company page section, placed below the home page content, above the footer
+def _home_linkedin():
+    f=os.path.join(OUT if 'OUT' in globals() else 'dist','index.html')
+    s=open(f,encoding='utf8').read()
+    if 'id="li-home"' in s: return
+    i=s.find('<footer')
+    if i<0: return
+    sec=('<style>#li-home .qa-card{display:flex;align-items:center;gap:16px;max-width:520px;margin:0 auto;padding:16px 20px}#li-home .qa-t{flex:1}#li-home .qa-go{margin-left:auto}@media(max-width:480px){#li-home .qa-card{gap:12px;padding:14px}}</style>'
+         '<section class="sec" id="li-home" aria-label="MADIVA on LinkedIn"><div class="wrap" style="max-width:720px">'
+         '<h2 style="text-align:center;margin:0 0 6px">Follow MADIVA on LinkedIn</h2>'
+         '<p style="text-align:center;margin:0 0 16px;color:#5c667a">Tax, GST and compliance updates from our practice.</p>'
+         +LI_CARD+'</div></section>')
+    s=s[:i]+sec+s[i:]
+    open(f,'w',encoding='utf8').write(s)
+_home_linkedin()
