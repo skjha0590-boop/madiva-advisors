@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 # Global UI strings and short fragments: (English source, Hindi, Bengali)
 ROWS2=[
+("Co-Founder | Designated Partner","सह-संस्थापक | नामित भागीदार","সহ-প্রতিষ্ঠাতা | মনোনীত অংশীদার"),
 ("Founder | Designated Partner","संस्थापक | नामित भागीदार","প্রতিষ্ঠাতা | মনোনীত অংশীদার"),
 ("Send Enquiry","पूछताछ भेजें","জিজ্ঞাসা পাঠান"),
 ("Call MADIVA","MADIVA को कॉल करें","MADIVA-কে কল করুন"),
