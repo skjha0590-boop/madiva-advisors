@@ -1179,3 +1179,7 @@ for _f in _g.glob(_o.path.join(OUT,'**','*'),recursive=True):
     except Exception: continue
     _n=_brand(_t)
     if _n!=_t: open(_f,'w',encoding='utf8').write(_n)
+
+# ---------------- PUBLIC SITE SEARCH (home page search bar) ----------------
+import sitesearch as _ss
+print('site search: indexed', _ss.run(OUT, '20261229'), 'entries')
