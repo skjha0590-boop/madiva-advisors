@@ -18,3 +18,5 @@ $('open').addEventListener('click',function(){
 $('check').addEventListener('click',function(){location.href='madiva-tally://status';setTimeout(function(){get().then(show)},1500)});
 get().then(show)
 })();
+
+;(function(){try{var b=document.getElementById('tl-open')||Array.prototype.find.call(document.querySelectorAll('button'),function(x){return /OPEN TALLY/i.test(x.textContent)});if(!b||b.querySelector('.mdv-ico'))return;var s=document.createElement('span');s.className='mdv-ico';s.setAttribute('aria-hidden','true');s.style.cssText='display:inline-flex;vertical-align:middle;margin-right:10px';s.innerHTML='<svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="26" height="26" rx="6" fill="#fff" fill-opacity=".16" stroke="currentColor" stroke-width="2"/><path d="M9 10h14M9 15h14M9 20h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M21 20l4 4M25 20l-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';b.insertBefore(s,b.firstChild)}catch(e){}})();
