@@ -1,12 +1,13 @@
 /* MADIVA service worker. Caches ONLY public static site files.
    Never caches: other origins (Supabase API, Google, etc.), non-GET requests,
    /admin/, client portal pages, responses marked private/no-store, or requests carrying credentials headers. */
-var VER='v20261230-3';
+var VER='v20261230-4';
 var STATIC='madiva-static-'+VER, PAGES='madiva-pages-'+VER;
 var PRECACHE=['/offline.html','/assets/logo.png','/assets/favicon.png','/assets/icons/icon-192.png','/assets/style.css','/assets/header.css','/assets/pwa.css'];
 var PRIVATE=[/^\/admin(\/|$)/,/^\/client-(login|signup|dashboard|portal)(\.html)?$/,/^\/qr(\.html)?$/,/^\/assets\/(admin|ca-admin|alert-admin|resource-admin|app-release-admin|portal)\.js$/];
 function isPrivate(p){for(var i=0;i<PRIVATE.length;i++)if(PRIVATE[i].test(p))return true;return false;}
 self.addEventListener('install',function(e){
+  self.skipWaiting();
   e.waitUntil(caches.open(STATIC).then(function(c){return Promise.all(PRECACHE.map(function(u){return c.add(u).catch(function(){});}));}));
 });
 self.addEventListener('activate',function(e){
