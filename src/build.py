@@ -1122,6 +1122,8 @@ def _global_footer_pass():
      '.mdv-meta .mm-r1>p{margin:0;font-size:10px;white-space:nowrap}.mdv-meta .mm-c{text-align:center}.mdv-meta .mm-r1>p.mm-c{font-size:8px;letter-spacing:.02em;opacity:.9}.mdv-meta .mm-c time{font-size:8px}.mdv-meta .mm-rt{text-align:right}'
      '.mdv-meta b{color:#DDB760;font-weight:600}.mdv-meta time{color:#FFFDF8}'
      '.mdv-slim{padding-bottom:16px!important}'
+     '.mdv-live{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;margin:0 8px;padding:4px 10px;border-radius:999px;font:700 11px/1 Arial,Helvetica,sans-serif;letter-spacing:.08em;color:#fff;white-space:nowrap;animation:mdvLiveBg 8s linear infinite}.mdv-live i{width:8px;height:8px;border-radius:50%;background:#fff;display:inline-block;animation:mdvLiveDot 1.2s ease-in-out infinite}.mdv-live small{font-size:9px;font-weight:600;opacity:.9;letter-spacing:.04em}'
+     '@keyframes mdvLiveBg{0%{background:#0F9D58}25%{background:#B8892B}50%{background:#D93025}75%{background:#1A73E8}100%{background:#0F9D58}}@keyframes mdvLiveDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.6)}}@media(max-width:600px){.mdv-live small{display:none}.mdv-live{margin:0 4px;padding:4px 8px}}@media(prefers-reduced-motion:reduce){.mdv-live,.mdv-live i{animation:none}.mdv-live{background:#0F9D58}}'
      '.mdv-socrow{background:#0A1830;border-top:1px solid rgba(184,137,43,.45);padding:22px 16px 20px;margin:0}.mdv-socrow ul{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:1240px}.mdv-socrow li{margin:0;padding:0}'
      '.mdv-socrow a{width:46px;height:46px;border:1.5px solid #D6B36A;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#D6B36A;text-decoration:none;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.14),rgba(255,255,255,.02) 60%);box-shadow:0 0 0 4px rgba(214,179,106,.10),0 6px 16px rgba(0,0,0,.28);transition:transform .25s,background .25s,color .25s}.mdv-socrow a svg{width:20px;height:20px}'
      '.mdv-socrow a:hover,.mdv-socrow a:focus-visible{background:linear-gradient(135deg,#F1D58F,#D6B36A 55%,#B8913F);color:#0B1933;transform:translateY(-3px);outline:none}'
@@ -1141,6 +1143,7 @@ def _global_footer_pass():
      '<div class="mm-r2"><p>Responsive website, best viewed on the current versions of Microsoft Edge, Google Chrome, Mozilla Firefox and Safari on desktop, tablet and mobile.</p></div></footer>'
      '<button type="button" class="mdv-top" id="mdv-top" aria-label="Back to top" title="Back to top"><svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l6-6 6 6"/></svg><span>Top</span></button>'
      '<script>(function(){try{var y=document.getElementById("mdv-yr");if(y)y.textContent=new Date().getFullYear();var b=document.getElementById("mdv-top");if(!b)return;function f(){b.classList.toggle("on",(window.pageYOffset||document.documentElement.scrollTop)>320)}window.addEventListener("scroll",f,{passive:true});f();b.addEventListener("click",function(){var r=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollTo({top:0,behavior:r?"auto":"smooth"})})}catch(e){}})();</script>')%(str(now.year),brand,iso,stamp)
+    bar+='<script id="mdv-live-js">(function(){try{function add(){var n=document.querySelector(".nt-in");if(!n||n.querySelector(".mdv-live"))return;var w=n.querySelector(".nt-win");if(!w)return;var e=document.createElement("span");e.className="mdv-live";e.setAttribute("title","Live updates, 24/7, 365 days");e.innerHTML="<i></i>LIVE <small>24/7</small>";n.insertBefore(e,w)}add();new MutationObserver(add).observe(document.documentElement,{childList:true,subtree:true})}catch(x){}})();</script>'
     n=0
     for p in _gl.glob(os.path.join(OUT,'**','*.html'),recursive=True):
         if os.path.basename(p).startswith('google'): continue
@@ -1148,6 +1151,7 @@ def _global_footer_pass():
         if '</body>' not in h: continue
         if os.path.basename(p)!='contact.html': h=re.sub(r'<div class="cx-strip".*?</div>','',h,flags=re.S)
         h=re.sub(r'<section class="mdv-socrow".*?</section>','',h,flags=re.S)
+        h=re.sub(r'<script id="mdv-live-js">.*?</script>','',h,flags=re.S)
         h=re.sub(r'<style id="mdv-meta-css">.*?</style>','',h,flags=re.S)
         h=re.sub(r'<footer class="mdv-meta" id="mdv-meta".*?<button type="button" class="mdv-top".*?</button><script>.*?</script>','',h,flags=re.S)
         h=re.sub(r'(<footer class="mdv-slim"[^>]*><div class="wrap"><p>)&copy; <span id="yr">2026</span> .*?&middot; (?=<a href="legal.html">)',r'\1',h,count=1,flags=re.S)
