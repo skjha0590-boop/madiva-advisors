@@ -89,11 +89,11 @@
       var presets = [["sumit", "Sumit"], ["khushbu", "Khushbu"], ["madiva", "MADIVA"], ["sumit+khushbu", "Sumit + Khushbu"], ["sumit+madiva", "Sumit + MADIVA"], ["khushbu+madiva", "Khushbu + MADIVA"], ["all", "All three"], ["none", "Select individual accounts"]];
       var tgt = IDORDER.map(function (idn) {
         return '<div style="margin:4px 0;border-left:4px solid ' + IDCOL[idn] + ';padding-left:8px"><b>' + e(IDS[idn]) + "</b>: " + S.accts.filter(function (a) { return idOf(a) === idn; }).map(function (a) {
-          return '<label style="margin-right:10px;' + (usable(a) ? "" : "opacity:.5") + '"><input type="checkbox" data-t="' + a.id + '" data-id="' + idn + '" ' + (chosen[a.id] ? "checked " : "") + (usable(a) ? "" : "disabled ") + ">" + e(a.platform) + (usable(a) ? "" : " (add account name)") + "</label>";
+          return '<label style="margin-right:10px;' + (usable(a) ? "" : "opacity:.5") + '"><input type="checkbox" style="width:auto" data-t="' + a.id + '" data-id="' + idn + '" ' + (chosen[a.id] ? "checked " : "") + (usable(a) ? "" : "disabled ") + ">" + e(a.platform) + (usable(a) ? "" : " (add account name)") + "</label>";
         }).join("") + "</div>";
       }).join("");
-      var cats = CATS.map(function (c) { return '<label style="display:inline-block;margin:0 10px 4px 0;white-space:nowrap"><input type="checkbox" data-c="' + e(c) + '" ' + ((p.categories || []).indexOf(c) >= 0 ? "checked" : "") + ">" + e(c) + "</label>"; }).join("");
-      var med = S.media.length ? S.media.map(function (m) { var v = m.name; return '<label style="display:inline-block;margin:0 10px 4px 0;white-space:nowrap"><input type="checkbox" data-md="' + e(v) + '" ' + ((p.media || []).indexOf(v) >= 0 ? "checked" : "") + ">" + e(m.name) + " (" + e(m.kind) + ")</label>"; }).join("") : '<span class="muted">No library items yet. Add them in the Media library below.</span>';
+      var cats = CATS.map(function (c) { return '<label style="display:inline-block;margin:0 10px 4px 0;white-space:nowrap"><input type="checkbox" style="width:auto" data-c="' + e(c) + '" ' + ((p.categories || []).indexOf(c) >= 0 ? "checked" : "") + ">" + e(c) + "</label>"; }).join("");
+      var med = S.media.length ? S.media.map(function (m) { var v = m.name; return '<label style="display:inline-block;margin:0 10px 4px 0;white-space:nowrap"><input type="checkbox" style="width:auto" data-md="' + e(v) + '" ' + ((p.media || []).indexOf(v) >= 0 ? "checked" : "") + ">" + e(m.name) + " (" + e(m.kind) + ")</label>"; }).join("") : '<span class="muted">No library items yet. Add them in the Media library below.</span>';
       var caps = ["sumit", "khushbu"].map(function (idn) { return '<label>Separate caption for ' + e(IDS[idn]) + ' (optional, only if you want it different)<br><textarea data-cap="' + idn + '" rows="3" style="width:100%">' + e((p.identity_captions || {})[idn] || "") + "</textarea></label>"; }).join("<br>");
       document.getElementById("hb_form").innerHTML = '<div style="max-width:800px">' +
         '<label>Title (internal)<br><input id="hb_title" style="width:100%" value="' + e(p.title) + '"></label><br>' +
@@ -101,7 +101,7 @@
         '<label>Hashtags (space or comma separated)<br><input id="hb_tags" style="width:100%" value="' + e((p.hashtags || []).join(" ")) + '"></label><br>' +
         '<label>Website link (optional)<br><input id="hb_link" style="width:100%" value="' + e(p.link_url || "") + '" placeholder="https://madiva.in"></label>' +
         '<div style="margin:8px 0"><b>Categories:</b> ' + cats + '</div><div style="margin:8px 0"><b>Media from library:</b> ' + med + "</div>" +
-        '<label><input type="checkbox" id="hb_tax" ' + (p.tax_sensitive ? "checked" : "") + "> Tax, GST or legal post (always needs your approval; verify law and source before approving)</label>" +
+        '<label><input type="checkbox" style="width:auto" id="hb_tax" ' + (p.tax_sensitive ? "checked" : "") + "> Tax, GST or legal post (always needs your approval; verify law and source before approving)</label>" +
         '<details style="margin:8px 0"><summary>Separate personal captions (optional)</summary>' + caps + "</details>" +
         '<div style="margin:8px 0"><b>Send to:</b> ' + presets.map(function (x) { return btn(x[1], "pre:" + x[0]); }).join("") + "</div>" + tgt +
         '<div style="margin-top:8px">' + btn("Save draft", "save") + btn("Preview", "preview") + (S.editing && S.editing.id ? btn("New post", "newpost") : "") + "</div></div>";
@@ -138,7 +138,7 @@
       if (!S.posts.length) { document.getElementById("hb_posts").innerHTML = '<p class="muted">No posts yet.</p>'; return; }
       document.getElementById("hb_posts").innerHTML = '<div style="overflow:auto"><table class="tbl"><tr><th>#</th><th>Title</th><th>Status</th><th>Destinations (tick to approve individually)</th><th>Actions</th></tr>' + S.posts.map(function (p) {
         var ds = S.dels.filter(function (d) { return d.post_id === p.id && d.status !== "skipped"; }), open = ["previewed", "scheduled", "approved"].indexOf(p.status) >= 0;
-        var list = ds.map(function (d) { var can = open && d.status === "pending"; return '<label style="display:block;white-space:nowrap">' + (can ? '<input type="checkbox" data-ap="' + p.id + '" value="' + d.id + '"> ' : "") + e(d.platform) + " \u2013 " + e(d.account_name) + ' <span class="muted">(' + e(IDS[d.identity || (d.scope === "company" ? "madiva" : "sumit")]) + ")</span> " + pill(d.status) + "</label>"; }).join("");
+        var list = ds.map(function (d) { var can = open && d.status === "pending"; return '<label style="display:block;white-space:nowrap">' + (can ? '<input type="checkbox" style="width:auto" data-ap="' + p.id + '" value="' + d.id + '"> ' : "") + e(d.platform) + " \u2013 " + e(d.account_name) + ' <span class="muted">(' + e(IDS[d.identity || (d.scope === "company" ? "madiva" : "sumit")]) + ")</span> " + pill(d.status) + "</label>"; }).join("");
         var act = "";
         if (["draft", "previewed", "rejected", "scheduled"].indexOf(p.status) >= 0) act += btn("Edit", "edit:" + p.id);
         if (p.status === "draft") act += btn("Preview", "ppre:" + p.id);
