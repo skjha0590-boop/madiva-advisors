@@ -24,7 +24,7 @@
   function idOf(a) { return a.identity || (a.scope === "company" ? "madiva" : "sumit"); }
 
   window.socialhub = function () {
-    var A = window.MADIVA_ADMIN, out = document.getElementById("out"), TOK = window.TOK;
+    var A = window.MADIVA_ADMIN, out = (function () { var o = document.getElementById("out"), n = o.cloneNode(false); o.parentNode.replaceChild(n, o); return n; })(), TOK = window.TOK;
     var S = { accts: [], posts: [], dels: [], media: [], audit: [], editing: null, f: { identity: "", platform: "", status: "", from: "", to: "" } };
     out.innerHTML = '<h2>Social Publishing Hub</h2>' +
       '<p class="muted">One composer for three independent identities: Sumit Kumar Jha, Khushbu Jha and MADIVA. Draft, Preview, your Approval, Manual sharing, Verify, Report. Nothing is published automatically. No platform is API-connected yet, so every destination is MANUAL SHARING REQUIRED: you get a copy-ready caption and a direct link, and a post counts as published only after you paste its link as proof. Logins, tokens and history are never mixed between identities.</p>' +
@@ -55,6 +55,8 @@
       if (t.length > lim) { t = base + link; if (t.length > lim) t = t.slice(0, lim - 1) + "\u2026"; }
       return t;
     }
+    var PROOF = { LinkedIn: /(^|\.)(linkedin\.com|lnkd\.in)$/, Facebook: /(^|\.)(facebook\.com|fb\.com|fb\.watch)$/, Instagram: /(^|\.)instagram\.com$/, YouTube: /(^|\.)(youtube\.com|youtu\.be)$/, X: /(^|\.)(x\.com|twitter\.com)$/ };
+    function proofOk(pf, u) { var m = /^https:\/\/([a-z0-9.-]+\.[a-z]{2,})(?::\d+)?(\/|$)/i.exec(u || ""); if (!m) return false; return PROOF[pf] ? PROOF[pf].test(m[1].toLowerCase()) : true; }
     function lastOk(id) { return S.dels.filter(function (d) { return d.register_id === id && (d.status === "published" || d.status === "verified"); }).sort(function (x, y) { return new Date(y.at) - new Date(x.at); })[0]; }
 
     // ---------- overview + identity panels ----------
@@ -156,7 +158,7 @@
         ds.forEach(function (d) {
           var idn = d.identity || (d.scope === "company" ? "madiva" : "sumit"), a = S.accts.filter(function (x) { return x.id === d.register_id; })[0] || { scope: d.scope, platform: d.platform }, tx = caption(p, d.platform, idn), done = d.status === "published" || d.status === "verified";
           h += '<tr><td style="border-left:4px solid ' + IDCOL[idn] + '">' + e(IDS[idn]) + "<br>" + e(d.platform) + " \u2013 " + e(d.account_name) + "</td><td>" + pill(d.status) + (d.attempt ? " (attempts " + d.attempt + ")" : "") + "</td><td>" +
-            btn("Copy caption", "cp:" + d.id) + '<a class="btn" target="_blank" rel="noopener" href="' + e((DEST[d.platform] || function () { return "https://www.google.com/"; })(a, tx)) + '" style="margin:2px">Publish now (opens platform)</a></td><td>' +
+            btn("Copy caption", "cp:" + d.id) + btn("Copy post content", "cpt:" + d.id) + (a.profile_url ? '<a class="btn" target="_blank" rel="noopener" href="' + e(a.profile_url) + '" style="margin:2px">Open account profile</a>' : "") + '<a class="btn" target="_blank" rel="noopener" href="' + e((DEST[d.platform] || function () { return "https://www.google.com/"; })(a, tx)) + '" style="margin:2px">Publish now (opens platform)</a></td><td>' +
             (d.status === "verified" ? e(d.published_url) : '<input data-pu="' + d.id + '" value="' + e(d.published_url || "") + '" placeholder="Paste the live post link" style="width:200px">') + "</td><td>" +
             (d.status === "verified" ? "Verified" : done ? btn("Mark verified", "ver:" + d.id) : btn("I posted it", "pub:" + d.id) + btn("Mark failed", "fail:" + d.id)) + (d.status === "failed" ? btn("Retry", "retry:" + d.id) : "") + (d.error ? '<div style="color:#7a1c1c">' + e(d.error) + "</div>" : "") + "</td></tr>";
         });
@@ -166,11 +168,52 @@
     }
 
     // ---------- media library ----------
+    function signUrl(path) {
+      return fetch(BASE + "/storage/v1/object/sign/hub-media/" + encodeURI(path), { method: "POST", headers: { apikey: PK, Authorization: "Bearer " + TOK, "Content-Type": "application/json" }, body: JSON.stringify({ expiresIn: 600 }) }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); }).then(function (j) { return BASE + "/storage/v1" + j.signedURL; });
+    }
     function renderMedia() {
-      var rows = S.media.map(function (m) { return "<tr><td>" + e(m.name) + "</td><td>" + e(m.kind) + "</td><td>" + e(m.identity ? IDS[m.identity] : "Shared") + "</td><td>" + (m.external_url ? '<a target="_blank" rel="noopener" href="' + e(m.external_url) + '">link</a>' : "") + (m.storage_path ? " stored" : "") + "</td><td>" + fmt(m.created_at) + "</td></tr>"; }).join("");
-      document.getElementById("hb_media").innerHTML = '<p class="muted">Originals are stored and used unchanged. The Hub never edits Sumit\'s or Khushbu\'s photographs, faces or voices, and keeps the MADIVA logo as supplied.</p>' +
-        (S.media.length ? '<div style="overflow:auto"><table class="tbl"><tr><th>Name</th><th>Type</th><th>Identity</th><th>File</th><th>Added</th></tr>' + rows + "</table></div>" : '<p class="muted">No media yet.</p>') +
-        '<div style="margin-top:8px"><input id="md_name" placeholder="Name" style="width:150px"> <select id="md_kind"><option>image</option><option>video</option><option>logo</option><option>poster</option><option>graphic</option><option>reel</option><option>other</option></select> <select id="md_id"><option value="">Shared</option><option value="sumit">Sumit</option><option value="khushbu">Khushbu</option><option value="madiva">MADIVA</option></select> <input id="md_url" placeholder="Link (optional)" style="width:200px"> <input id="md_file" type="file"> ' + btn("Add to library", "mdadd") + "</div>";
+      var rows = S.media.map(function (m) {
+        var prev = "";
+        if (m.storage_path) { var vid = /\.mp4$/i.test(m.storage_path); prev = vid ? '<video data-sp="' + e(m.storage_path) + '" controls preload="metadata" style="max-width:160px;max-height:110px"></video>' : '<img data-sp="' + e(m.storage_path) + '" alt="' + e(m.name) + '" style="max-width:120px;max-height:90px">'; }
+        return "<tr><td>" + e(m.name) + "</td><td>" + e(m.kind) + "</td><td>" + e(m.identity ? IDS[m.identity] : "Shared") + "</td><td>" + prev + (m.external_url ? ' <a target="_blank" rel="noopener" href="' + e(m.external_url) + '">link</a>' : "") + "</td><td>" + fmt(m.created_at) + "</td><td>" + btn("Delete", "mddel:" + m.id) + "</td></tr>";
+      }).join("");
+      document.getElementById("hb_media").innerHTML = '<p class="muted">Originals are stored and used unchanged. The Hub never edits Sumit\'s or Khushbu\'s photographs, faces or voices, and keeps the MADIVA logo as supplied. Allowed: PNG, JPG, JPEG (up to 20 MB each) and MP4 (up to 50 MB). Several files can be added together.</p>' +
+        (S.media.length ? '<div style="overflow:auto"><table class="tbl"><tr><th>Name</th><th>Type</th><th>Identity</th><th>File</th><th>Added</th><th>Admin</th></tr>' + rows + "</table></div>" : '<p class="muted">No media yet.</p>') +
+        '<div style="margin-top:8px"><input id="md_name" placeholder="Name (optional for files)" style="width:170px"> <select id="md_kind"><option value="">Type: auto</option><option>image</option><option>video</option><option>logo</option><option>poster</option><option>graphic</option><option>reel</option><option>other</option></select> <select id="md_id"><option value="">Shared</option><option value="sumit">Sumit</option><option value="khushbu">Khushbu</option><option value="madiva">MADIVA</option></select> <input id="md_url" placeholder="Link (optional)" style="width:200px"> <input id="md_file" type="file" multiple accept=".png,.jpg,.jpeg,.mp4,image/png,image/jpeg,video/mp4"> ' + btn("Upload and add to library", "mdadd") + '<div id="md_prog" role="status" class="muted" style="margin-top:6px"></div></div>';
+      Array.prototype.forEach.call(document.querySelectorAll("#hb_media [data-sp]"), function (el) { signUrl(el.getAttribute("data-sp")).then(function (u) { el.src = u; }, function () { el.alt = "Preview unavailable"; }); });
+    }
+    function uploadOne(file, path, onp) {
+      return new Promise(function (res, rej) {
+        var x = new XMLHttpRequest(); x.open("POST", BASE + "/storage/v1/object/hub-media/" + path);
+        x.setRequestHeader("apikey", PK); x.setRequestHeader("Authorization", "Bearer " + TOK); x.setRequestHeader("Content-Type", file.type);
+        x.upload.onprogress = function (ev) { if (ev.lengthComputable) onp(Math.round(ev.loaded * 100 / ev.total)); };
+        x.onload = function () { x.status >= 200 && x.status < 300 ? res() : rej("storage error " + x.status); };
+        x.onerror = function () { rej("network error"); }; x.send(file);
+      });
+    }
+    function verifyStored(path, size) {
+      return signUrl(path).then(function (u) { return fetch(u, { method: "HEAD" }); }).then(function (r) { var n = parseInt(r.headers.get("content-length") || "-1", 10); if (!r.ok || (n >= 0 && n !== size)) return Promise.reject("stored file could not be read back"); });
+    }
+    function addFiles() {
+      var nm = document.getElementById("md_name").value.trim(), kd = document.getElementById("md_kind").value, idn = document.getElementById("md_id").value, ur = document.getElementById("md_url").value.trim(), files = Array.prototype.slice.call(document.getElementById("md_file").files), prog = document.getElementById("md_prog");
+      if (ur && !/^https:\/\//i.test(ur)) { msg("The link must start with https://", false); return; }
+      if (!files.length) { if (!nm) { msg("Give the media a name, or choose files.", false); return; } rpc("sm_hub_add_media", { p_name: nm, p_kind: kd || "image", p_identity: idn, p_path: "", p_url: ur }, "Added to the media library."); return; }
+      var ok = 0, bad = [], chain = Promise.resolve();
+      files.forEach(function (fl) {
+        chain = chain.then(function () {
+          var ext = (fl.name.split(".").pop() || "").toLowerCase(), isV = ext === "mp4", okT = ["png", "jpg", "jpeg", "mp4"].indexOf(ext) >= 0 && (isV ? fl.type === "video/mp4" : (fl.type === "image/png" || fl.type === "image/jpeg"));
+          if (!okT) { bad.push(fl.name + ": type not allowed (use PNG, JPG, JPEG or MP4)"); return; }
+          if (!fl.size) { bad.push(fl.name + ": file is empty"); return; }
+          if (fl.size > (isV ? 50 : 20) * 1024 * 1024) { bad.push(fl.name + ": larger than " + (isV ? 50 : 20) + " MB"); return; }
+          var path = Date.now() + "_" + Math.floor(Math.random() * 1e6) + "_" + fl.name.replace(/[^A-Za-z0-9._-]/g, "_");
+          prog.textContent = "Uploading " + fl.name + " 0%";
+          return uploadOne(fl, path, function (p) { prog.textContent = "Uploading " + fl.name + " " + p + "%"; })
+            .then(function () { return verifyStored(path, fl.size); })
+            .then(function () { return A.rpc("sm_hub_add_media", { p_name: (files.length === 1 && nm) ? nm : fl.name, p_kind: kd || (isV ? "video" : "image"), p_identity: idn, p_path: path, p_url: ur }, TOK); })
+            .then(function (r) { if (r.ok) ok++; else bad.push(fl.name + ": stored but not added (" + ((r.body && r.body.message) || "not permitted") + ")"); }, function (er) { bad.push(fl.name + ": " + er); });
+        });
+      });
+      chain.then(function () { prog.textContent = ""; return load(); }).then(function () { msg((ok ? ok + " file(s) uploaded, read back and added. " : "No file was added. ") + (bad.length ? "Problems: " + bad.join("; ") : ""), !bad.length && ok > 0); });
     }
 
     // ---------- history / reports ----------
@@ -191,10 +234,23 @@
       document.getElementById("hb_aud").innerHTML = au.length ? '<div style="overflow:auto"><table class="tbl"><tr><th>When</th><th>Action</th><th>Detail</th></tr>' + au.map(function (x) { return "<tr><td>" + fmt(x.at) + "</td><td>" + e(x.action) + "</td><td>" + e(x.detail) + "</td></tr>"; }).join("") + "</table></div>" : '<p class="muted">No hub activity yet.</p>';
     }
     function csv() {
-      var rows = [["Post ID", "Title", "Identity", "Platform", "Account", "Status", "Updated", "Published URL", "Error"]];
-      S.dels.forEach(function (d) { var p = S.posts.filter(function (x) { return x.id === d.post_id; })[0] || {}, idn = d.identity || (d.scope === "company" ? "madiva" : "sumit"); rows.push([d.post_id, p.title || "", IDS[idn], d.platform, d.account_name || "", LABEL[d.status] || d.status, d.at, d.published_url || "", d.error || ""]); });
-      var txt = rows.map(function (r) { return r.map(function (c) { return '"' + String(c == null ? "" : c).replace(/"/g, '""') + '"'; }).join(","); }).join("\n");
-      var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type: "text/csv" })); a.download = "social-hub-report.csv"; document.body.appendChild(a); a.click(); a.remove();
+      var f = S.f, pad = function (n) { return (n < 10 ? "0" : "") + n; };
+      var dt = function (x) { if (!x) return ""; var d = new Date(x); if (isNaN(d)) return ""; return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()); };
+      var safe = function (c) { c = String(c == null ? "" : c); if (/^[=+\-@\t\r]/.test(c)) c = "'" + c; return '"' + c.replace(/"/g, '""') + '"'; };
+      var rows = [["Post ID", "Post Date", "Identity", "Account Name", "Platform", "Caption", "Approval Status", "Publishing Status", "Published URL", "Manual Sharing Status", "Error Details"]];
+      S.dels.filter(function (d) {
+        var idn = d.identity || (d.scope === "company" ? "madiva" : "sumit");
+        return (!f.identity || f.identity === idn) && (!f.platform || f.platform === d.platform) && (!f.status || f.status === d.status) && (!f.from || new Date(d.at) >= new Date(f.from)) && (!f.to || new Date(d.at) <= new Date(f.to + "T23:59:59"));
+      }).forEach(function (d) {
+        var p = postById(d.post_id) || {}, idn = d.identity || (d.scope === "company" ? "madiva" : "sumit");
+        var appr = d.status === "skipped" ? "Cancelled" : d.status === "pending" ? (p.status === "rejected" ? "Rejected" : "Pending approval") : "Approved";
+        var pubs = d.status === "verified" ? "Verified" : d.status === "published" ? "Published (unverified)" : d.status === "failed" ? "Failed" : "Not published";
+        var ms = { pending: "Not started (awaiting approval)", ready: "Manual sharing pending", published: "Posted by admin, awaiting verification", verified: "Verified with proof link", failed: "Failed", skipped: "Cancelled" }[d.status] || d.status;
+        rows.push([d.post_id, dt(p.created_at), IDS[idn], d.account_name || "", d.platform, p.id ? caption(p, d.platform, idn) : "", appr, pubs, d.published_url || "", ms, d.error || ""]);
+      });
+      var txt = "\uFEFF" + rows.map(function (r, n) { return r.map(function (c) { return n === 0 ? '"' + c + '"' : safe(c); }).join(","); }).join("\r\n") + "\r\n";
+      var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type: "text/csv;charset=utf-8" })); a.download = "social-hub-report.csv"; document.body.appendChild(a); a.click(); a.remove();
+      msg(rows.length > 1 ? "CSV downloaded (" + (rows.length - 1) + " rows)." : "CSV downloaded (headers only: no records match).", true);
     }
 
     function load() {
@@ -252,23 +308,24 @@
       } else if (k === "sched") {
         var w = window.prompt("Reminder date and time, e.g. 2026-12-20 09:00 (IST). This only sets a reminder; it does not publish.", "");
         if (w) { var iso = w.replace(" ", "T") + ":00+05:30"; if (isNaN(new Date(iso))) { msg("Date not understood.", false); return; } rpc("sm_hub_set_status", { p_id: id, p_action: "schedule", p_reason: iso }, "Reminder saved. Approve when ready; nothing is auto-published."); }
+      } else if (k === "cpt") { var d2 = S.dels.filter(function (x) { return x.id === id; })[0]; copy(postById(d2.post_id).body);
       } else if (k === "cp") { var d = S.dels.filter(function (x) { return x.id === id; })[0]; copy(caption(postById(d.post_id), d.platform, d.identity || (d.scope === "company" ? "madiva" : "sumit")));
       } else if (k === "pub" || k === "ver") {
         var inp = out.querySelector('input[data-pu="' + id + '"]'), url = inp ? inp.value.trim() : "";
-        if (k === "pub" && !/^https:\/\//i.test(url)) { msg("Paste the live post link (https://...) as proof first.", false); return; }
+        var dd0 = S.dels.filter(function (x) { return x.id === id; })[0] || {}; if (!proofOk(dd0.platform, url)) { msg("Proof must be a valid https link on " + dd0.platform + ". Paste the live post link.", false); return; }
         rpc("sm_hub_mark_delivery", { p_id: id, p_status: k === "pub" ? "published" : "verified", p_url: url }, k === "pub" ? "Marked published. Open the link to confirm, then Mark verified." : "Verified.");
       } else if (k === "fail") { var er = window.prompt("What went wrong?", ""); if (er !== null) rpc("sm_hub_mark_delivery", { p_id: id, p_status: "failed", p_error: er || "Failed" }, "Marked failed. Use Retry after fixing.");
       } else if (k === "retry") { rpc("sm_hub_mark_delivery", { p_id: id, p_status: "ready" }, "Ready to try again.");
       } else if (k === "csv") { csv();
-      } else if (k === "mdadd") {
-        var nm = document.getElementById("md_name").value.trim(), kd = document.getElementById("md_kind").value, idn = document.getElementById("md_id").value, ur = document.getElementById("md_url").value.trim(), fl = document.getElementById("md_file").files[0];
-        if (!nm) { msg("Give the media a name.", false); return; }
-        if (ur && !/^https:\/\//i.test(ur)) { msg("The link must start with https://", false); return; }
-        var finish = function (path) { rpc("sm_hub_add_media", { p_name: nm, p_kind: kd, p_identity: idn, p_path: path || "", p_url: ur }, "Added to the media library."); };
-        if (!fl) { finish(""); return; }
-        if (fl.size > 50 * 1024 * 1024) { msg("File is larger than 50 MB.", false); return; }
-        var path = Date.now() + "_" + fl.name.replace(/[^A-Za-z0-9._-]/g, "_");
-        fetch(BASE + "/storage/v1/object/hub-media/" + path, { method: "POST", headers: { apikey: PK, Authorization: "Bearer " + TOK, "Content-Type": fl.type || "application/octet-stream" }, body: fl }).then(function (r) { if (r.ok) finish(path); else msg("Upload failed (" + r.status + "). The file was not added.", false); }, function () { msg("Upload failed. The file was not added.", false); });
+      } else if (k === "mdadd") { addFiles();
+      } else if (k === "mddel") {
+        var mm = S.media.filter(function (x) { return x.id === id; })[0] || {};
+        if (!window.confirm("Delete media \"" + (mm.name || id) + "\"? Posts that already used it are not changed.")) return;
+        A.rpc("sm_hub_delete_media", { p_id: id }, TOK).then(function (r) {
+          if (!r.ok) { msg((r.body && (r.body.message || r.body.error)) || "Not permitted. Only an administrator can delete media.", false); return; }
+          var pth = typeof r.body === "string" ? r.body : ""; if (!pth) { msg("Media removed.", true); return load(); }
+          return fetch(BASE + "/storage/v1/object/hub-media/" + encodeURI(pth), { method: "DELETE", headers: { apikey: PK, Authorization: "Bearer " + TOK } }).then(function (d) { msg(d.ok ? "Media deleted." : "Removed from the library, but the stored file could not be deleted (" + d.status + ").", d.ok); return load(); });
+        });
       }
     });
     msg("Loading\u2026", true);
