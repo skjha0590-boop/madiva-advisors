@@ -1,6 +1,6 @@
 {
- "last_attempt": "2026-12-18T18:30:12+05:30",
- "last_success": "2026-12-18T18:35:05+05:30",
+ "last_attempt": "2026-12-19T01:20:37+05:30",
+ "last_success": "2026-12-19T01:25:31+05:30",
  "sources": {
   "pib": {
    "name": "PIB - Press Information Bureau",
@@ -40,7 +40,7 @@
    "read": 5,
    "relevant": 5,
    "error": null,
-   "last_ok": "2026-12-18T18:30:58+05:30"
+   "last_ok": "2026-12-19T01:21:20+05:30"
   },
   "incometax": {
    "name": "Income Tax e-Filing - Latest news",
