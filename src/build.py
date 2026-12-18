@@ -1122,12 +1122,19 @@ def _global_footer_pass():
      '.mdv-meta .mm-r1>p{margin:0;font-size:10px;white-space:nowrap}.mdv-meta .mm-c{text-align:center}.mdv-meta .mm-r1>p.mm-c{font-size:8px;letter-spacing:.02em;opacity:.9}.mdv-meta .mm-c time{font-size:8px}.mdv-meta .mm-rt{text-align:right}'
      '.mdv-meta b{color:#DDB760;font-weight:600}.mdv-meta time{color:#FFFDF8}'
      '.mdv-slim{padding-bottom:16px!important}'
+     '.mdv-socrow{background:#0A1830;border-top:1px solid rgba(184,137,43,.45);padding:22px 16px 20px;margin:0}.mdv-socrow ul{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:1240px}.mdv-socrow li{margin:0;padding:0}'
+     '.mdv-socrow a{width:46px;height:46px;border:1.5px solid #D6B36A;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#D6B36A;text-decoration:none;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.14),rgba(255,255,255,.02) 60%);box-shadow:0 0 0 4px rgba(214,179,106,.10),0 6px 16px rgba(0,0,0,.28);transition:transform .25s,background .25s,color .25s}.mdv-socrow a svg{width:20px;height:20px}'
+     '.mdv-socrow a:hover,.mdv-socrow a:focus-visible{background:linear-gradient(135deg,#F1D58F,#D6B36A 55%,#B8913F);color:#0B1933;transform:translateY(-3px);outline:none}'
+     '@media(max-width:600px){.mdv-socrow{padding:18px 12px 16px}.mdv-socrow ul{gap:10px}.mdv-socrow a{width:42px;height:42px}}@media(prefers-reduced-motion:reduce){.mdv-socrow a{transition:none}}'
      '.mdv-top{position:fixed;right:14px;bottom:14px;z-index:9980;width:52px;height:52px;border-radius:50%;border:0;background:#D9D9D9;color:#0A1830;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font:600 13px/1 Arial,Helvetica,sans-serif;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,background .2s,visibility .25s;box-shadow:0 2px 8px rgba(0,0,0,.35);padding:0}'
      '.mdv-top.on{opacity:1;visibility:visible;transform:none}.mdv-top:hover,.mdv-top:focus-visible{background:#EDEDED;transform:translateY(-2px)}.mdv-top:focus-visible{outline:2px solid #B8892B;outline-offset:2px}.mdv-top svg{display:block;margin-bottom:1px}.mdv-top span{display:block}'
      '@media(max-width:980px){.mdv-meta .mm-r1{grid-template-columns:1fr;justify-items:center;text-align:center;gap:3px;padding:10px 12px 8px}.mdv-meta .mm-r2{padding:8px 12px 80px}.mdv-meta .mm-c,.mdv-meta .mm-rt{text-align:center}}'
      '@media(prefers-reduced-motion:reduce){.mdv-top{transition:none}}</style>')
+    _lk=lambda href,lab,svg,ext=False:'<li><a href="%s" aria-label="%s" title="%s"%s>%s</a></li>'%(href,lab,lab,' target="_blank" rel="noopener noreferrer"' if ext else '',svg)
+    _sd=dict(SOCIAL)
+    socrow=('<section class="mdv-socrow" id="mdv-socrow" aria-label="Contact and social links"><ul>'+_lk(WA,'WhatsApp',raw(WAI,20),True)+_lk('tel:+91'+C['phone'],'Call',raw(PHI,20))+_lk('mailto:'+C['email'],'Email',raw(MLI,20))+_lk(MAP,'Location',raw(PIN,20),True)+''.join(_lk(_sd[n],n,ICON[n],True) for n in ('Facebook','Instagram','LinkedIn') if _sd.get(n,'').startswith('https://'))+'</ul></section>')
     brand='MADIVA ARTHNITI ADVISORS&trade; LLP'
-    bar=('<footer class="mdv-meta" id="mdv-meta" aria-label="Copyright and website information"><div class="mm-r1">'
+    bar=socrow+('<footer class="mdv-meta" id="mdv-meta" aria-label="Copyright and website information"><div class="mm-r1">'
      '<p>&copy; <span id="mdv-yr">%s</span> %s. All Rights Reserved.</p>'
      '<p class="mm-c">Website Last Updated: <time datetime="%s">%s</time></p>'
      '<p class="mm-rt">Designed &amp; Developed by <b>MADIVA &amp; JHA</b></p></div>'
@@ -1140,6 +1147,7 @@ def _global_footer_pass():
         h=open(p,encoding='utf-8').read()
         if '</body>' not in h: continue
         if os.path.basename(p)!='contact.html': h=re.sub(r'<div class="cx-strip".*?</div>','',h,flags=re.S)
+        h=re.sub(r'<section class="mdv-socrow".*?</section>','',h,flags=re.S)
         h=re.sub(r'<style id="mdv-meta-css">.*?</style>','',h,flags=re.S)
         h=re.sub(r'<footer class="mdv-meta" id="mdv-meta".*?<button type="button" class="mdv-top".*?</button><script>.*?</script>','',h,flags=re.S)
         h=re.sub(r'(<footer class="mdv-slim"[^>]*><div class="wrap"><p>)&copy; <span id="yr">2026</span> .*?&middot; (?=<a href="legal.html">)',r'\1',h,count=1,flags=re.S)
