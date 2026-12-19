@@ -1,5 +1,27 @@
 [
  {
+  "id": "e1nv0icercm270101",
+  "headline": "GST: E-invoicing to extend to RCM purchases (unregistered suppliers) and import of services from 1 January 2027",
+  "summary": "As per GST advisories, e-invoicing is being extended from 1 January 2027 to specific purchases under Reverse Charge Mechanism (self-invoices for RCM supplies from unregistered suppliers) and to import of services, for taxpayers with aggregate turnover of Rs 5 crore or more. A self-invoice with IRN is to be generated for such purchases. TallyPrime Release 7.2.1 supports purchase e-invoicing.",
+  "published": "2026-12-19T09:00:00+05:30",
+  "date_known": true,
+  "authority": "GSTN / CBIC (as reported)",
+  "source_name": "Secondary reports and Tally customer communication - official notification not yet checked by MADIVA",
+  "source_id": "madiva-editorial",
+  "doc_number": null,
+  "effective_date": "2027-01-01",
+  "applicability": "Businesses with aggregate turnover of Rs 5 crore or more that make RCM purchases from unregistered suppliers or import services.",
+  "implications": "Self-invoice with IRN may be required for such RCM purchases and imports of services; accounting software and purchase process need to be ready.",
+  "action": "Verify the notification and applicability on gst.gov.in / cbic.gov.in and check your accounting software before 1 January 2027.",
+  "link": "https://www.gst.gov.in/",
+  "category": "GST",
+  "group": "GST",
+  "doc_type": "GST advisory",
+  "status": "Pending Verification",
+  "official": false,
+  "first_seen": "2026-12-19T09:00:00+05:30"
+ },
+ {
   "id": "981d19e513155db4",
   "headline": "CBDT Notification 161/2026: Rule 75 (treaty residence documents) substituted; Form 41A / Form 41",
   "summary": "Income-tax (Eleventh Amendment) Rules, 2026 (G.S.R. 1032(E), 4 December 2026) substitute Rule 75 of the Income-tax Rules, 2026. Form 41A applies to income from transfer of investments made before 1 April 2017 and Form 41 to later investments and other income. With Form 41A the AO must accept the treaty-state residence; with Form 41 further examination needs Commissioner approval and recorded reasons. Effective on Gazette publication.",
