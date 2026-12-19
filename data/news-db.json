@@ -1,5 +1,27 @@
 [
  {
+  "id": "gstr9and9cfy2526",
+  "headline": "GST: GSTR-9 and GSTR-9C for FY 2025-26 - due date 31 December 2026",
+  "summary": "As per secondary reports, the GST portal has opened the annual return (GSTR-9) and reconciliation statement (GSTR-9C) for FY 2025-26, with a due date of 31 December 2026. GSTR-9C is generally applicable where aggregate turnover exceeds Rs 5 crore. Taxpayers should reconcile books with GSTR-1, GSTR-3B and GSTR-2B, and review ITC, RCM, blocked credits and HSN details before filing.",
+  "published": "2026-12-19T10:00:00+05:30",
+  "date_known": true,
+  "authority": "GSTN / CBIC (as reported)",
+  "source_name": "Secondary reports - official notification not yet checked by MADIVA",
+  "source_id": "madiva-editorial",
+  "doc_number": null,
+  "effective_date": "2026-12-31",
+  "applicability": "Registered taxpayers required to file GSTR-9; GSTR-9C where aggregate turnover exceeds the prescribed limit. Optional tables and exemptions are subject to CBIC notifications.",
+  "implications": "Late fee and interest exposure if filed after the due date; differences between books and returns may lead to additional tax liability.",
+  "action": "Verify due date, thresholds and optional tables on gst.gov.in / cbic-gst.gov.in and complete reconciliations before filing.",
+  "link": "https://www.gst.gov.in/",
+  "category": "GST",
+  "group": "GST",
+  "doc_type": "GST advisory",
+  "status": "Pending Verification",
+  "official": false,
+  "first_seen": "2026-12-19T10:00:00+05:30"
+ },
+ {
   "id": "e1nv0icercm270101",
   "headline": "GST: E-invoicing to extend to RCM purchases (unregistered suppliers) and import of services from 1 January 2027",
   "summary": "As per GST advisories, e-invoicing is being extended from 1 January 2027 to specific purchases under Reverse Charge Mechanism (self-invoices for RCM supplies from unregistered suppliers) and to import of services, for taxpayers with aggregate turnover of Rs 5 crore or more. A self-invoice with IRN is to be generated for such purchases. TallyPrime Release 7.2.1 supports purchase e-invoicing.",
