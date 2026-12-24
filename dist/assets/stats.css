@@ -1,0 +1,13 @@
+#mdv-stats{max-width:760px;margin:0 auto 18px;padding:14px 18px;text-align:center;color:#f6f1e3;border-top:1px solid #c9a24a;border-bottom:1px solid #c9a24a;background:linear-gradient(180deg,#0b1f44,#0a1a38)}
+#mdv-stats h3{margin:0 0 10px;font:600 12px/1.2 Georgia,serif;letter-spacing:.18em;color:#d4af37}
+#mdv-stats ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px}
+#mdv-stats li{display:flex;flex-direction:column;min-width:110px}
+#mdv-stats li span{font:11px/1.3 system-ui,sans-serif;color:#e9e2cc;opacity:.85}
+#mdv-stats li b{font:600 18px/1.4 Georgia,serif;color:#fffaf0}
+#mdv-stats p{margin:10px 0 0;font:10px/1.3 system-ui,sans-serif;color:#cfc7ae;opacity:.8}
+#mdv-consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;max-width:560px;margin:0 auto;padding:14px 16px;background:#0b1f44;color:#f6f1e3;border:1px solid #c9a24a;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.35);font:13px/1.45 system-ui,sans-serif}
+#mdv-consent p{margin:0 0 10px}#mdv-consent a{color:#d4af37}
+#mdv-consent div{display:flex;gap:10px;justify-content:flex-end}
+#mdv-consent button{cursor:pointer;padding:7px 16px;border-radius:6px;border:1px solid #c9a24a;background:transparent;color:#f6f1e3;font:600 13px system-ui,sans-serif}
+#mdv-consent button[data-v=accepted]{background:#c9a24a;color:#0b1f44}
+@media(max-width:480px){#mdv-stats li{min-width:44%}}
