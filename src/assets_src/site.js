@@ -37,3 +37,5 @@ f.addEventListener('submit',function(ev){
  }
 });
 })();
+
+;(function(){var s=document.createElement('script');s.src='/assets/stats.js';s.defer=true;document.head.appendChild(s)})();
