@@ -71,7 +71,7 @@ def p_suite():
              'Income-tax Act, 1961 (sections 192 to 194T, 206C; Forms 15G, 15H, 16, 16A, 27D, 24Q, 26Q, 27Q, 27EQ) governs trigger dates up to 31 March 2026. That master is NOT loaded in this release; it is marked PENDING. Old and new provisions are never mixed in one return period.',
              'Rows are extracted from the supplied statute print and are marked EXTRACTED: they need cross-check with the official PDF and professional approval before reliance. Where the table says "rates in force", you enter the rate. Rates and thresholds are data in the master, not hard-coded in calculations.',
              'Working papers only. Returns are filed through the official utilities / TRACES; certificates are issued from TRACES; nothing here files, pays or certifies. Data stays in your browser.']
-    return ('tds-tcs-suite.html', 'TDS & TCS Compliance Suite (Income-tax Act 2025) | MADIVA ARTHNITI ADVISORS LLP',
+    return ('tds-tcs-suite.html', 'TDS & TCS Suite (Income-tax Act 2025) | MADIVA ARTHNITI ADVISORS LLP',
             'Section 392, 393 and 394 master, TDS and TCS computation, Form 121 register, certificate and challan registers, Excel working papers and A4 PDF reports. Runs in your browser.',
             'TDS &amp; TCS Compliance Suite', 'Section master, TDS and TCS computation, due dates, declarations, certificates, challan reconciliation, Excel and PDF working papers.', 'TDS &amp; TCS Suite', inner, js, basis)
 

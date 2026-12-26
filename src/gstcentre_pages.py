@@ -581,7 +581,7 @@ $('v-csv').addEventListener('click',function(){var d=[['Subject','Source URL','N
 """
     basis = ['Statutes: Central Goods and Services Tax Act, 2017; Integrated Goods and Services Tax Act, 2017; Union Territory GST Act, 2017; GST (Compensation to States) Act, 2017; CGST Rules, 2017. State GST Acts apply for State levy.',
              'Priority sources: gst.gov.in, tutorial.gst.gov.in, cbic.gov.in, taxinformation.cbic.gov.in. If a live source cannot be read, this site shows &ldquo;Verification Required&rdquo; and does not fill in a value.']
-    return ('gst-acts-notifications.html', 'GST Acts, Rules and Notifications | GST Utility Centre | MADIVA ARTHNITI ADVISORS LLP',
+    return ('gst-acts-notifications.html', 'GST Acts, Rules and Notifications | MADIVA ARTHNITI ADVISORS LLP',
             'GST Acts and Rules, return due dates, forms and procedures with links to official sources and a verification register for rates and notifications.',
             'GST Acts, Rules and Notifications', 'Official sources, return due dates, forms and procedures, and a verification register for rates and notifications.',
             'GST Acts and Notifications', inner, js, basis)
@@ -639,7 +639,7 @@ def p_workings():
              'Rates, thresholds, late-fee amounts and interest rates are NOT built in. Enter them from the current notification; the tool records the notification number and verification date and flags any line outside the rate master.',
              'Computations are working papers prepared from the data you import. They are not a filed return, are not accepted by the GST Portal until you validate and upload them yourself, and need professional review before reliance. Set-off order and rule 42/43 formulae should be verified against the current text.',
              'Data stays in this browser. Per-client separation, approval lock and audit log are browser-side controls: they are not a substitute for server-side access control, encryption or backup.']
-    return ('gst-return-workings.html', 'GST Return Workings: GSTR-1, GSTR-3B, Reconciliation | MADIVA ARTHNITI ADVISORS LLP',
+    return ('gst-return-workings.html', 'GSTR-1 and GSTR-3B Return Workings | MADIVA ARTHNITI ADVISORS LLP',
             'Import sales and purchase registers, prepare GSTR-1 and GSTR-3B workings, reconcile with GSTR-2B and download Excel and PDF working papers. Runs in your browser.',
             'GST Return Workings', 'Import registers, compute GSTR-1 and GSTR-3B workings, reconcile with GSTR-2B and download Excel and PDF working papers. Nothing is filed.', 'GST Return Workings', inner, js, basis)
 

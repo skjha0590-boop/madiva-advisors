@@ -186,7 +186,7 @@ REGPAGES={
       ('Are scheme limits shown on this page?','No. They change, so we confirm each on the official portal when we take up your case.')]),
 
 'digital-signature-certificate.html': dict(
- nav='DSC', title='Digital Signature Certificate (DSC) Class 3, Kolkata | MADIVA ARTHNITI ADVISORS LLP',
+ nav='DSC', title='DSC Class 3 Digital Signature Certificate, Kolkata | MADIVA ARTHNITI ADVISORS LLP',
  desc='Class 3 Digital Signature Certificate for income tax, GST, MCA, DGFT and customs filings, with token and renewal support, from MADIVA ARTHNITI ADVISORS™, Kolkata.',
  kw='DSC Kolkata, Class 3 digital signature, DSC for MCA, DSC for GST, DSC for income tax, DSC renewal, DSC token',
  h1='Digital Signature Certificate (DSC)', icon='tech',
