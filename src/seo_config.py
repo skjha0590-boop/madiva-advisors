@@ -76,6 +76,16 @@ CANON_RX = re.compile(r'^https://madiva\.in/([a-z0-9-]+\.html)?$')
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
+# Real last-change dates only (set when a page's content was actually changed). Pages not listed carry no lastmod.
+LASTMOD = {fn: '2026-12-24' for fn in (
+    'gst-registration.html', 'gst-return-filing.html', 'income-tax-return-filing.html', 'llp-company-incorporation.html',
+    'services.html', 'tds.html', 'corporate-governance-compliance.html', 'gst-reconciliation-services.html',
+    'tds-reconciliation-services.html', 'accounting-tools.html', 'payroll-compliance-tools.html', 'gem-registration.html',
+    'insights.html', 'insight-itc-reconciliation.html', 'insight-gst-registration-documents.html', 'insight-ais-26as-before-filing.html',
+    'insight-tax-regime-factors.html', 'insight-annual-roc-filings.html', 'insight-compliance-calendar.html', 'insight-month-end-close.html',
+    'insight-bank-loan-financials.html')}
+
+
 def load_overrides(root=None):
     """Admin SEO settings: {page: {index_mode,title,description,canonical}}.
     Source 1: Supabase RPC seo_public_overrides (public data only, read-only, 8 s timeout).
@@ -200,7 +210,11 @@ def finalize(out, site):
         robots += 'Sitemap: %s/sitemap.xml\n' % site
     open(os.path.join(out, 'robots.txt'), 'w').write(robots)
     if site:
-        body = ''.join('<url><loc>%s</loc></url>' % html.escape(u) for u in sorted(set(urls), key=lambda x: (x != site + '/', x)))
+        def _lm(u):
+            fn = u[len(site) + 1:] or 'index.html'
+            d = LASTMOD.get(fn)
+            return '<lastmod>%s</lastmod>' % d if d else ''
+        body = ''.join('<url><loc>%s</loc>%s</url>' % (html.escape(u), _lm(u)) for u in sorted(set(urls), key=lambda x: (x != site + '/', x)))
         open(os.path.join(out, 'sitemap.xml'), 'w').write(
             '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">%s</urlset>' % body)
     pub = [dict(page=r['fn'], title=r['title'], description=r['desc'], canonical=r['canonical'],

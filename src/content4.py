@@ -244,7 +244,7 @@ REGPAGES={
  faq=[('Do all employers need PF and ESI?','Applicability depends on the Act and the number of employees. We check for your establishment.'),('Do you hold our salary funds?','No. Payments are made by you from your own account.'),('Who files professional tax?','Employers deduct and deposit it, and professionals pay under their enrolment. We prepare and file the returns.')]),
 
 'gem-registration.html': dict(
- nav='GeM Registration', title='GeM Registration for Sellers and Service Providers, Kolkata | MADIVA ARTHNITI ADVISORS LLP',
+ nav='GeM Registration', title='GeM Registration for Sellers, Kolkata | MADIVA ARTHNITI ADVISORS LLP',
  desc='Government e-Marketplace (GeM) seller and service provider registration: why register, documents required, procedure and profile support from MADIVA ARTHNITI ADVISORS™, Kolkata.',
  kw='GeM registration, GeM seller registration Kolkata, Government e-Marketplace, GeM portal, GeM service provider, GeM documents',
  h1='Government e-Marketplace (GeM) Registration', icon='adv',

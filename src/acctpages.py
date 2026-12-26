@@ -55,7 +55,7 @@ def p_accounting():
              'No statutory rate, ceiling, divisor or percentage is built in. You enter each on the Settings tab with the notification reference and verification date; results that depend on a missing value are flagged.',
              'Salary slips, receipts and settlements are computer-generated working papers. Form 16 / 16A must be downloaded from TRACES; this tool does not issue them. Professional review is needed before reliance.',
              'Data stays in your browser. Bank account numbers are masked on printed slips.']
-    return ('accounting-tools.html', 'Accounting Tools: Salary Slip, Rent Receipt, HRA, Gratuity | MADIVA ARTHNITI ADVISORS LLP',
+    return ('accounting-tools.html', 'Salary Slip, Rent Receipt and HRA Tools | MADIVA ARTHNITI ADVISORS LLP',
             'Salary slip with A4 PDF, rent receipts with HRA working, gratuity, leave encashment, full and final settlement, arrears and CTC calculators. Runs in your browser.',
             'Accounting Tools', 'Payroll and HR calculators: salary slip, rent receipts and HRA, gratuity, leave encashment, full and final, arrears and CTC.', 'Accounting Tools', inner, js, basis)
 
@@ -84,7 +84,7 @@ def p_comp():
     basis = ['Reference: Income-tax Act, 2025 / Income-tax Act, 1961 as applicable to the tax year; EPF and ESI statutes and schemes. Slabs, rebate, cess, PF/ESI rates and heads are entered by you and are not built in.',
              'Working papers only. Form 16 / 16A are issued from TRACES. Returns (Form 24Q / 26Q) are prepared and filed separately in the official utilities.',
              'Employee data is held only in this browser: it is not a substitute for a secured, access-controlled server database. Do not enter full bank account or Aadhaar numbers.']
-    return ('payroll-compliance-tools.html', 'Payroll Compliance Tools: Employee Master, PF/ESI, Salary TDS | MADIVA ARTHNITI ADVISORS LLP',
+    return ('payroll-compliance-tools.html', 'Payroll Compliance Tools: PF, ESI, Salary TDS | MADIVA ARTHNITI ADVISORS LLP',
             'Employee master, payroll register, PF and ESI working, salary TDS working, TDS reconciliation and Form 16/16A tracker. Runs in your browser.',
             'Payroll Compliance Tools', 'Employee master, payroll register, PF and ESI working, salary TDS working, TDS reconciliation and Form 16 / 16A tracker.', 'Payroll Compliance Tools', inner, js, basis)
 

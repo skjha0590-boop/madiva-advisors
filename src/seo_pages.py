@@ -15,7 +15,7 @@ PAGES={
  ('How can I start?','Send us a message on WhatsApp or call the number on the Contact page, and tell us the entity type and the period you need help with.')],
  links=[('income-tax.html','Income Tax services'),('gst-consultancy.html','GST consultancy'),('tds.html','TDS compliance'),('accounting-bookkeeping.html','Accounting and bookkeeping')]),
 'gst-reconciliation-services.html':dict(
- title='GST Reconciliation Services | GSTR-1, GSTR-3B and GSTR-2B | MADIVA ARTHNITI ADVISORS',
+ title='GST Reconciliation Services in Kolkata | MADIVA ARTHNITI ADVISORS',
  desc='GST reconciliation services: GSTR-1 and GSTR-3B against books, GSTR-2B against purchase register, ITC mismatch identification and return preparation support.',
  h1='GST Reconciliation Services',nav='GST Reconciliation',
  intro='Match your books of accounts with the returns and statements on the GST portal, identify differences early, and correct them before they become notices.',
@@ -41,7 +41,7 @@ PAGES={
  ('Can I file without checking AIS?','You can, but a difference between the return and the reported information may lead to a communication from the department. Checking before filing is safer.')],
  links=[('income-tax.html','Income Tax services'),('insight-ais-26as-before-filing.html','AIS and 26AS before filing'),('tds-reconciliation-services.html','TDS reconciliation'),('tax-consultant-kolkata.html','Tax consultant in Kolkata')]),
 'tds-reconciliation-services.html':dict(
- title='TDS Return Filing and Reconciliation | Form 24Q, 26Q, 27Q | MADIVA ARTHNITI ADVISORS',
+ title='TDS Return Filing and Reconciliation | MADIVA ARTHNITI ADVISORS',
  desc='TDS and TCS return preparation and reconciliation: Forms 24Q, 26Q and 27Q, ledger and challan matching, Form 16 and 16A support and correction statements.',
  h1='TDS Return Filing and Reconciliation',nav='TDS Reconciliation',
  intro='Prepare quarterly TDS and TCS returns from reconciled data, match challans to deductions, and correct defaults before they lead to notices.',
@@ -52,11 +52,62 @@ PAGES={
  ('Correction support','If a default shows on TRACES, such as a short deduction, a late deposit or a PAN error, we identify the cause and prepare the correction statement, with interest or fee worked out for your review. Filing is done only with your approval.')],
  faq=[('Which details are needed?','TAN, the deductee list with PAN, the amount and date of payment or credit, the section, the date and amount of deduction, and the challan details for each deposit.'),
  ('Can you fix an old return?','Often yes, by a correction statement, depending on the nature of the error and what TRACES allows. We review the default report first.')],
- links=[('tds.html','TDS compliance centre'),('gst-reconciliation-services.html','GST reconciliation'),('ais-tis-26as-reconciliation.html','AIS, TIS and Form 26AS'),('income-tax.html','Income Tax services')])}
+ links=[('tds.html','TDS compliance centre'),('gst-reconciliation-services.html','GST reconciliation'),('ais-tis-26as-reconciliation.html','AIS, TIS and Form 26AS'),('income-tax.html','Income Tax services')])
+,'gst-registration.html':dict(
+ title='GST Registration Services in Kolkata | MADIVA Advisors',
+ desc='GST registration support in Kolkata: eligibility check, document list, application filing and follow-up for businesses and professionals.',
+ h1='GST Registration Services in Kolkata',nav='GST Registration',
+ intro='MADIVA ARTHNITI ADVISORS LLP helps proprietors, partnership firms, LLPs and companies in Kolkata and across West Bengal check whether GST registration is needed, prepare the documents, file the application and respond to any query raised.',
+ sections=[
+ ('Who needs GST registration','Registration is required where aggregate turnover crosses the limit prescribed in the CGST Act for the State and the type of supply, and for certain categories of persons irrespective of turnover, such as inter-State suppliers of goods, casual and non-resident taxable persons, persons liable to pay tax under reverse charge and e-commerce operators. Whether you need to register depends on your facts, so we confirm the position in a short review. Some businesses also register voluntarily, for example to claim input tax credit or to meet customer requirements.'),
+ ('Simplified registration under Rule 14A','Rule 14A of the CGST Rules, 2017 (inserted by Notification No. 18/2025-Central Tax dated 31 October 2025, effective 1 November 2025) gives an option of electronic registration to an applicant whose total output tax liability on supplies to registered persons does not exceed Rs 2.5 lakh per month. Under the rule, Aadhaar authentication is required, and after successful authentication registration is to be granted electronically within three working days of submitting the application. A person registered under this rule cannot take another registration under the same rule in the same State or Union territory against the same PAN. We check whether you qualify before applying.'),
+ ('What we do','We check eligibility and the registration category; prepare the document list for your constitution (proprietorship, partnership, LLP or company); file the application on the GST portal; track it and respond to any query; and guide you on invoicing and the first returns after registration.'),
+ ('Documents usually required','PAN and Aadhaar of the proprietor, partners or directors; proof of the principal place of business such as an ownership document or rent agreement with a utility bill; bank account details; photographs; constitution documents; and an authorisation letter for the authorised signatory. The exact list depends on the applicant.'),
+ ('How the process works','We start with a short call and eligibility check. You share the documents and we prepare the application. We file it, complete Aadhaar authentication where it applies, and follow it until the certificate is issued. You then receive a short note of what to do in the first month.')],
+ faq=[('Is GST registration compulsory for every business?','No. It depends on turnover, the type of supply and certain categories that must register regardless of turnover. Share your facts and we will confirm the position.'),
+ ('How long does registration take?','Timelines depend on the route and on verification. Under Rule 14A, registration is to be granted within three working days of submission after successful Aadhaar authentication. Under the normal route the timeline depends on the department\'s verification and any query raised. We do not promise a date.'),
+ ('Can you file for a business outside Kolkata?','Yes. The application is online, and we work with clients across West Bengal and other States.')],
+ links=[('gst-consultancy.html','GST consultancy'),('gst-return-filing.html','GST return filing'),('gst-reconciliation-services.html','GST reconciliation'),('tax-consultant-kolkata.html','Tax consultant in Kolkata')]),
+'gst-return-filing.html':dict(
+ title='GST Return Filing Services in Kolkata | MADIVA Advisors',
+ desc='Monthly and quarterly GST return filing support in Kolkata: GSTR-1, GSTR-3B, ITC reconciliation, notices and annual return coordination.',
+ h1='GST Return Filing Services in Kolkata',nav='GST Return Filing',
+ intro='We prepare GST returns for businesses in Kolkata, reconcile sales and purchases with the data on the GST portal, and flag mismatches before they become notices.',
+ sections=[
+ ('Returns we handle','GSTR-1 and GSTR-3B, monthly or under the quarterly scheme where it applies to you; reconciliation of books with GSTR-2B for input tax credit; coordination of the annual return and reconciliation statement; and replies to routine intimations and notices with an evidence file.'),
+ ('How we work','You share sales and purchase data, such as a Tally export or an Excel file. We reconcile it, list the exceptions and agree the figures with you. A return is filed only after you approve it, and tax is paid by you through your own challan. After each period you receive a filing summary and a list of mismatches.'),
+ ('Why reconciliation matters','Credit claimed that does not match supplier filings can lead to notices, interest and reversal. A regular monthly check reduces that risk. Eligibility of any credit depends on the CGST Act and rules, so doubtful items are flagged for review.'),
+ ('Due dates and late fees','Due dates and late fees are set by the law and by notifications and change from time to time. We track the current dates for each client and tell you well before each filing. Please check the GST portal for the date applicable to your return.')],
+ faq=[('Do you file returns without my approval?','No. We file only after you approve the figures.'),
+ ('Which software do you work with?','We work with TallyPrime exports and Excel data.'),
+ ('Can you help if I have missed returns?','Yes. We review the pending periods, work out the position and advise the steps. The outcome depends on the facts and the law for that period.')],
+ links=[('gst-registration.html','GST registration'),('gst-consultancy.html','GST consultancy'),('gst-reconciliation-services.html','GST reconciliation'),('tax-consultant-kolkata.html','Tax consultant in Kolkata')]),
+'income-tax-return-filing.html':dict(
+ title='Income Tax Return (ITR) Filing in Kolkata | MADIVA',
+ desc='ITR filing in Kolkata for individuals, firms, LLPs and companies: computation, AIS/26AS matching, tax audit coordination and notice replies.',
+ h1='Income Tax Return (ITR) Filing Services in Kolkata',nav='Income Tax Return Filing',
+ intro='MADIVA prepares and files income tax returns for salaried individuals, professionals, traders, partnership firms, LLPs and companies, with computation, AIS and Form 26AS matching and supporting documentation.',
+ sections=[
+ ('Who we help','Salaried individuals with other income, capital gains or more than one employer; proprietors and professionals, including those with books of account; and partnership firms, LLPs and companies, including coordination where a tax audit applies.'),
+ ('What is included','Choice of tax regime and computation for the applicable year; matching of income and TDS with AIS, TIS and Form 26AS; preparation and filing of the correct return form with e-verification guidance; and replies to defective return, mismatch and routine communications.'),
+ ('Which law applies','Returns for FY 2025-26 (AY 2026-27) are governed by the Income-tax Act, 1961. The Income-tax Act, 2025 applies from 1 April 2026, that is from tax year 2026-27. We apply the law that applies to the year of your return.'),
+ ('Documents usually required','PAN and Aadhaar, bank statements, Form 16 or TDS certificates, investment and deduction proofs, and books of account or financial statements for business income.'),
+ ('Due dates and rates','Due dates, tax rates and slabs are set by law and change from time to time, so they are not quoted on this page. Please check the income tax portal for the date and rate applicable to you. We keep track of them for every client.')],
+ faq=[('Which ITR form applies to me?','It depends on your sources of income and status. We identify the correct form from your documents.'),
+ ('Can you handle an income tax notice?','Yes. We read the notice, check the records and prepare a reply for your approval.'),
+ ('Do you sign tax audit reports?','No. Where a tax audit applies, we prepare the data and coordinate with your appointed auditor.')],
+ links=[('income-tax.html','Income Tax services'),('ais-tis-26as-reconciliation.html','AIS, TIS and Form 26AS reconciliation'),('tds-reconciliation-services.html','TDS reconciliation'),('tax-consultant-kolkata.html','Tax consultant in Kolkata')])}
+SITE=''
 def build(fn,p,hero,cta,e):
     sec=''.join('<h2>%s</h2><p>%s</p>'%(h,t) for h,t in p['sections'])
     faq=''.join('<details><summary>%s</summary><p>%s</p></details>'%(q,a) for q,a in p['faq'])
     lk=''.join('<li><a href="%s">%s</a></li>'%l for l in p['links'])
     ld=json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in p['faq']]})
-    body=hero(p['h1'],p['intro'],'<a href="services.html">Services</a> / '+p['nav'],'services')+('<main id="main"><section class="sec"><div class="wrap narrow">%s<h2>Common questions</h2>%s<h2>Related services</h2><ul>%s</ul></div></section>'%(sec,faq,lk))+cta('Talk to us about your requirement','Share your question on WhatsApp or call us. We reply during office hours.')+'</main><script type="application/ld+json">%s</script>'%ld
+    if SITE:
+        u=SITE+'/'+fn
+        ld2=json.dumps({"@context":"https://schema.org","@graph":[
+         {"@type":"Service","@id":u+"#service","name":p['h1'],"description":p['desc'],"serviceType":p['nav'],"areaServed":{"@type":"City","name":"Kolkata"},"url":u,"provider":{"@type":"ProfessionalService","name":"MADIVA ARTHNITI ADVISORS","url":SITE+"/"}}]})
+        extra_ld='<script type="application/ld+json">%s</script>'%ld2
+    else: extra_ld=''
+    body=hero(p['h1'],p['intro'],'<a href="services.html">Services</a> / '+p['nav'],'services')+('<main id="main"><section class="sec"><div class="wrap narrow">%s<h2>Common questions</h2>%s<h2>Related services</h2><ul>%s</ul></div></section>'%(sec,faq,lk))+cta('Talk to us about your requirement','Share your question on WhatsApp or call us. We reply during office hours.')+'</main><script type="application/ld+json">%s</script>'%ld+extra_ld
     return body
