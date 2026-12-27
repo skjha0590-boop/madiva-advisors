@@ -60,7 +60,7 @@ jobs:
           git config user.name "madiva-news-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/news-db.json data/news-status.json data/news-errors.log 2>/dev/null || true
-          if git diff --cached --quiet; then echo "No data change"; else git commit -m "News update ${{ steps.slot.outputs.slot }} $(date -u +%Y-%m-%dT%H:%MZ)"; git pull --rebase origin main; git push origin HEAD:main; fi
+          if git diff --cached --quiet; then echo "No data change"; else git commit -m "News update ${{ steps.slot.outputs.slot }} $(date -u +%Y-%m-%dT%H:%MZ)"; git stash push --include-untracked -m build-output && git fetch origin main && git rebase origin/main; git push origin HEAD:main; fi
       - name: Log failure and notify the administrator
         if: failure() && github.event_name != 'push'
         env:
@@ -70,7 +70,7 @@ jobs:
           git config user.name "madiva-news-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/news-errors.log 2>/dev/null || true
-          git diff --cached --quiet || { git commit -m "Log news update failure ${{ steps.slot.outputs.slot }}" && git pull --rebase origin main && git push origin HEAD:main; } || true
+          git diff --cached --quiet || { git commit -m "Log news update failure ${{ steps.slot.outputs.slot }}" && git stash push --include-untracked -m build-output && git fetch origin main && git rebase origin/main && git push origin HEAD:main; } || true
           T="News update failed (${{ steps.slot.outputs.slot }} run)"
           B="The scheduled news update did not complete. The website keeps the last working version and no new success time was recorded. Details: $RUN"
           N=$(gh issue list --state open --search "News update failed in:title" --json number --jq '.[0].number' 2>/dev/null || true)
