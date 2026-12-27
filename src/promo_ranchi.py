@@ -21,7 +21,7 @@ def html():
     '<div class="mr-ad">%s<div><h3>PROPOSED REGIONAL OFFICE ADDRESS</h3><address>Saraswati Sishu Mandir Chowk, Near Axis Bank,<br>Lower Chutia, Ranchi &ndash; 834001, Jharkhand.</address></div></div>'
     '<h3 class="mr-sh">SERVICES WE WILL OFFER</h3><ul class="mr-g">%s</ul></div>'
     '<div class="mr-ft"><p>MADIVA &ndash; Your Trusted Partner for Tax, Accounting &amp; Corporate Compliance.</p>'
-    '<a class="mr-cta" href="services.html">Explore MADIVA Services</a></div></div></div>'
+    '<a class="mr-cta" href="services.html">Explore MADIVA Services</a><a class="mr-cta" href="ranchi-regional-office.html">Meet Our Ranchi Founder</a></div></div></div>'
     '<link rel="stylesheet" href="assets/promo-ranchi.css?v=20261226"><script src="assets/promo-ranchi.js?v=20261226" defer></script>')%(PIN,sv)
 CSS=r"""
 #mdv-ranchi{position:fixed;inset:0;z-index:99996;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;background:rgba(3,8,18,.82);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:opacity .28s ease}
