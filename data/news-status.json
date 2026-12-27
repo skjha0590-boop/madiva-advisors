@@ -1,1 +1,234 @@
-{"last_success":null,"last_attempt":null,"sources":{},"note":"No successful run yet."}
+{
+ "last_success": "2026-12-27T14:42:11+05:30",
+ "last_attempt": "2026-12-27T14:39:01+05:30",
+ "sources": {
+  "pib": {
+   "name": "PIB - Press Information Bureau (Government of India)",
+   "official": true,
+   "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
+   "ok": false,
+   "items": 0,
+   "new": 0,
+   "error": "HTTP 403",
+   "last_ok": null
+  },
+  "rbi-press": {
+   "name": "RBI - Press Releases",
+   "official": true,
+   "url": "https://www.rbi.org.in/pressreleases_rss.xml",
+   "ok": true,
+   "items": 10,
+   "new": 1,
+   "error": null,
+   "last_ok": "2026-12-27T14:39:03+05:30"
+  },
+  "rbi-notif": {
+   "name": "RBI - Notifications",
+   "official": true,
+   "url": "https://www.rbi.org.in/notifications_rss.xml",
+   "ok": true,
+   "items": 10,
+   "new": 1,
+   "error": null,
+   "last_ok": "2026-12-27T14:39:05+05:30"
+  },
+  "sebi": {
+   "name": "SEBI - Circulars, orders and press releases",
+   "official": true,
+   "url": "https://www.sebi.gov.in/sebirss.xml",
+   "ok": true,
+   "items": 19,
+   "new": 19,
+   "error": null,
+   "last_ok": "2026-12-27T14:39:07+05:30"
+  },
+  "gst-portal": {
+   "name": "GST Portal - News and Updates",
+   "official": true,
+   "url": "https://www.gst.gov.in/newsandupdates",
+   "ok": false,
+   "items": 0,
+   "new": 0,
+   "error": "HTTP 403",
+   "last_ok": null
+  },
+  "cbic": {
+   "name": "CBIC - What's New",
+   "official": true,
+   "url": "https://www.cbic.gov.in/",
+   "ok": false,
+   "items": 0,
+   "new": 0,
+   "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.",
+   "last_ok": null
+  },
+  "incometax": {
+   "name": "Income Tax Department - Latest News",
+   "official": true,
+   "url": "https://www.incometax.gov.in/iec/foportal/latest-news",
+   "ok": false,
+   "items": 0,
+   "new": 0,
+   "error": "page read but no recognisable update links found (page may need JavaScript)",
+   "last_ok": null
+  },
+  "incometax-press": {
+   "name": "Income Tax Department - Press releases and notifications",
+   "official": true,
+   "url": "https://incometaxindia.gov.in/Pages/communications/press-releases.aspx",
+   "ok": false,
+   "items": 0,
+   "new": 0,
+   "error": "HTTP 403",
+   "last_ok": null
+  },
+  "mca": {
+   "name": "MCA - Latest announcements",
+   "official": true,
+   "url": "https://www.mca.gov.in/content/mca/global/en/home.html",
+   "ok": false,
+   "items": 0,
+   "new": 0,
+   "error": "HTTP 403",
+   "last_ok": null
+  },
+  "epfo": {
+   "name": "EPFO - Latest updates",
+   "official": true,
+   "url": "https://www.epfindia.gov.in/site_en/index.php",
+   "ok": false,
+   "items": 0,
+   "new": 0,
+   "error": "HTTP 403",
+   "last_ok": null
+  },
+  "esic": {
+   "name": "ESIC - Latest updates",
+   "official": true,
+   "url": "https://www.esic.gov.in/",
+   "ok": false,
+   "items": 0,
+   "new": 0,
+   "error": "URLError: <urlopen error timed out>",
+   "last_ok": null
+  },
+  "dgft": {
+   "name": "DGFT - Public notices and notifications",
+   "official": true,
+   "url": "https://www.dgft.gov.in/CP/?opt=notification",
+   "ok": false,
+   "items": 0,
+   "new": 0,
+   "error": "HTTP 403",
+   "last_ok": null
+  },
+  "gn-gst": {
+   "name": "News reports - GST",
+   "official": false,
+   "url": "https://news.google.com/rss/search?q=%28GST+OR+CBIC+OR+%22GST+Council%22%29+when%3A2d&hl=en-IN&gl=IN&ceid=IN%3Aen",
+   "ok": true,
+   "items": 15,
+   "new": 15,
+   "error": null,
+   "last_ok": "2026-12-27T14:41:56+05:30"
+  },
+  "gn-it": {
+   "name": "News reports - Income Tax and CBDT",
+   "official": false,
+   "url": "https://news.google.com/rss/search?q=%28%22income+tax%22+OR+CBDT+OR+ITR%29+India+when%3A2d&hl=en-IN&gl=IN&ceid=IN%3Aen",
+   "ok": true,
+   "items": 15,
+   "new": 15,
+   "error": null,
+   "last_ok": "2026-12-27T14:41:57+05:30"
+  },
+  "gn-tds": {
+   "name": "News reports - TDS, TCS and TRACES",
+   "official": false,
+   "url": "https://news.google.com/rss/search?q=%28TDS+OR+TCS+OR+TRACES%29+India+tax+when%3A3d&hl=en-IN&gl=IN&ceid=IN%3Aen",
+   "ok": true,
+   "items": 10,
+   "new": 7,
+   "error": null,
+   "last_ok": "2026-12-27T14:41:59+05:30"
+  },
+  "gn-mca": {
+   "name": "News reports - MCA, ROC and Companies Act",
+   "official": false,
+   "url": "https://news.google.com/rss/search?q=%28MCA+OR+ROC+OR+%22Companies+Act%22+OR+%22Ministry+of+Corporate+Affairs%22%29+India+when%3A3d&hl=en-IN&gl=IN&ceid=IN%3Aen",
+   "ok": true,
+   "items": 12,
+   "new": 12,
+   "error": null,
+   "last_ok": "2026-12-27T14:42:00+05:30"
+  },
+  "gn-llp": {
+   "name": "News reports - LLP",
+   "official": false,
+   "url": "https://news.google.com/rss/search?q=%28%22limited+liability+partnership%22+OR+%22LLP+Act%22%29+India+when%3A7d&hl=en-IN&gl=IN&ceid=IN%3Aen",
+   "ok": true,
+   "items": 8,
+   "new": 8,
+   "error": null,
+   "last_ok": "2026-12-27T14:42:02+05:30"
+  },
+  "gn-labour": {
+   "name": "News reports - EPFO, ESIC and professional tax",
+   "official": false,
+   "url": "https://news.google.com/rss/search?q=%28EPFO+OR+ESIC+OR+%22professional+tax%22+OR+%22labour+code%22%29+India+when%3A3d&hl=en-IN&gl=IN&ceid=IN%3Aen",
+   "ok": true,
+   "items": 12,
+   "new": 12,
+   "error": null,
+   "last_ok": "2026-12-27T14:42:03+05:30"
+  },
+  "gn-msme": {
+   "name": "News reports - MSME and Udyam",
+   "official": false,
+   "url": "https://news.google.com/rss/search?q=%28MSME+OR+Udyam%29+India+when%3A3d&hl=en-IN&gl=IN&ceid=IN%3Aen",
+   "ok": true,
+   "items": 10,
+   "new": 10,
+   "error": null,
+   "last_ok": "2026-12-27T14:42:05+05:30"
+  },
+  "gn-dgft": {
+   "name": "News reports - LEI, DGFT and IEC",
+   "official": false,
+   "url": "https://news.google.com/rss/search?q=%28DGFT+OR+%22import+export+code%22+OR+%22legal+entity+identifier%22%29+India+when%3A7d&hl=en-IN&gl=IN&ceid=IN%3Aen",
+   "ok": true,
+   "items": 8,
+   "new": 8,
+   "error": null,
+   "last_ok": "2026-12-27T14:42:06+05:30"
+  },
+  "gn-rbi": {
+   "name": "News reports - RBI, FEMA and SEBI",
+   "official": false,
+   "url": "https://news.google.com/rss/search?q=%28RBI+OR+FEMA+OR+SEBI%29+India+when%3A2d&hl=en-IN&gl=IN&ceid=IN%3Aen",
+   "ok": true,
+   "items": 15,
+   "new": 15,
+   "error": null,
+   "last_ok": "2026-12-27T14:42:08+05:30"
+  },
+  "gn-eco": {
+   "name": "News reports - Indian economy and business",
+   "official": false,
+   "url": "https://news.google.com/rss/search?q=Indian+economy+business+regulation+when%3A1d&hl=en-IN&gl=IN&ceid=IN%3Aen",
+   "ok": true,
+   "items": 12,
+   "new": 10,
+   "error": null,
+   "last_ok": "2026-12-27T14:42:09+05:30"
+  }
+ },
+ "note": "No successful run yet.",
+ "last_slot": "manual",
+ "sources_ok": 13,
+ "sources_total": 22,
+ "last_success_slot": "manual",
+ "last_new_items": 133,
+ "total_items": 153,
+ "last_error": null
+}
