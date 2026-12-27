@@ -202,7 +202,7 @@ def mega():
     return [
      ('about.html','About Us','%s%s'%(know,feat('about','Who we are','<small>Partner-led tax, finance and compliance practice in Kolkata.</small>','about.html'))),
      ('services.html','Our Services','<div class="mp two">%s</div>%s'%(svc,feat('services','All services','<small>See every service and how we work.</small>','services.html'))),
-     ('master-compliance-calendar.html','Compliance Calendar',None),
+     ('ranchi-regional-office.html','Branch',None),('master-compliance-calendar.html','Compliance Calendar',None),
      ('news.html','Tax Updates &amp; Notifications','<div class="mp one">%s</div>%s'%(''.join('<a href="news.html"><b>%s</b></a>'%t for t in ['Latest updates','GST updates','Income Tax updates','MCA / ROC updates','Labour law updates','Daily digest','Archive']),feat('insights','News and regulatory updates','<small>Daily official and market updates, with source links.</small>','news.html'))),
      ('resource-centre.html','Resource Centre','<div class="mp one rc-m1">%s</div>%s'%(''.join('<a href="resource-centre.html#dept-%s"><b>%s</b></a>'%(d[0],d[2]) for d in _RD.DEPTS),feat('insights','Resource &amp; Government Portal Centre','<small>Official portals, statutory platforms, professional tools and institutions in one directory.</small>','resource-centre.html'))),
      ('contact.html','Contact Us','<div class="mp one">%s</div>%s'%(links(CONTACT_MENU),feat('contact','Talk to us','<small>%s</small>'%C['phone_disp'],'contact.html'))),
