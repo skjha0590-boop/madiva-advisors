@@ -17,7 +17,7 @@ PRIVATE_PREFIXES = ('admin/',)
 UTILITY_NOINDEX = {'offline.html', 'resource-workspace.html'}
 SITEMAP_EXCLUDE = {'404.html', 'qr.html'}
 SITEMAP_EXCLUDE_PREFIXES = ('google',)          # Search Console verification files
-ROBOTS_DISALLOW = ['/admin/']                   # client pages stay crawlable so their noindex is read
+ROBOTS_DISALLOW = ['/admin/', '/downloads/']                   # client pages stay crawlable so their noindex is read
 
 _ROB = re.compile(r'<meta name="robots" content="([^"]*)"', re.I)
 _CAN = re.compile(r'<link rel="canonical" href="([^"]*)"', re.I)
