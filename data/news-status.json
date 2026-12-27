@@ -1,6 +1,6 @@
 {
- "last_success": "2026-12-28T01:30:36+05:30",
- "last_attempt": "2026-12-28T01:27:25+05:30",
+ "last_success": "2026-12-28T04:08:53+05:30",
+ "last_attempt": "2026-12-28T04:05:39+05:30",
  "sources": {
   "pib": {
    "name": "PIB - Press Information Bureau (Government of India)",
@@ -20,7 +20,7 @@
    "items": 10,
    "new": 0,
    "error": null,
-   "last_ok": "2026-12-28T01:27:28+05:30"
+   "last_ok": "2026-12-28T04:05:43+05:30"
   },
   "rbi-notif": {
    "name": "RBI - Notifications",
@@ -30,7 +30,7 @@
    "items": 10,
    "new": 0,
    "error": null,
-   "last_ok": "2026-12-28T01:27:31+05:30"
+   "last_ok": "2026-12-28T04:05:45+05:30"
   },
   "sebi": {
    "name": "SEBI - Circulars, orders and press releases",
@@ -40,7 +40,7 @@
    "items": 19,
    "new": 0,
    "error": null,
-   "last_ok": "2026-12-28T01:27:33+05:30"
+   "last_ok": "2026-12-28T04:05:47+05:30"
   },
   "gst-portal": {
    "name": "GST Portal - News and Updates",
@@ -119,7 +119,7 @@
    "ok": false,
    "items": 0,
    "new": 0,
-   "error": "HTTP 403",
+   "error": "page read but no recognisable update links found (page may need JavaScript)",
    "last_ok": null
   },
   "gn-gst": {
@@ -128,9 +128,9 @@
    "url": "https://news.google.com/rss/search?q=%28GST+OR+CBIC+OR+%22GST+Council%22%29+when%3A2d&hl=en-IN&gl=IN&ceid=IN%3Aen",
    "ok": true,
    "items": 15,
-   "new": 15,
+   "new": 2,
    "error": null,
-   "last_ok": "2026-12-28T01:30:20+05:30"
+   "last_ok": "2026-12-28T04:08:38+05:30"
   },
   "gn-it": {
    "name": "News reports - Income Tax and CBDT",
@@ -138,9 +138,9 @@
    "url": "https://news.google.com/rss/search?q=%28%22income+tax%22+OR+CBDT+OR+ITR%29+India+when%3A2d&hl=en-IN&gl=IN&ceid=IN%3Aen",
    "ok": true,
    "items": 15,
-   "new": 4,
+   "new": 5,
    "error": null,
-   "last_ok": "2026-12-28T01:30:22+05:30"
+   "last_ok": "2026-12-28T04:08:40+05:30"
   },
   "gn-tds": {
    "name": "News reports - TDS, TCS and TRACES",
@@ -148,9 +148,9 @@
    "url": "https://news.google.com/rss/search?q=%28TDS+OR+TCS+OR+TRACES%29+India+tax+when%3A3d&hl=en-IN&gl=IN&ceid=IN%3Aen",
    "ok": true,
    "items": 10,
-   "new": 4,
+   "new": 0,
    "error": null,
-   "last_ok": "2026-12-28T01:30:23+05:30"
+   "last_ok": "2026-12-28T04:08:41+05:30"
   },
   "gn-mca": {
    "name": "News reports - MCA, ROC and Companies Act",
@@ -158,9 +158,9 @@
    "url": "https://news.google.com/rss/search?q=%28MCA+OR+ROC+OR+%22Companies+Act%22+OR+%22Ministry+of+Corporate+Affairs%22%29+India+when%3A3d&hl=en-IN&gl=IN&ceid=IN%3Aen",
    "ok": true,
    "items": 12,
-   "new": 4,
+   "new": 1,
    "error": null,
-   "last_ok": "2026-12-28T01:30:25+05:30"
+   "last_ok": "2026-12-28T04:08:43+05:30"
   },
   "gn-llp": {
    "name": "News reports - LLP",
@@ -168,9 +168,9 @@
    "url": "https://news.google.com/rss/search?q=%28%22limited+liability+partnership%22+OR+%22LLP+Act%22%29+India+when%3A7d&hl=en-IN&gl=IN&ceid=IN%3Aen",
    "ok": true,
    "items": 8,
-   "new": 2,
+   "new": 0,
    "error": null,
-   "last_ok": "2026-12-28T01:30:27+05:30"
+   "last_ok": "2026-12-28T04:08:44+05:30"
   },
   "gn-labour": {
    "name": "News reports - EPFO, ESIC and professional tax",
@@ -178,9 +178,9 @@
    "url": "https://news.google.com/rss/search?q=%28EPFO+OR+ESIC+OR+%22professional+tax%22+OR+%22labour+code%22%29+India+when%3A3d&hl=en-IN&gl=IN&ceid=IN%3Aen",
    "ok": true,
    "items": 12,
-   "new": 5,
+   "new": 2,
    "error": null,
-   "last_ok": "2026-12-28T01:30:28+05:30"
+   "last_ok": "2026-12-28T04:08:46+05:30"
   },
   "gn-msme": {
    "name": "News reports - MSME and Udyam",
@@ -188,9 +188,9 @@
    "url": "https://news.google.com/rss/search?q=%28MSME+OR+Udyam%29+India+when%3A3d&hl=en-IN&gl=IN&ceid=IN%3Aen",
    "ok": true,
    "items": 10,
-   "new": 4,
+   "new": 0,
    "error": null,
-   "last_ok": "2026-12-28T01:30:30+05:30"
+   "last_ok": "2026-12-28T04:08:47+05:30"
   },
   "gn-dgft": {
    "name": "News reports - LEI, DGFT and IEC",
@@ -198,9 +198,9 @@
    "url": "https://news.google.com/rss/search?q=%28DGFT+OR+%22import+export+code%22+OR+%22legal+entity+identifier%22%29+India+when%3A7d&hl=en-IN&gl=IN&ceid=IN%3Aen",
    "ok": true,
    "items": 8,
-   "new": 1,
+   "new": 0,
    "error": null,
-   "last_ok": "2026-12-28T01:30:32+05:30"
+   "last_ok": "2026-12-28T04:08:49+05:30"
   },
   "gn-rbi": {
    "name": "News reports - RBI, FEMA and SEBI",
@@ -208,9 +208,9 @@
    "url": "https://news.google.com/rss/search?q=%28RBI+OR+FEMA+OR+SEBI%29+India+when%3A2d&hl=en-IN&gl=IN&ceid=IN%3Aen",
    "ok": true,
    "items": 15,
-   "new": 7,
+   "new": 0,
    "error": null,
-   "last_ok": "2026-12-28T01:30:33+05:30"
+   "last_ok": "2026-12-28T04:08:50+05:30"
   },
   "gn-eco": {
    "name": "News reports - Indian economy and business",
@@ -218,17 +218,17 @@
    "url": "https://news.google.com/rss/search?q=Indian+economy+business+regulation+when%3A1d&hl=en-IN&gl=IN&ceid=IN%3Aen",
    "ok": true,
    "items": 12,
-   "new": 9,
+   "new": 3,
    "error": null,
-   "last_ok": "2026-12-28T01:30:35+05:30"
+   "last_ok": "2026-12-28T04:08:52+05:30"
   }
  },
  "note": "No successful run yet.",
- "last_slot": "manual",
+ "last_slot": "midnight",
  "sources_ok": 13,
  "sources_total": 22,
- "last_success_slot": "manual",
- "last_new_items": 55,
- "total_items": 208,
+ "last_success_slot": "midnight",
+ "last_new_items": 13,
+ "total_items": 221,
  "last_error": null
 }
