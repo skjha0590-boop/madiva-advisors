@@ -14,6 +14,23 @@ PAGES={
  faq=[('Do you serve clients outside Kolkata?','Yes. Most filings and reconciliations are done online using the documents you share, so we can support clients elsewhere in West Bengal and India.'),
  ('How can I start?','Send us a message on WhatsApp or call the number on the Contact page, and tell us the entity type and the period you need help with.')],
  links=[('income-tax.html','Income Tax services'),('gst-consultancy.html','GST consultancy'),('tds.html','TDS compliance'),('accounting-bookkeeping.html','Accounting and bookkeeping')]),
+'gst-annual-return-gstr-9-9c.html':dict(
+ title='GSTR-9 and GSTR-9C Reconciliation Services | MADIVA, Kolkata',
+ desc='GST annual return GSTR-9 and GSTR-9C support: applicability, reconciliation with books, GSTR-1, 3B and 2B, ITC and common errors. MADIVA, Kolkata.',
+ h1='GSTR-9 and GSTR-9C Reconciliation Services',nav='GSTR-9 and GSTR-9C',
+ intro='GST annual return preparation and reconciliation support. This is preparation and reconciliation support, not an audit report or a statutory certificate. Points of law below were checked against the sources listed on 28 December 2026; confirm the current position before filing.',
+ sections=[
+ ('GSTR-9 overview','GSTR-9 is the annual return under section 44 of the CGST Act, filed by regular taxpayers for each financial year. The GST portal states the due date as 31 December of the following financial year, unless extended by notification. For FY 2025-26 that date is 31 December 2026 unless extended.'),
+ ('Who must file GSTR-9','A registered person whose aggregate turnover in a financial year is up to Rs 2 crore is exempt from filing the annual return, for FY 2024-25 onwards (Notification No. 15/2025-Central Tax, 17 September 2025). Above Rs 2 crore, filing is required.'),
+ ('GSTR-9C overview','GSTR-9C is the reconciliation statement between the annual return and the audited annual financial statements. Under rule 80(3), taxpayers with aggregate turnover above Rs 5 crore furnish a self-certified reconciliation statement. This applies from 1 August 2021, as described in CBIC Circular No. 246/03/2025-GST. For earlier years a certified statement was required.'),
+ ('What we reconcile','Financial statements to the annual return (turnover and tax liability); GSTR-1 to GSTR-3B; GSTR-2B to purchase books for input tax credit; ITC availed, reversed and ineligible, with workings; the HSN summary of outward supplies; and a schedule of differences with reasons and proposed corrections.'),
+ ('Common errors we look for','Turnover in books differing from GSTR-1 or GSTR-3B; ITC claimed in books but absent in GSTR-2B; credit notes and amendments reported in a different period; missing or wrong HSN codes; and reverse charge entries not reflected consistently.'),
+ ('Late fee','Section 47 late fee applies for delay. Under Notification No. 07/2023-Central Tax the late fee is waived above Rs 25 per day (turnover up to Rs 5 crore) or Rs 50 per day (Rs 5 crore to Rs 20 crore) under the Central Tax Act, with a cap of 0.02 per cent of turnover in the State or Union territory. The same applies under the State Act. For higher turnover refer to the current notification.'),
+ ('What MADIVA does and does not do','We prepare working papers, reconcile figures and prepare the return data for your review and filing. We do not issue audit reports or certificates that must be issued by a practising Chartered Accountant or Cost Accountant. Where one is required in your case, we coordinate with an independent practising professional.'),
+ ('Sources','Notification No. 15/2025-Central Tax, 17 September 2025 (e-Gazette); CBIC Circular No. 246/03/2025-GST, 30 January 2025; Notification No. 07/2023-Central Tax, 31 March 2023; GST portal GSTR-9 FAQs (due date).')],
+ faq=[('Is GSTR-9 required if my turnover is below Rs 2 crore?','Exempt for FY 2024-25 onwards if aggregate turnover is up to Rs 2 crore, as per Notification 15/2025-Central Tax. Please confirm your aggregate turnover across the PAN.'),
+ ('What details do I need to share?','Your GSTIN, financial year, turnover range, sales and purchase registers, and the GSTR-1, GSTR-3B and GSTR-2B downloads for the year.')],
+ links=[('gst-reconciliation-services.html','GST reconciliation'),('gst-return-filing.html','GST return filing'),('gst-consultancy.html','GST consultancy'),('founder-sumit-kumar-jha.html','Our Founder')]),
 'gst-reconciliation-services.html':dict(
  title='GST Reconciliation Services in Kolkata | MADIVA ARTHNITI ADVISORS',
  desc='GST reconciliation services: GSTR-1 and GSTR-3B against books, GSTR-2B against purchase register, ITC mismatch identification and return preparation support.',
@@ -26,7 +43,7 @@ PAGES={
  ('What you receive','A summary by tax period, an invoice-level reconciliation, an exceptions list with the likely cause and the document needed for each item, and a short note of items that need a decision from you or your professional adviser.')],
  faq=[('Which documents are needed?','Sales and purchase registers, credit and debit notes, the GST portal downloads for the period (GSTR-1, GSTR-3B and GSTR-2B), and the ledgers or Tally data for the same period.'),
  ('Does a mismatch always mean a demand?','No. Many differences arise from timing, rate or classification and can be explained or corrected. A review shows which items need action.')],
- links=[('gst-consultancy.html','GST consultancy'),('insight-itc-reconciliation.html','ITC reconciliation guide'),('ais-tis-26as-reconciliation.html','AIS, TIS and Form 26AS reconciliation'),('tds-reconciliation-services.html','TDS reconciliation')]),
+ links=[('gst-annual-return-gstr-9-9c.html','GSTR-9 and GSTR-9C annual return'),('gst-consultancy.html','GST consultancy'),('insight-itc-reconciliation.html','ITC reconciliation guide'),('ais-tis-26as-reconciliation.html','AIS, TIS and Form 26AS reconciliation'),('tds-reconciliation-services.html','TDS reconciliation')]),
 'ais-tis-26as-reconciliation.html':dict(
  title='AIS, TIS and Form 26AS Reconciliation | Income Tax | MADIVA ARTHNITI ADVISORS',
  desc='AIS, TIS and Form 26AS reconciliation with books of accounts, TDS credit matching and Income Tax computation before filing the return.',
@@ -81,7 +98,7 @@ PAGES={
  faq=[('Do you file returns without my approval?','No. We file only after you approve the figures.'),
  ('Which software do you work with?','We work with TallyPrime exports and Excel data.'),
  ('Can you help if I have missed returns?','Yes. We review the pending periods, work out the position and advise the steps. The outcome depends on the facts and the law for that period.')],
- links=[('gst-registration.html','GST registration'),('gst-consultancy.html','GST consultancy'),('gst-reconciliation-services.html','GST reconciliation'),('tax-consultant-kolkata.html','Tax consultant in Kolkata')]),
+ links=[('gst-registration.html','GST registration'),('gst-annual-return-gstr-9-9c.html','GSTR-9 and GSTR-9C annual return'),('gst-consultancy.html','GST consultancy'),('gst-reconciliation-services.html','GST reconciliation'),('tax-consultant-kolkata.html','Tax consultant in Kolkata')]),
 'income-tax-return-filing.html':dict(
  title='Income Tax Return (ITR) Filing in Kolkata | MADIVA',
  desc='ITR filing in Kolkata for individuals, firms, LLPs and companies: computation, AIS/26AS matching, tax audit coordination and notice replies.',
