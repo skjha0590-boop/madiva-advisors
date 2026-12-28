@@ -131,3 +131,12 @@
 2026-12-27 11:54 IST pt-wb https://wbprofessionaltax.gov.in/ URLError: <urlopen error [Errno -2] Name or service not known>
 2026-12-27 11:54 IST gem https://gem.gov.in/ URLError: <urlopen error [Errno 111] Connection refused>
 2026-12-27 11:55 IST labour https://labour.gov.in/ HTTPError: HTTP Error 403: Forbidden
+2026-12-28 12:45 IST it-dept https://www.incometaxindia.gov.in/ HTTPError: HTTP Error 403: Forbidden
+2026-12-28 12:45 IST mca https://www.mca.gov.in/ HTTPError: HTTP Error 403: Forbidden
+2026-12-28 12:45 IST llp-mca https://www.mca.gov.in/ HTTPError: HTTP Error 403: Forbidden
+2026-12-28 12:46 IST epfo https://www.epfindia.gov.in/ HTTPError: HTTP Error 403: Forbidden
+2026-12-28 12:46 IST esic https://www.esic.gov.in/ URLError: <urlopen error timed out>
+2026-12-28 12:48 IST pt-wb https://wbprofessionaltax.gov.in/ URLError: <urlopen error [Errno -2] Name or service not known>
+2026-12-28 12:48 IST dgft https://www.dgft.gov.in/ HTTPError: HTTP Error 403: Forbidden
+2026-12-28 12:48 IST gem https://gem.gov.in/ URLError: <urlopen error [Errno 111] Connection refused>
+2026-12-28 12:49 IST labour https://labour.gov.in/ HTTPError: HTTP Error 403: Forbidden
