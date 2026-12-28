@@ -74,3 +74,5 @@
 @media(prefers-reduced-motion:no-preference){.nt-pr.u:before{animation:ntp 1.4s ease-in-out infinite}@keyframes ntp{50%{opacity:.25}}}
 @media(max-width:560px){.bl-p.tk{left:8px;right:8px;width:auto}.nt-it:after{margin:0 14px}.nt-n{top:-4px;right:-4px}}
 @media(max-width:560px){.nt-ic{display:flex}.nt-in{gap:8px;padding:0 8px}.nt-ar{width:28px;height:28px}}
+
+.nt-pr.n{background:#1d3a6b;color:#fff;border:1px solid #8fa6cf}
