@@ -37,7 +37,7 @@ function ticker(){var hd=document.querySelector('header.hd');if(!hd||document.qu
  var CURATED=[];(window.MC_DATA&&MC_DATA.updates||[]).slice().sort(function(a,b){return a.d<b.d?1:-1;}).slice(0,2).forEach(function(u){CURATED.push({t:u.t,h:u.url||'news.html',p:'i',meta:(u.src||'Official source')+' · '+fmt(iso(u.d))});});
  /* every verified statutory date in the next 14 days (from the site's verified compliance calendar); red when 3 days or less */
  var DLM=[];((window.MDV_NT&&MDV_NT.DL)||[]).filter(function(o){return o.dl>=0&&o.dl<=14;}).slice(0,12).forEach(function(o){
-  DLM.push({t:o.r.n+' ('+o.per+'): last date '+fmt(o.t)+(o.dl===0?' · DUE TODAY':' · '+o.dl+' day'+(o.dl===1?'':'s')+' left'),h:'services.html#compliance-centre',p:o.dl<=3?'u':o.dl<=7?'i':'n',meta:'Statutory deadline · '+(CAT[o.r.c]||o.r.c)+' · Verified calendar'});});
+  DLM.push({t:o.r.n+' ('+o.per+'): last date '+fmt(o.t)+(o.dl===0?' · DUE TODAY':' · '+o.dl+' day'+(o.dl===1?'':'s')+' left'),h:'services.html#compliance-centre',p:o.dl<=3?'u':o.dl<=7?'i':'n',lb:o.dl<=1?(o.dl===0?'DUE TODAY':'DUE TOMORROW'):o.dl<=3?'DUE IN '+o.dl+' DAYS':o.dl<=7?'IMPORTANT':'UPCOMING',meta:'Statutory deadline · '+(CAT[o.r.c]||o.r.c)+' · Verified calendar'});});
  var FEED=[],WARN=null,M=[],O={u:0,i:1,n:2,w:1};
  function build(){var seen={},out=[];function add(m){var k=m.t.toLowerCase().replace(/\W+/g,'');if(seen[k])return;seen[k]=1;out.push(m);}
   var live=FEED.slice().sort(function(a,b){return O[a.p]-O[b.p];});
@@ -57,7 +57,7 @@ function ticker(){var hd=document.querySelector('header.hd');if(!hd||document.qu
  var win=el('div','nt-win'),tr=el('div','nt-track');win.appendChild(tr);
  inn.appendChild(pv);inn.appendChild(ic);inn.appendChild(win);inn.appendChild(ps);inn.appendChild(nx2);bar.appendChild(inn);hd.parentNode.insertBefore(bar,hd.nextSibling);
  var PL={u:'Urgent',i:'Important',w:'Status'};
- function mk(m){var it=el('div','nt-it '+m.p);if(m.p!=='n')it.appendChild(el('span','nt-pr '+m.p,PL[m.p]||''));
+ function mk(m){var it=el('div','nt-it '+m.p);if(m.lb||m.p!=='n')it.appendChild(el('span','nt-pr '+m.p,m.lb||PL[m.p]||''));
   var a=el('a',null,m.t);a.href=m.h;if(/^https?:/.test(m.h)){a.target='_blank';a.rel='noopener noreferrer';}it.appendChild(a);if(m.meta)it.appendChild(el('span','nt-meta',m.meta));return it;}
  var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches),pos=0,gw=0,kick=0,hov=false,manual=false;
  function paint(){M=build();tr.textContent='';var g1=el('div','nt-g');M.forEach(function(m){g1.appendChild(mk(m));});tr.appendChild(g1);
