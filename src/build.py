@@ -163,7 +163,9 @@ def write(fn,body):
         body=body.replace('<head>',GA_TAG,1)
     ALLPAGES.append(fn); open(os.path.join(OUT,fn),'w',encoding='utf-8').write(body)
 def canon(fn): return '<link rel="canonical" href="%s/%s">'%(SITE_URL,fn if fn!='index.html' else '') if SITE_URL else ''
+TITLE_FIX={'calc-emi.html':'EMI Calculator with Interest and Repayment Schedule | MADIVA','credits.html':'Photo Credits and Image Attribution | MADIVA','disclaimer.html':'Website Disclaimer: General Information, Not Advice | MADIVA','legal-library.html':'Legal Library: Official Tax, GST and Company Law Sources | MADIVA','privacy.html':'Privacy Policy: How We Collect and Protect Your Data | MADIVA','profile.html':'Company Profile: MADIVA Tax, GST and Compliance Advisory','terms.html':'Terms of Use: Website, Tools and Information | MADIVA','tallyprime-launcher.html':'TallyPrime Launcher: Open Your Licensed TallyPrime | MADIVA','404.html':'Page Not Found | MADIVA Tax, GST and Compliance Advisory'}
 def head(fn,title,desc,extra='',ogimg='assets/og-image.jpg'):
+    title=TITLE_FIX.get(fn,title)
     title=title.replace('MADIVA ARTHNITI ADVISORS LLP','MADIVA ARTHNITI ADVISORS™') if fn not in('contact.html','profile.html') else title
     if fn not in ('index.html','about.html','legal.html','contact.html','profile.html'):  # brand standard: short brand MADIVA in public page titles
         title=re.sub(r'(\s\|\s)MADIVA ARTHNITI ADVISORS(?:™|&trade;)?(?: LLP)?(?=$|,)',r'\1MADIVA',title)

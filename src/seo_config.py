@@ -164,6 +164,34 @@ def apply_overrides(out, rows, ov, site):
     return applied, skipped
 
 
+def sync_social(out, rows, site):
+    """Add og:url (= canonical) and Twitter Card tags to PUBLIC pages that have Open Graph tags. Never overwrites existing tags."""
+    done = []
+    for r in rows:
+        if r['kind'] != 'PUBLIC' or not site or not r['canonical']:
+            continue
+        p = os.path.join(out, r['fn'])
+        s = open(p, encoding='utf-8').read()
+        if 'property="og:title"' not in s:
+            continue
+        add = ''
+        if 'property="og:url"' not in s:
+            add += '<meta property="og:url" content="%s">' % r['canonical']
+        g = lambda k: (re.search(r'<meta property="og:%s" content="([^"]*)"' % k, s) or [None, ''])[1]
+        for nm, k in (('twitter:card', None), ('twitter:title', 'title'), ('twitter:description', 'description'), ('twitter:image', 'image')):
+            if 'name="%s"' % nm in s:
+                continue
+            if k is None:
+                add += '<meta name="twitter:card" content="summary_large_image">'
+            elif g(k):
+                add += '<meta name="%s" content="%s">' % (nm, g(k))
+        if add:
+            s = re.sub(r'(<meta property="og:title" content="[^"]*">)', lambda m: m.group(1) + add, s, count=1)
+            open(p, 'w', encoding='utf-8').write(s)
+            done.append(r['fn'])
+    return done
+
+
 def finalize(out, site):
     """Write robots.txt and sitemap.xml; return (problems, warnings)."""
     rows = scan(out)
@@ -171,6 +199,7 @@ def finalize(out, site):
     applied, skipped = apply_overrides(out, rows, ov, site)
     if applied or skipped:
         rows = scan(out)
+    sync_social(out, rows, site)
     problems, warns = [], []
     for pg in skipped:
         warns.append('admin setting for %s ignored: page is private, utility, redirect or unknown' % pg)

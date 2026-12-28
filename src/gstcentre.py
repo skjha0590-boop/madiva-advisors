@@ -157,7 +157,7 @@ CSS = r"""
 /* invoice sheet */
 #inv-sheet{overflow-x:auto;max-width:100%;box-sizing:border-box;background:#fff;color:#111;border:1px solid #0E1F3D;padding:22px;font-family:Arial,Helvetica,sans-serif;font-size:12.5px;line-height:1.45}
 #inv-sheet .ih{display:flex;justify-content:space-between;gap:12px;border-bottom:3px solid #B8892B;padding-bottom:10px;margin-bottom:10px}
-#inv-sheet .ih h1{font:700 20px Georgia,serif;margin:0;color:#0E1F3D}
+#inv-sheet .ih h2{font:700 20px Georgia,serif;margin:0;color:#0E1F3D}
 #inv-sheet .it-title{background:#0E1F3D;color:#E3CB92;text-align:center;font-weight:700;letter-spacing:.14em;padding:6px;margin:8px 0}
 #inv-sheet table{width:100%;border-collapse:collapse}
 #inv-sheet th,#inv-sheet td{border:1px solid #9aa3b5;padding:4px 5px;vertical-align:top;font-size:11.5px}
