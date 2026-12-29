@@ -38,7 +38,7 @@ def html_section(articles, ins_href='insights.html'):
       '<h3 class="pu-h">Latest official updates</h3><div class="pu-g" id="pu-off"><div class="pu-empty">Official updates are loading. If nothing appears, open the <a href="news.html">News centre</a>.</div></div>'
       '<p class="pu-note">Items from news reports and items pending verification are not shown here; they stay in the News centre with their verification status.</p>'
       '<h3 class="pu-h">MADIVA Insights</h3><div class="pu-g">' + cards + '</div>'
-      '<p class="pu-note"><a href="%s"><b>View all insights</b></a> &middot; <a href="knowledge.html"><b>Knowledge Centre</b></a> &middot; <a href="schedule-consultation.html"><b>Schedule a consultation</b></a></p>' % ins_href +
+      '<p class="pu-note"><a href="%s"><b>View all insights</b></a> &middot; <a href="knowledge.html"><b>Knowledge Centre</b></a> &middot; <a href="schedule-consultation.html"><b>Schedule a consultation</b></a> &middot; <a href="careers.html"><b>Careers</b></a></p>' % ins_href +
       '</div></section>' + JS + rot)
 
 
@@ -64,3 +64,22 @@ SVC_CSS = ('<style>#ps{background:#fff;padding:56px 0}#ps h2{margin:0 0 12px;col
 def services_section():
     cards = ''.join('<a class="ps-c" href="%s"><span class="ps-n">%02d</span><h3>%s</h3><p>%s</p><span class="ps-l">Learn more &rarr;</span></a>' % (h, i + 1, t, d) for i, (t, d, h) in enumerate(SERVICES))
     return SVC_CSS + '<section class="sec" id="ps" aria-labelledby="ps-h"><div class="wrap"><h2 id="ps-h">Our Professional Services</h2><span class="pu-dv" aria-hidden="true"></span><p class="ps-s">Dedicated advisory across tax, accounting, audit support and corporate compliance.</p><div class="ps-g">' + cards + '</div></div></section>'
+
+
+# ---- Premium hero (approved by Sumit, 29 Dec 2026). ADDITIVE: inserted above the existing tagline strip; nothing is removed.
+HERO_CSS = ('<style>.phx{background:linear-gradient(135deg,#0A1830,#0E1F3D);border-top:3px solid #C6A15B;padding:clamp(36px,6vw,72px) clamp(16px,4vw,48px)}'
+ '.phx-in{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.35fr .65fr;gap:32px;align-items:center}'
+ '.phx-k{color:#E3CB92;font:600 12px/1.4 Arial,sans-serif;letter-spacing:.3em;margin:0 0 16px}'
+ '.phx-h{margin:0;color:#fff;font:700 clamp(30px,4.6vw,52px)/1.12 "Playfair Display",Georgia,serif}.phx-h em{display:block;font-style:normal;color:#E3CB92}'
+ '.phx-s{margin:18px 0 0;max-width:560px;color:#D8E0EC;font:clamp(15px,1.6vw,18px)/1.65 Arial,sans-serif}'
+ '.phx-b{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}.phx-b a{padding:13px 26px;border-radius:4px;font:700 14px Arial,sans-serif;text-decoration:none;text-align:center}'
+ '.phx-b .p{background:linear-gradient(135deg,#C6A15B,#E3CB92);color:#0A1830}.phx-b .g{border:1px solid #E3CB92;color:#E3CB92}'
+ '.phx-l{text-align:center}.phx-l img{display:block;margin:0 auto;width:min(240px,60%);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 6px rgba(198,161,91,.35)}.phx-l p{margin:16px 0 0;color:#E3CB92;font:600 12px Arial,sans-serif;letter-spacing:.25em}'
+ '@media(max-width:760px){.phx-in{grid-template-columns:1fr;text-align:center}.phx-s{margin-left:auto;margin-right:auto}.phx-b{justify-content:center}.phx-b a{width:100%;max-width:300px}.phx-l{order:-1}.phx-l img{width:130px}}</style>')
+def hero_section():
+    return (HERO_CSS + '<section class="phx" id="phx" aria-label="MADIVA introduction"><div class="phx-in"><div>'
+      '<p class="phx-k">TAX &middot; ACCOUNTS &middot; COMPLIANCE</p>'
+      '<p class="phx-h">Strategic Tax, Financial &amp; <em>Corporate Advisory</em></p>'
+      '<p class="phx-s">Empowering Businesses Through Professional Excellence, Regulatory Intelligence and Financial Clarity.</p>'
+      '<div class="phx-b"><a class="p" href="#ps">Explore Our Services</a><a class="g" href="schedule-consultation.html">Schedule a Consultation</a></div></div>'
+      '<div class="phx-l"><img src="assets/logo.png" alt="MADIVA logo" width="240" height="240"><p>KOLKATA &middot; BENGALURU &middot; RANCHI</p></div></div></section>')
