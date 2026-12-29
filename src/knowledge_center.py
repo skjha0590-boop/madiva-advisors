@@ -14,7 +14,7 @@ def fetch_articles():
     fx=os.environ.get('KC_FIXTURE')
     try:
         if fx: return json.load(open(fx))
-        q='select=id,category,kind,title,slug,description,content,thumbnail_url,publication_date,official_ref,official_date,source_name,source_url,updated_at&status=eq.published&order=publication_date.desc&limit=500'
+        q='select=id,category,kind,title,slug,description,content,thumbnail_url,publication_date,official_ref,official_date,source_name,source_url,seo_title,seo_description,image_alt,updated_at&status=eq.published&order=publication_date.desc&limit=500'
         r=urllib.request.Request(SB+'/rest/v1/knowledge_article?'+q,headers={'apikey':KEY})
         rows=json.load(urllib.request.urlopen(r,timeout=20))
         today=__import__('datetime').date.today().isoformat()
@@ -64,7 +64,7 @@ def article_page(a,SITE_URL,U,PH):
     else:
         src='<aside class="kc-src kc-ex"><b>MADIVA explanatory article</b><p>This is MADIVA\'s professional explanation for general information. It is not an official notification, and it is not advice for any particular case. Please verify against the official source before acting.</p></aside>'
     main=('<link rel="stylesheet" href="assets/knowledge.css?v=1"><main id="main"><section class="sec"><div class="wrap kc-art"><nav class="kc-bc" aria-label="Breadcrumb"><a href="index.html">Home</a> &rsaquo; <a href="knowledge.html">Knowledge Centre</a> &rsaquo; <a href="knowledge.html?cat=%s">%s</a></nav><p class="kc-lab">%s</p>%s<h1>%s</h1><p class="kc-dt">Published <time datetime="%s">%s</time></p><img class="kc-hero" src="%s" alt="%s" width="960" height="540" decoding="async"><div class="kc-body">%s</div>%s<p><a class="btn navy" href="knowledge.html">All knowledge updates</a></p></div></section></main>'
-      %(k,e(catlabel),e(lab[1]),badge,e(a['title']),e(a['publication_date']),fd(a['publication_date']),e(th),e(a['title']),body_html(a['content']),src))
+      %(k,e(catlabel),e(lab[1]),badge,e(a['title']),e(a['publication_date']),fd(a['publication_date']),e(th),e(a.get('image_alt') or a['title']),body_html(a['content']),src))
     ld=[{"@context":"https://schema.org","@type":"Article","headline":a['title'],"description":a['description'],"image":[th],"datePublished":a['publication_date'],"dateModified":(a.get('updated_at') or a['publication_date'])[:10],
          "author":{"@type":"Organization","name":"MADIVA ARTHNITI ADVISORS LLP","url":SITE_URL+"/"},"publisher":{"@type":"Organization","name":"MADIVA ARTHNITI ADVISORS LLP","logo":{"@type":"ImageObject","url":SITE_URL+"/assets/logo.png"}},"mainEntityOfPage":url},
         {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":SITE_URL+"/"},{"@type":"ListItem","position":2,"name":"Knowledge Centre","item":SITE_URL+"/knowledge.html"},{"@type":"ListItem","position":3,"name":catlabel,"item":SITE_URL+"/knowledge.html?cat="+k},{"@type":"ListItem","position":4,"name":a['title'],"item":url}]}]

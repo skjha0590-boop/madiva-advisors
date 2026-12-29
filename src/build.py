@@ -608,7 +608,7 @@ os.makedirs(OUT+'/knowledge',exist_ok=True)
 for _a in _kc_rows:
     _fn='knowledge/%s.html'%_a['slug']
     _m,_ld=KC.article_page(_a,SITE_URL,U,PH)
-    _h=head(_fn,_a['title']+' | MADIVA ARTHNITI ADVISORS LLP',_a['description'],_ld).replace('<head>','<head><base href="/">',1)
+    _h=head(_fn,(_a.get('seo_title') or _a['title'])+' | MADIVA ARTHNITI ADVISORS LLP',(_a.get('seo_description') or _a['description']),_ld).replace('<head>','<head><base href="/">',1)
     write(_fn,_h+header('knowledge.html')+_m+footer())
 print('knowledge: %d article page(s) built'%len(_kc_rows))
 import article_extras as _AX
