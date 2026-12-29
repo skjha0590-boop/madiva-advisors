@@ -1,6 +1,6 @@
 {
- "last_success": "2026-12-29T13:02:27+05:30",
- "last_attempt": "2026-12-29T12:58:50+05:30",
+ "last_success": "2026-12-29T13:13:13+05:30",
+ "last_attempt": "2026-12-29T13:09:58+05:30",
  "sources": {
   "pib": {
    "name": "PIB - Press Information Bureau (Government of India)",
@@ -20,7 +20,7 @@
    "items": 10,
    "new": 0,
    "error": null,
-   "last_ok": "2026-12-29T12:58:56+05:30"
+   "last_ok": "2026-12-29T13:10:01+05:30"
   },
   "rbi-notif": {
    "name": "RBI - Notifications",
@@ -30,7 +30,7 @@
    "items": 10,
    "new": 0,
    "error": null,
-   "last_ok": "2026-12-29T12:58:58+05:30"
+   "last_ok": "2026-12-29T13:10:03+05:30"
   },
   "sebi": {
    "name": "SEBI - Circulars, orders and press releases",
@@ -40,7 +40,7 @@
    "items": 19,
    "new": 0,
    "error": null,
-   "last_ok": "2026-12-29T12:59:01+05:30"
+   "last_ok": "2026-12-29T13:10:06+05:30"
   },
   "gst-portal": {
    "name": "GST Portal - News and Updates",
@@ -128,9 +128,9 @@
    "url": "https://news.google.com/rss/search?q=%28GST+OR+CBIC+OR+%22GST+Council%22%29+when%3A2d&hl=en-IN&gl=IN&ceid=IN%3Aen",
    "ok": true,
    "items": 15,
-   "new": 10,
+   "new": 0,
    "error": null,
-   "last_ok": "2026-12-29T13:01:49+05:30"
+   "last_ok": "2026-12-29T13:12:58+05:30"
   },
   "gn-it": {
    "name": "News reports - Income Tax and CBDT",
@@ -138,9 +138,9 @@
    "url": "https://news.google.com/rss/search?q=%28%22income+tax%22+OR+CBDT+OR+ITR%29+India+when%3A2d&hl=en-IN&gl=IN&ceid=IN%3Aen",
    "ok": true,
    "items": 15,
-   "new": 6,
+   "new": 0,
    "error": null,
-   "last_ok": "2026-12-29T13:01:51+05:30"
+   "last_ok": "2026-12-29T13:12:59+05:30"
   },
   "gn-tds": {
    "name": "News reports - TDS, TCS and TRACES",
@@ -150,7 +150,7 @@
    "items": 10,
    "new": 0,
    "error": null,
-   "last_ok": "2026-12-29T13:01:52+05:30"
+   "last_ok": "2026-12-29T13:13:01+05:30"
   },
   "gn-mca": {
    "name": "News reports - MCA, ROC and Companies Act",
@@ -160,7 +160,7 @@
    "items": 12,
    "new": 1,
    "error": null,
-   "last_ok": "2026-12-29T13:02:16+05:30"
+   "last_ok": "2026-12-29T13:13:02+05:30"
   },
   "gn-llp": {
    "name": "News reports - LLP",
@@ -170,7 +170,7 @@
    "items": 8,
    "new": 1,
    "error": null,
-   "last_ok": "2026-12-29T13:02:18+05:30"
+   "last_ok": "2026-12-29T13:13:04+05:30"
   },
   "gn-labour": {
    "name": "News reports - EPFO, ESIC and professional tax",
@@ -178,9 +178,9 @@
    "url": "https://news.google.com/rss/search?q=%28EPFO+OR+ESIC+OR+%22professional+tax%22+OR+%22labour+code%22%29+India+when%3A3d&hl=en-IN&gl=IN&ceid=IN%3Aen",
    "ok": true,
    "items": 12,
-   "new": 2,
+   "new": 0,
    "error": null,
-   "last_ok": "2026-12-29T13:02:19+05:30"
+   "last_ok": "2026-12-29T13:13:05+05:30"
   },
   "gn-msme": {
    "name": "News reports - MSME and Udyam",
@@ -188,9 +188,9 @@
    "url": "https://news.google.com/rss/search?q=%28MSME+OR+Udyam%29+India+when%3A3d&hl=en-IN&gl=IN&ceid=IN%3Aen",
    "ok": true,
    "items": 10,
-   "new": 2,
+   "new": 0,
    "error": null,
-   "last_ok": "2026-12-29T13:02:21+05:30"
+   "last_ok": "2026-12-29T13:13:07+05:30"
   },
   "gn-dgft": {
    "name": "News reports - LEI, DGFT and IEC",
@@ -198,9 +198,9 @@
    "url": "https://news.google.com/rss/search?q=%28DGFT+OR+%22import+export+code%22+OR+%22legal+entity+identifier%22%29+India+when%3A7d&hl=en-IN&gl=IN&ceid=IN%3Aen",
    "ok": true,
    "items": 8,
-   "new": 1,
+   "new": 0,
    "error": null,
-   "last_ok": "2026-12-29T13:02:22+05:30"
+   "last_ok": "2026-12-29T13:13:08+05:30"
   },
   "gn-rbi": {
    "name": "News reports - RBI, FEMA and SEBI",
@@ -208,9 +208,9 @@
    "url": "https://news.google.com/rss/search?q=%28RBI+OR+FEMA+OR+SEBI%29+India+when%3A2d&hl=en-IN&gl=IN&ceid=IN%3Aen",
    "ok": true,
    "items": 15,
-   "new": 9,
+   "new": 1,
    "error": null,
-   "last_ok": "2026-12-29T13:02:24+05:30"
+   "last_ok": "2026-12-29T13:13:10+05:30"
   },
   "gn-eco": {
    "name": "News reports - Indian economy and business",
@@ -218,9 +218,9 @@
    "url": "https://news.google.com/rss/search?q=Indian+economy+business+regulation+when%3A1d&hl=en-IN&gl=IN&ceid=IN%3Aen",
    "ok": true,
    "items": 12,
-   "new": 6,
+   "new": 0,
    "error": null,
-   "last_ok": "2026-12-29T13:02:25+05:30"
+   "last_ok": "2026-12-29T13:13:12+05:30"
   }
  },
  "note": "No successful run yet.",
@@ -228,7 +228,7 @@
  "sources_ok": 13,
  "sources_total": 22,
  "last_success_slot": "manual",
- "last_new_items": 38,
- "total_items": 432,
+ "last_new_items": 3,
+ "total_items": 435,
  "last_error": null
 }
