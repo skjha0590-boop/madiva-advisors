@@ -14,6 +14,7 @@ CSS = ('<style>#pu{background:#FBF8F1;padding:64px 0}#pu .pu-eb{margin:0 0 10px;
  '#pu .pu-t{font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:#8A6A26;font-weight:700}#pu .pu-c h4{margin:6px 0 8px;font-size:1.02rem;line-height:1.3;color:#0E1F3D}'
  '#pu .pu-m{font-size:.84rem;color:#4a5468}#pu .pu-tag{display:inline-block;margin-top:8px;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#E7F1EA;color:#1a6b3a}'
  '#pu .pu-note{color:#4a5468;font-size:.9rem;margin:14px 0 0}#pu .pu-empty{padding:18px;border:1px dashed #C6A15B;border-radius:6px;background:#fff;color:#4a5468}'
+ '#pu .pu-dl{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin:0 0 8px}#pu .pu-q{background:#0E1F3D;color:#fff;border-radius:6px;padding:18px;border-left:4px solid #B8892B}#pu .pu-q .pu-t{color:#DDB760}#pu .pu-q p{margin:8px 0 0;font-size:1.05rem;line-height:1.45}@media(max-width:800px){#pu .pu-dl{grid-template-columns:1fr}}'
  '@media(max-width:1000px){#pu .pu-g{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){#pu{padding:40px 0}#pu .pu-g{grid-template-columns:1fr}}'
  '@media(prefers-reduced-motion:reduce){#pu .pu-c{transition:none}#pu .pu-c:hover{transform:none}}</style>')
 JS = ('<script>(function(){var box=document.getElementById("pu-off");if(!box)return;var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];'
@@ -22,12 +23,20 @@ JS = ('<script>(function(){var box=document.getElementById("pu-off");if(!box)ret
  'function ok(i){return i&&i.status==="Official source"&&/^https:\\/\\//.test(i.link||"")}'
  'fetch("assets/news-data.json?v="+Date.now()).then(function(r){return r.json()}).then(function(a){var x=(a||[]).filter(ok).sort(function(p,q){return String(q.published||q.first_seen).localeCompare(String(p.published||p.first_seen))}).slice(0,6);'
  'if(!x.length){return}box.innerHTML=x.map(function(i){return \'<a class="pu-c" href="\'+esc(i.link)+\'" target="_blank" rel="noopener noreferrer"><span class="pu-t">\'+esc(i.category)+\'</span><h4>\'+esc(i.headline)+\'</h4><span class="pu-m">\'+esc(i.authority)+(dt(i)?\' &middot; \'+esc(dt(i)):\'\')+\'</span><br><span class="pu-tag">Official source</span></a>\'}).join("")}).catch(function(){})})();</script>')
+MSGS=["Small steps, taken every day, build a firm foundation.", "A well-kept record today saves hours of searching tomorrow.", "Clarity in your numbers brings confidence to your decisions.", "Plan the month early and the deadlines stay calm.", "Good habits in the books create good days at the bank.", "Steady progress beats a last-minute rush.", "Organised documents are the quiet strength of any business.", "Review what went well, improve what did not, and begin again.", "Every reconciled entry is one less worry.", "A clear plan turns a crowded week into a manageable one.", "Patience and preparation make a strong year-end.", "Measure what matters and the business shows you where to grow.", "Start the day with one priority and finish it well.", "A tidy process today is a smoother filing tomorrow."]
 def html_section(articles, ins_href='insights.html'):
+    import json
     cards = ''.join('<a class="pu-c" href="insight-%s.html"><span class="pu-t">%s</span><h4>%s</h4><span class="pu-m">Reviewed 8 Dec 2026 &middot; MADIVA</span></a>' % (_e(a[0]), _e(a[1]), _e(a[2])) for a in articles)
+    daily = ('<div class="pu-dl"><a class="pu-c" id="pu-fa" href="insight-%s.html"><span class="pu-t">Featured insight</span><h4>%s</h4><span class="pu-m">From MADIVA Insights, reviewed 8 Dec 2026</span></a>'
+             '<div class="pu-q" id="pu-mq"><span class="pu-t">Thought for the day</span><p>%s</p></div></div>') % (_e(articles[0][0]), _e(articles[0][2]), _e(MSGS[0]))
+    rot = ('<script>(function(){var d=Math.floor(Date.now()/864e5),M=%s,A=%s,q=document.querySelector("#pu-mq p"),a=document.getElementById("pu-fa");'
+           'if(q)q.textContent=M[d%%M.length];if(a){var x=A[d%%A.length];a.href=x[0];a.querySelector("h4").textContent=x[1]}})();</script>') % (
+           json.dumps(MSGS), json.dumps([['insight-%s.html' % a[0], a[2]] for a in articles]))
     return (CSS + '<section class="sec" id="pu" aria-labelledby="pu-h"><div class="wrap"><p class="pu-eb">Regulatory intelligence</p><h2 id="pu-h">Latest Updates &amp; Insights</h2><span class="pu-dv" aria-hidden="true"></span>'
       '<div class="pu-bar"><span>Official notifications are read from government and regulator websites and shown with their official link.</span><a href="news.html">Open the full News centre &rarr;</a></div>'
+      + daily +
       '<h3 class="pu-h">Latest official updates</h3><div class="pu-g" id="pu-off"><div class="pu-empty">Official updates are loading. If nothing appears, open the <a href="news.html">News centre</a>.</div></div>'
       '<p class="pu-note">Items from news reports and items pending verification are not shown here; they stay in the News centre with their verification status.</p>'
       '<h3 class="pu-h">MADIVA Insights</h3><div class="pu-g">' + cards + '</div>'
       '<p class="pu-note"><a href="%s"><b>View all insights</b></a> &middot; <a href="knowledge.html"><b>Knowledge Centre</b></a> &middot; <a href="schedule-consultation.html"><b>Schedule a consultation</b></a></p>' % ins_href +
-      '</div></section>' + JS)
+      '</div></section>' + JS + rot)
