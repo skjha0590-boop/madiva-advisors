@@ -40,3 +40,27 @@ def html_section(articles, ins_href='insights.html'):
       '<h3 class="pu-h">MADIVA Insights</h3><div class="pu-g">' + cards + '</div>'
       '<p class="pu-note"><a href="%s"><b>View all insights</b></a> &middot; <a href="knowledge.html"><b>Knowledge Centre</b></a> &middot; <a href="schedule-consultation.html"><b>Schedule a consultation</b></a></p>' % ins_href +
       '</div></section>' + JS + rot)
+
+
+SERVICES = [
+ ('GST Advisory &amp; Compliance','Registration, return filing, reconciliation, notices and annual returns.','gst-consultancy.html'),
+ ('Income Tax','Return filing, computation, tax planning and notice support.','income-tax.html'),
+ ('TDS &amp; TCS','Deduction, deposit, return preparation and reconciliation.','tds.html'),
+ ('Accounting &amp; Bookkeeping','Structured books, month-end close and management reporting.','accounting-bookkeeping.html'),
+ ('Audit &amp; Assurance Support','Audit support, documentation and coordination with appointed auditors.','audit-support.html'),
+ ('ROC &amp; MCA Compliance','Annual filings, director compliance and corporate governance.','roc-mca-compliance.html'),
+ ('LLP Compliance','LLP incorporation, annual filings and changes in partners.','llp-company-incorporation.html'),
+ ('Corporate Advisory','Business advisory, project reports and bank-loan financials.','business-advisory.html'),
+ ('Financial Reporting','Financial statements, notes and management information.','audit-financial-reporting.html'),
+ ('Business Registration','GST, MSME / Udyam, Startup India, DSC, LEI and more.','company-incorporation.html'),
+]
+SVC_CSS = ('<style>#ps{background:#fff;padding:56px 0}#ps h2{margin:0 0 12px;color:#0E1F3D}#ps .pu-dv{display:block;width:64px;height:3px;border-radius:3px;background:#B8892B;margin:0 0 8px}'
+ '#ps .ps-s{color:#4a5468;margin:0 0 22px}#ps .ps-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}'
+ '#ps .ps-c{display:block;background:#fff;border:1px solid #E8E1CF;border-top:3px solid #B8892B;border-radius:6px;padding:16px;color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s}'
+ '#ps .ps-c:hover,#ps .ps-c:focus-visible{transform:translateY(-3px);box-shadow:0 12px 26px rgba(16,31,60,.12)}#ps .ps-n{font-size:11.5px;letter-spacing:1.4px;color:#8A6A26;font-weight:700}'
+ '#ps .ps-c h3{margin:6px 0;font-size:1.02rem;line-height:1.3;color:#0E1F3D}#ps .ps-c p{margin:0 0 8px;font-size:.88rem;color:#4a5468}#ps .ps-l{font-size:.85rem;font-weight:700;color:#0E1F3D}'
+ '@media(max-width:1100px){#ps .ps-g{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){#ps .ps-g{grid-template-columns:1fr 1fr}}@media(max-width:480px){#ps .ps-g{grid-template-columns:1fr}}'
+ '@media(prefers-reduced-motion:reduce){#ps .ps-c{transition:none}#ps .ps-c:hover{transform:none}}</style>')
+def services_section():
+    cards = ''.join('<a class="ps-c" href="%s"><span class="ps-n">%02d</span><h3>%s</h3><p>%s</p><span class="ps-l">Learn more &rarr;</span></a>' % (h, i + 1, t, d) for i, (t, d, h) in enumerate(SERVICES))
+    return SVC_CSS + '<section class="sec" id="ps" aria-labelledby="ps-h"><div class="wrap"><h2 id="ps-h">Our Professional Services</h2><span class="pu-dv" aria-hidden="true"></span><p class="ps-s">Dedicated advisory across tax, accounting, audit support and corporate compliance.</p><div class="ps-g">' + cards + '</div></div></section>'
