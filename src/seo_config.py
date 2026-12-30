@@ -86,7 +86,7 @@ LASTMOD = {fn: '2026-12-24' for fn in (
     'insight-bank-loan-financials.html')}
 LASTMOD.update({fn: '2026-12-30' for fn in (
     'about.html', 'gst-consultancy.html', 'income-tax.html', 'master-compliance-calendar.html', 'schedule-consultation.html',
-    'tax-consultant-kolkata.html', 'gst-notice-reply-services.html')})
+    'tax-consultant-kolkata.html', 'gst-notice-reply-services.html', 'gst-consultancy-kolkata.html')})
 
 
 def load_overrides(root=None):

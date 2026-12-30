@@ -57,6 +57,21 @@ PAGES={
  faq=[('Is AIS the same as Form 26AS?','No. Form 26AS mainly shows tax credits and tax paid. AIS is wider and also shows other reported information such as interest, dividend and specified transactions.'),
  ('Can I file without checking AIS?','You can, but a difference between the return and the reported information may lead to a communication from the department. Checking before filing is safer.')],
  links=[('income-tax.html','Income Tax services'),('insight-ais-26as-before-filing.html','AIS and 26AS before filing'),('tds-reconciliation-services.html','TDS reconciliation'),('tax-consultant-kolkata.html','Tax consultant in Kolkata')]),
+'gst-consultancy-kolkata.html':dict(
+ title='GST Consultant in Kolkata | GST Compliance Services | MADIVA ARTHNITI ADVISORS',
+ desc='GST consultancy in Kolkata: registration, return preparation, reconciliation, annual return GSTR-9 and 9C, and notice reply support. MADIVA, Kolkata.',
+ h1='GST Consultancy and Compliance Services in Kolkata',nav='GST Consultancy Kolkata',
+ intro='GST registration, return preparation, reconciliation and notice support for businesses in Kolkata and across West Bengal, led by Sumit Kumar Jha, Founder of MADIVA. We prepare the work from your books and portal data, and filings are made only with your approval.',
+ sections=[
+ ('Who we work with','MADIVA ARTHNITI ADVISORS LLP is a Kolkata-based advisory firm. We support proprietors, partnership firms, LLPs and companies that are registered under GST or need to register, and that want their returns and records kept accurate and on time.'),
+ ('GST services','GST registration and amendments; preparation of GSTR-1 and GSTR-3B for review; reconciliation of books with GSTR-1, GSTR-3B and GSTR-2B; input tax credit mismatch review; annual return GSTR-9 and reconciliation statement GSTR-9C support; and preparation of replies to GST notices from your records.'),
+ ('How we work','We collect the books and the GST portal downloads for the period, reconcile them, list the differences with their likely causes, and then prepare the return or reply. Each deliverable is reviewed before it is shared with you. Filing, payment and signing happen only with your approval.'),
+ ('Who leads the work','The work is led by Sumit Kumar Jha, Founder and Designated Partner of MADIVA, a tax professional with about fifteen years in taxation, GST and compliance. Read his profile on the Founder page. MADIVA does not issue audit reports or certificates that the law reserves for practising Chartered Accountants or Cost Accountants.'),
+ ('Applicable law and checks','GST matters are governed by the CGST Act, 2017, the State GST Act and the rules, notifications and circulars in force for the tax period. Rates, due dates and forms change, so we confirm the position for your period on the GST portal before preparing any return or reply.')],
+ faq=[('Which GST services do you provide in Kolkata?','Registration and amendments, return preparation, reconciliation of books with portal data, annual return and GSTR-9C support, and notice reply preparation.'),
+ ('Do you serve clients outside Kolkata?','Yes. Most GST work is done online from the documents and portal downloads you share, so we can support clients elsewhere in West Bengal and India.'),
+ ('How can I start?','Send us a message on WhatsApp or call the number on the Contact page, with your GSTIN or entity type and the period you need help with.')],
+ links=[('gst-registration.html','GST registration'),('gst-return-filing.html','GST return filing'),('gst-reconciliation-services.html','GST reconciliation'),('gst-annual-return-gstr-9-9c.html','GSTR-9 and GSTR-9C annual return'),('gst-notice-reply-services.html','GST notice reply support'),('founder-sumit-kumar-jha.html','Sumit Kumar Jha, Founder'),('contact.html','Contact MADIVA')]),
 'gst-notice-reply-services.html':dict(
  title='GST Notice Reply Support in Kolkata | MADIVA ARTHNITI ADVISORS',
  desc='GST notice reply support in Kolkata: reading the notice, reconciling books with returns, listing evidence and preparing a draft reply for your review.',
