@@ -84,6 +84,9 @@ LASTMOD = {fn: '2026-12-24' for fn in (
     'insights.html', 'insight-itc-reconciliation.html', 'insight-gst-registration-documents.html', 'insight-ais-26as-before-filing.html',
     'insight-tax-regime-factors.html', 'insight-annual-roc-filings.html', 'insight-compliance-calendar.html', 'insight-month-end-close.html',
     'insight-bank-loan-financials.html')}
+LASTMOD.update({fn: '2026-12-30' for fn in (
+    'about.html', 'gst-consultancy.html', 'income-tax.html', 'master-compliance-calendar.html', 'schedule-consultation.html',
+    'tax-consultant-kolkata.html', 'gst-notice-reply-services.html')})
 
 
 def load_overrides(root=None):

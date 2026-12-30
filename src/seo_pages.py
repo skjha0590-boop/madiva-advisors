@@ -3,7 +3,7 @@ import json
 PAGES={
 'tax-consultant-kolkata.html':dict(
  title='Tax Consultant in Kolkata | Income Tax, GST and TDS | MADIVA ARTHNITI ADVISORS',
- desc='Tax consultant in Kolkata for Income Tax returns, GST compliance, TDS returns and reconciliations, accounting and ROC/MCA filings for businesses and individuals.',
+ desc='Tax consultant in Kolkata for Income Tax returns, GST compliance, TDS returns, accounting and ROC/MCA filings for businesses and individuals.',
  h1='Tax Consultant in Kolkata',nav='Tax Consultant in Kolkata',
  intro='Income Tax, GST, TDS, accounting and company-law compliance handled in one place for businesses and individuals in Kolkata and across West Bengal.',
  sections=[
@@ -13,7 +13,7 @@ PAGES={
  ('Applicable law','Work for years up to FY 2025-26 (AY 2026-27) is governed by the Income-tax Act, 1961. From 1 April 2026 the Income-tax Act, 2025 applies to the tax year. We apply the Act, rules and forms that apply to the period in question.')],
  faq=[('Do you serve clients outside Kolkata?','Yes. Most filings and reconciliations are done online using the documents you share, so we can support clients elsewhere in West Bengal and India.'),
  ('How can I start?','Send us a message on WhatsApp or call the number on the Contact page, and tell us the entity type and the period you need help with.')],
- links=[('income-tax.html','Income Tax services'),('gst-consultancy.html','GST consultancy'),('tds.html','TDS compliance'),('accounting-bookkeeping.html','Accounting and bookkeeping')]),
+ links=[('income-tax.html','Income Tax services'),('gst-consultancy.html','GST consultancy'),('gst-notice-reply-services.html','GST notice reply support'),('tds.html','TDS compliance'),('accounting-bookkeeping.html','Accounting and bookkeeping')]),
 'gst-annual-return-gstr-9-9c.html':dict(
  title='GSTR-9 and GSTR-9C Reconciliation Services | MADIVA, Kolkata',
  desc='GST annual return GSTR-9 and GSTR-9C support: applicability, reconciliation with books, GSTR-1, 3B and 2B, ITC and common errors. MADIVA, Kolkata.',
@@ -43,7 +43,7 @@ PAGES={
  ('What you receive','A summary by tax period, an invoice-level reconciliation, an exceptions list with the likely cause and the document needed for each item, and a short note of items that need a decision from you or your professional adviser.')],
  faq=[('Which documents are needed?','Sales and purchase registers, credit and debit notes, the GST portal downloads for the period (GSTR-1, GSTR-3B and GSTR-2B), and the ledgers or Tally data for the same period.'),
  ('Does a mismatch always mean a demand?','No. Many differences arise from timing, rate or classification and can be explained or corrected. A review shows which items need action.')],
- links=[('gst-annual-return-gstr-9-9c.html','GSTR-9 and GSTR-9C annual return'),('gst-consultancy.html','GST consultancy'),('insight-itc-reconciliation.html','ITC reconciliation guide'),('ais-tis-26as-reconciliation.html','AIS, TIS and Form 26AS reconciliation'),('tds-reconciliation-services.html','TDS reconciliation')]),
+ links=[('gst-annual-return-gstr-9-9c.html','GSTR-9 and GSTR-9C annual return'),('gst-notice-reply-services.html','GST notice reply support'),('gst-consultancy.html','GST consultancy'),('insight-itc-reconciliation.html','ITC reconciliation guide'),('ais-tis-26as-reconciliation.html','AIS, TIS and Form 26AS reconciliation'),('tds-reconciliation-services.html','TDS reconciliation')]),
 'ais-tis-26as-reconciliation.html':dict(
  title='AIS, TIS and Form 26AS Reconciliation | Income Tax | MADIVA ARTHNITI ADVISORS',
  desc='AIS, TIS and Form 26AS reconciliation with books of accounts, TDS credit matching and Income Tax computation before filing the return.',
@@ -57,6 +57,22 @@ PAGES={
  faq=[('Is AIS the same as Form 26AS?','No. Form 26AS mainly shows tax credits and tax paid. AIS is wider and also shows other reported information such as interest, dividend and specified transactions.'),
  ('Can I file without checking AIS?','You can, but a difference between the return and the reported information may lead to a communication from the department. Checking before filing is safer.')],
  links=[('income-tax.html','Income Tax services'),('insight-ais-26as-before-filing.html','AIS and 26AS before filing'),('tds-reconciliation-services.html','TDS reconciliation'),('tax-consultant-kolkata.html','Tax consultant in Kolkata')]),
+'gst-notice-reply-services.html':dict(
+ title='GST Notice Reply Support in Kolkata | MADIVA ARTHNITI ADVISORS',
+ desc='GST notice reply support in Kolkata: reading the notice, reconciling books with returns, listing evidence and preparing a draft reply for your review.',
+ h1='GST Notice Reply Support',nav='GST Notice Reply',
+ intro='A GST notice has a limited reply period and the right reply depends on the section, the tax period and the records. We read the notice in full, reconcile it with your books and returns, and prepare a draft reply for your review. This page is general information, not legal advice. Confirm the current position on the GST portal before acting.',
+ sections=[
+ ('Types of GST communication','Not every GST communication is a demand. A scrutiny notice for return discrepancies (Form ASMT-10), an intimation of tax ascertained as payable (Form DRC-01A), a show cause notice (Form DRC-01), a show cause notice for cancellation of registration (Form REG-17) and an adjudication order (Form DRC-07) are different documents with different reply routes and time limits. The first step is to identify which one you have received, its reference number, the section quoted and the date of issue.'),
+ ('Provisions that usually apply','Notices for tax not paid, short paid, erroneously refunded or wrongly availed input tax credit are issued under section 73 or section 74 of the CGST Act for periods up to FY 2023-24, and under section 74A for FY 2024-25 onwards (Finance Act, 2024). The State GST Act carries matching provisions. Appeals against an order lie under section 107, within the period stated there. The section and period that apply to your notice must be confirmed from the notice itself and the current law.'),
+ ('How we work on a notice','We collect the notice with its annexures and any earlier correspondence; list each allegation separately; reconcile the books, GSTR-1, GSTR-3B and GSTR-2B for the period; identify the documents that support each point; and prepare a draft reply with an index of enclosures. Where a point is accepted, we show the working for payment and interest. Where a point is disputed, we state the facts and the supporting records. A reply is filed only after you approve it.'),
+ ('Documents usually needed','The notice and annexures; the GSTIN and period; sales and purchase registers; GSTR-1, GSTR-3B and GSTR-2B for the period; ledgers; invoices, credit notes and e-way bills or e-invoice records relevant to the allegation; payment challans; and any earlier reply or order.'),
+ ('Time limits','A notice states the date by which a reply or appearance is due. If that date is missed, an order may be passed on the records available. Share the notice with us as soon as it is received so that the time is used for reconciliation and not for searching documents.'),
+ ('What MADIVA does and does not do','We prepare reconciliations, working papers and draft replies from your records. We do not guarantee any outcome. Where a matter needs representation before an adjudicating or appellate authority by an authorised representative, we coordinate with the appropriate independent professional.')],
+ faq=[('Does every GST notice mean tax is payable?','No. Many notices ask for an explanation of a difference between returns and records. A reconciliation shows which items need payment, which can be explained, and which are errors in the notice.'),
+ ('What should I do first when a GST notice arrives?','Note the date of issue and the reply date, keep the full notice and annexures, do not ignore it, and send it to us with your GSTIN and the period concerned.'),
+ ('Can I pay the tax and interest to close a notice?','In some cases tax can be paid with interest using Form DRC-03 before an order is passed, but whether this closes the proceeding depends on the section and the facts. Take advice on your notice before paying.')],
+ links=[('gst-reconciliation-services.html','GST reconciliation'),('gst-annual-return-gstr-9-9c.html','GSTR-9 and GSTR-9C annual return'),('gst-return-filing.html','GST return filing'),('gst-consultancy.html','GST consultancy')]),
 'tds-reconciliation-services.html':dict(
  title='TDS Return Filing and Reconciliation | MADIVA ARTHNITI ADVISORS',
  desc='TDS and TCS return preparation and reconciliation: Forms 24Q, 26Q and 27Q, ledger and challan matching, Form 16 and 16A support and correction statements.',
