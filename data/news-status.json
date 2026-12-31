@@ -1,6 +1,6 @@
 {
- "last_success": "2026-12-31T22:58:59+05:30",
- "last_attempt": "2026-12-31T22:55:50+05:30",
+ "last_success": "2027-01-01T05:21:57+05:30",
+ "last_attempt": "2027-01-01T05:18:50+05:30",
  "sources": {
   "pib": {
    "name": "PIB - Press Information Bureau (Government of India)",
@@ -16,20 +16,20 @@
    "name": "RBI - Press Releases",
    "official": true,
    "url": "https://www.rbi.org.in/pressreleases_rss.xml",
-   "ok": true,
-   "items": 10,
+   "ok": false,
+   "items": 0,
    "new": 0,
-   "error": null,
+   "error": "HTTP 404",
    "last_ok": "2026-12-31T22:55:53+05:30"
   },
   "rbi-notif": {
    "name": "RBI - Notifications",
    "official": true,
    "url": "https://www.rbi.org.in/notifications_rss.xml",
-   "ok": true,
-   "items": 10,
+   "ok": false,
+   "items": 0,
    "new": 0,
-   "error": null,
+   "error": "HTTP 404",
    "last_ok": "2026-12-31T22:55:55+05:30"
   },
   "sebi": {
@@ -40,7 +40,7 @@
    "items": 25,
    "new": 0,
    "error": null,
-   "last_ok": "2026-12-31T22:55:57+05:30"
+   "last_ok": "2027-01-01T05:18:59+05:30"
   },
   "gst-portal": {
    "name": "GST Portal - News and Updates",
@@ -128,9 +128,9 @@
    "url": "https://news.google.com/rss/search?q=%28GST+OR+CBIC+OR+%22GST+Council%22%29+when%3A2d&hl=en-IN&gl=IN&ceid=IN%3Aen",
    "ok": true,
    "items": 15,
-   "new": 6,
+   "new": 3,
    "error": null,
-   "last_ok": "2026-12-31T22:58:44+05:30"
+   "last_ok": "2027-01-01T05:21:42+05:30"
   },
   "gn-it": {
    "name": "News reports - Income Tax and CBDT",
@@ -138,9 +138,9 @@
    "url": "https://news.google.com/rss/search?q=%28%22income+tax%22+OR+CBDT+OR+ITR%29+India+when%3A2d&hl=en-IN&gl=IN&ceid=IN%3Aen",
    "ok": true,
    "items": 15,
-   "new": 3,
+   "new": 1,
    "error": null,
-   "last_ok": "2026-12-31T22:58:45+05:30"
+   "last_ok": "2027-01-01T05:21:43+05:30"
   },
   "gn-tds": {
    "name": "News reports - TDS, TCS and TRACES",
@@ -148,9 +148,9 @@
    "url": "https://news.google.com/rss/search?q=%28TDS+OR+TCS+OR+TRACES%29+India+tax+when%3A3d&hl=en-IN&gl=IN&ceid=IN%3Aen",
    "ok": true,
    "items": 10,
-   "new": 3,
+   "new": 0,
    "error": null,
-   "last_ok": "2026-12-31T22:58:47+05:30"
+   "last_ok": "2027-01-01T05:21:45+05:30"
   },
   "gn-mca": {
    "name": "News reports - MCA, ROC and Companies Act",
@@ -158,9 +158,9 @@
    "url": "https://news.google.com/rss/search?q=%28MCA+OR+ROC+OR+%22Companies+Act%22+OR+%22Ministry+of+Corporate+Affairs%22%29+India+when%3A3d&hl=en-IN&gl=IN&ceid=IN%3Aen",
    "ok": true,
    "items": 12,
-   "new": 2,
+   "new": 0,
    "error": null,
-   "last_ok": "2026-12-31T22:58:48+05:30"
+   "last_ok": "2027-01-01T05:21:47+05:30"
   },
   "gn-llp": {
    "name": "News reports - LLP",
@@ -170,7 +170,7 @@
    "items": 3,
    "new": 0,
    "error": null,
-   "last_ok": "2026-12-31T22:58:50+05:30"
+   "last_ok": "2027-01-01T05:21:48+05:30"
   },
   "gn-labour": {
    "name": "News reports - EPFO, ESIC and professional tax",
@@ -178,9 +178,9 @@
    "url": "https://news.google.com/rss/search?q=%28EPFO+OR+ESIC+OR+%22professional+tax%22+OR+%22labour+code%22%29+India+when%3A3d&hl=en-IN&gl=IN&ceid=IN%3Aen",
    "ok": true,
    "items": 12,
-   "new": 1,
+   "new": 3,
    "error": null,
-   "last_ok": "2026-12-31T22:58:52+05:30"
+   "last_ok": "2027-01-01T05:21:49+05:30"
   },
   "gn-msme": {
    "name": "News reports - MSME and Udyam",
@@ -188,9 +188,9 @@
    "url": "https://news.google.com/rss/search?q=%28MSME+OR+Udyam%29+India+when%3A3d&hl=en-IN&gl=IN&ceid=IN%3Aen",
    "ok": true,
    "items": 10,
-   "new": 0,
+   "new": 1,
    "error": null,
-   "last_ok": "2026-12-31T22:58:53+05:30"
+   "last_ok": "2027-01-01T05:21:51+05:30"
   },
   "gn-dgft": {
    "name": "News reports - LEI, DGFT and IEC",
@@ -200,7 +200,7 @@
    "items": 8,
    "new": 0,
    "error": null,
-   "last_ok": "2026-12-31T22:58:55+05:30"
+   "last_ok": "2027-01-01T05:21:53+05:30"
   },
   "gn-rbi": {
    "name": "News reports - RBI, FEMA and SEBI",
@@ -210,7 +210,7 @@
    "items": 15,
    "new": 4,
    "error": null,
-   "last_ok": "2026-12-31T22:58:56+05:30"
+   "last_ok": "2027-01-01T05:21:54+05:30"
   },
   "gn-eco": {
    "name": "News reports - Indian economy and business",
@@ -220,15 +220,15 @@
    "items": 12,
    "new": 2,
    "error": null,
-   "last_ok": "2026-12-31T22:58:58+05:30"
+   "last_ok": "2027-01-01T05:21:56+05:30"
   }
  },
  "note": "No successful run yet.",
  "last_slot": "manual",
- "sources_ok": 13,
+ "sources_ok": 11,
  "sources_total": 22,
  "last_success_slot": "manual",
- "last_new_items": 21,
- "total_items": 813,
+ "last_new_items": 14,
+ "total_items": 827,
  "last_error": null
 }
